@@ -20,7 +20,7 @@
 
 ## Despacho y Políticas
 
-- **Despacho:** Envío a domicilio a todo Chile a través de Blue Express (a pagar por el cliente al despachar) o retiro presencial sin costo en Temuco, sector El Carmen.
+- **Despacho:** Envío a todo Chile a través de Blue Express: a domicilio, pagando el envío al recibir o sumándolo a la transferencia; o a un Punto Blue Express, con el envío pagado por adelantado junto con la transferencia. También hay retiro presencial sin costo en Temuco, sector El Carmen.
 - **Tiempos:** Producción de 1 a 2 días hábiles tras confirmar el pago. El tiempo de envío varía según la ubicación geográfica.
 - **Pagos y Devoluciones:** Confirmación manual mediante transferencia/comprobante. Al ser un producto personalizado hecho a pedido, no se admiten cambios ni devoluciones.
 

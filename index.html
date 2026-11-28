@@ -275,8 +275,14 @@
   .order-summary-text{font-size:14px;}
   .order-summary-text strong{display:block;font-size:15px;margin-bottom:2px;}
   .order-summary-price{margin-left:auto;font-weight:700;color:var(--blue-deep);white-space:nowrap;}
+  .order-breakdown{margin:-8px 0 20px;padding:0 14px;font-size:14px;}
+  .order-breakdown > div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:#4A4A4A;}
+  .order-breakdown dt,.order-breakdown dd{margin:0;}
+  .order-breakdown dd{white-space:nowrap;}
+  .order-breakdown-total{border-top:1px solid var(--line);margin-top:4px;padding-top:9px !important;font-weight:700;color:var(--ink) !important;}
+  .order-breakdown-note{margin:-10px 14px 20px;font-size:12.5px;color:#6b6b6b;}
 
-  /* ---------- opciones de despacho: una sola caja dividida en 3 ----------
+  /* ---------- opciones de despacho: una sola caja dividida en 4 ----------
      La caja recorta (overflow:hidden) y redondea las esquinas. La opción
      seleccionada dibuja su contorno con un ::after interior (sin cambiar
      tamaños), y solo redondea las esquinas que coinciden con las de la caja. */
@@ -1596,13 +1602,23 @@
 
         <div class="delivery-options-box">
           <label class="delivery-option-row">
-            <input type="radio" name="tipoEntregaOpcion" id="optDomicilio" value="domicilio" checked>
+            <input type="radio" name="tipoEntregaOpcion" id="optDomicilioPorPagar" value="domicilio_por_pagar" checked>
             <span class="delivery-option-dot"></span>
             <span class="delivery-option-body">
-              <span class="delivery-option-title">Despacho a domicilio por Blue Express</span>
-              <span class="delivery-option-desc">Envío por pagar, pagas el despacho al recibir</span>
+              <span class="delivery-option-title">Envío a domicilio, pagar al recibir</span>
+              <span class="delivery-option-desc">Transfieres solo el álbum. El despacho lo pagas a Blue Express al recibir</span>
             </span>
-            <span class="delivery-option-price" id="precioDomicilio">-- aprox</span>
+            <span class="delivery-option-price" id="precioDomicilioPorPagar">-- aprox</span>
+          </label>
+
+          <label class="delivery-option-row">
+            <input type="radio" name="tipoEntregaOpcion" id="optDomicilioPagado" value="domicilio_pagado">
+            <span class="delivery-option-dot"></span>
+            <span class="delivery-option-body">
+              <span class="delivery-option-title">Envío a domicilio, pagar ahora</span>
+              <span class="delivery-option-desc">Sumamos el despacho a tu transferencia y no pagas nada al recibir</span>
+            </span>
+            <span class="delivery-option-price" id="precioDomicilioPagado">-- aprox</span>
           </label>
 
           <label class="delivery-option-row">
@@ -1610,7 +1626,7 @@
             <span class="delivery-option-dot"></span>
             <span class="delivery-option-body">
               <span class="delivery-option-title">Retiro en Punto Blue Express más cercano</span>
-              <span class="delivery-option-desc">Envío por pagar, pagas el despacho al retirar</span>
+              <span class="delivery-option-desc">Solo se paga por adelantado: sumamos el despacho a tu transferencia</span>
             </span>
             <span class="delivery-option-price" id="precioSucursal">-- aprox</span>
           </label>
@@ -1663,11 +1679,17 @@
         <div class="order-summary">
           <img id="orderSummaryImg" src="assets/img/album-1.webp" alt="" loading="lazy" width="56" height="56">
           <div class="order-summary-text">
-            <strong>Total</strong>
-            <span id="orderQtyText">1 copia + envío por pagar</span>
+            <strong>Total a transferir</strong>
+            <span id="orderQtyText">1 copia</span>
           </div>
           <span class="order-summary-price" id="orderTotalText">$9.990</span>
         </div>
+        <dl class="order-breakdown" id="orderBreakdown">
+          <div><dt id="bdSubtotalLabel">Subtotal (1 copia)</dt><dd id="bdSubtotal">$9.990</dd></div>
+          <div><dt>Envío</dt><dd id="bdEnvio">—</dd></div>
+          <div class="order-breakdown-total"><dt>Total a transferir</dt><dd id="bdTotal">$9.990</dd></div>
+        </dl>
+        <p class="order-breakdown-note" id="bdNota" hidden></p>
 
         <div class="checkout-progress" id="checkoutProgressRow" hidden>
           <div class="checkout-progress-track">
@@ -3156,7 +3178,8 @@
     comprobanteDataUrl: null,
     comprobanteBlob: null,
     tipoEntrega: 'Envío a domicilio', // 'Retiro' | 'Envío a domicilio' | 'Envío a sucursal'
-    costoEnvio: null,
+    envioPagado: false, // true = el envío se suma a la transferencia; false = por pagar (domicilio) o sin envío (retiro)
+    costoEnvio: 0,      // costo del envío según región y modalidad (0 si no hay región o es retiro)
   };
 
   /* ---------------------- tarifas de envío (Blue Express) ----------------------
@@ -3229,51 +3252,106 @@
   document.getElementById('priceBadge').textContent = discountPct + '% OFF';
 
   /* ---------------------- resumen del pedido ----------------------
-     El envío es "por pagar" (se paga al recibir/retirar, no acá), así que
-     el Total que se cobra por transferencia es SOLO el producto — el costo
-     de envío se muestra aparte, en cada tarjeta, como referencia. */
+     Modalidades:
+       - Retiro en Temuco: sin envío.
+       - Domicilio, pagar al recibir: se transfiere SOLO el álbum; el envío
+         lo cobra Blue Express al recibir (se muestra como referencia).
+       - Domicilio, pagar ahora: el envío se suma al total a transferir.
+       - Punto Blue Express: Blue Express solo lo admite pagado por adelantado,
+         así que el envío siempre se suma al total a transferir.
+     "envioPagado" indica si el envío va incluido en la transferencia. */
   function actualizarResumenPedido() {
     const subtotal = PRODUCT.priceFinal * state.qty;
     const qtyTexto = state.qty + (state.qty === 1 ? ' copia' : ' copias');
+    const region = document.getElementById('region').value;
+    const tier = tierDeRegion(region);
+
+    // Costo de envío de la modalidad elegida (0 si falta la región o es retiro).
+    let costo = 0;
+    if (tier) {
+      if (state.tipoEntrega === 'Envío a sucursal') costo = TARIFAS_ENVIO[tier].sucursal;
+      else if (state.tipoEntrega === 'Envío a domicilio') costo = TARIFAS_ENVIO[tier].domicilio;
+    }
+    state.costoEnvio = costo;
+
+    const esRetiro = state.tipoEntrega === 'Retiro';
+    const sumaEnvio = state.envioPagado && !esRetiro;
+    const total = subtotal + (sumaEnvio ? costo : 0);
+
     document.getElementById('orderQtyTextTop').textContent = qtyTexto;
     document.getElementById('orderTotalTextTop').textContent = formatCLP(subtotal);
-    // Con retiro presencial no hay envío, así que no se menciona.
-    const envioTexto = state.tipoEntrega === 'Retiro' ? '' : ' + envío por pagar';
-    document.getElementById('orderQtyText').textContent = qtyTexto + envioTexto;
-    document.getElementById('orderTotalText').textContent = formatCLP(subtotal);
+
+    // Texto bajo "Total a transferir"
+    let detalle = qtyTexto;
+    if (!esRetiro && !sumaEnvio) detalle += ' + envío por pagar';
+    if (sumaEnvio) detalle += costo ? ' + envío' : ' + envío (elige tu región)';
+    document.getElementById('orderQtyText').textContent = detalle;
+    document.getElementById('orderTotalText').textContent = formatCLP(total);
+
+    // Desglose: Subtotal / Envío / Total
+    document.getElementById('bdSubtotalLabel').textContent = 'Subtotal (' + qtyTexto + ')';
+    document.getElementById('bdSubtotal').textContent = formatCLP(subtotal);
+    let envioTxt;
+    if (esRetiro) envioTxt = 'Gratis';
+    else if (sumaEnvio) envioTxt = costo ? formatCLP(costo) : 'Elige tu región';
+    else envioTxt = 'Por pagar al recibir';
+    document.getElementById('bdEnvio').textContent = envioTxt;
+    document.getElementById('bdTotal').textContent = formatCLP(total);
+
+    const nota = document.getElementById('bdNota');
+    if (!esRetiro && !sumaEnvio) {
+      nota.textContent = costo
+        ? 'El envío (aprox. ' + formatCLP(costo) + ') lo pagas a Blue Express al recibir tu pedido.'
+        : 'El envío lo pagas a Blue Express al recibir tu pedido.';
+      nota.hidden = false;
+    } else {
+      nota.hidden = true;
+    }
+
     actualizarPreciosEnvio();
   }
 
   function actualizarPreciosEnvio() {
     const region = document.getElementById('region').value;
     const tier = tierDeRegion(region);
-    const precioDomicilioEl = document.getElementById('precioDomicilio');
-    const precioSucursalEl = document.getElementById('precioSucursal');
+    const porPagarEl = document.getElementById('precioDomicilioPorPagar');
+    const domicilioPagadoEl = document.getElementById('precioDomicilioPagado');
+    const sucursalEl = document.getElementById('precioSucursal');
 
     if (!tier) {
-      precioDomicilioEl.textContent = '-- aprox';
-      precioSucursalEl.textContent = '-- aprox';
-      state.costoEnvio = 0;
+      porPagarEl.textContent = '-- aprox';
+      domicilioPagadoEl.textContent = '-- aprox';
+      sucursalEl.textContent = '-- aprox';
       return;
     }
 
-    precioDomicilioEl.textContent = formatCLP(TARIFAS_ENVIO[tier].domicilio) + ' aprox';
-    precioSucursalEl.textContent = formatCLP(TARIFAS_ENVIO[tier].sucursal) + ' aprox';
-
-    if (state.tipoEntrega === 'Envío a sucursal') state.costoEnvio = TARIFAS_ENVIO[tier].sucursal;
-    else if (state.tipoEntrega === 'Envío a domicilio') state.costoEnvio = TARIFAS_ENVIO[tier].domicilio;
-    else state.costoEnvio = 0;
+    // "por pagar": referencia de lo que cobra Blue Express al recibir.
+    // "pagar ahora" y sucursal: lo que se suma al total de la transferencia.
+    porPagarEl.textContent = formatCLP(TARIFAS_ENVIO[tier].domicilio) + ' aprox';
+    domicilioPagadoEl.textContent = '+ ' + formatCLP(TARIFAS_ENVIO[tier].domicilio);
+    sucursalEl.textContent = '+ ' + formatCLP(TARIFAS_ENVIO[tier].sucursal);
   }
 
-  /* ---------------------- 3 opciones: domicilio / sucursal / retiro ----------------------
+  /* ---------------------- 4 opciones de entrega ----------------------
      Los campos de dirección (región/comuna/dirección/depto) son iguales y
-     obligatorios para las 3 opciones, y conservan lo que la persona
+     obligatorios para todas las opciones, y conservan lo que la persona
      escribió aunque cambie de opción. */
   function actualizarOpcionEntrega() {
     const seleccionado = document.querySelector('input[name="tipoEntregaOpcion"]:checked').value;
-    const esRetiro = seleccionado === 'retiro';
 
-    state.tipoEntrega = esRetiro ? 'Retiro' : (seleccionado === 'sucursal' ? 'Envío a sucursal' : 'Envío a domicilio');
+    if (seleccionado === 'retiro') {
+      state.tipoEntrega = 'Retiro';
+      state.envioPagado = false;
+    } else if (seleccionado === 'sucursal') {
+      state.tipoEntrega = 'Envío a sucursal';
+      state.envioPagado = true; // Blue Express solo admite pago adelantado en puntos
+    } else if (seleccionado === 'domicilio_pagado') {
+      state.tipoEntrega = 'Envío a domicilio';
+      state.envioPagado = true;
+    } else {
+      state.tipoEntrega = 'Envío a domicilio';
+      state.envioPagado = false;
+    }
 
     actualizarResumenPedido();
   }
@@ -3614,6 +3692,9 @@
 
       const correo = document.getElementById('correo').value.trim();
       const subtotalProductos = PRODUCT.priceFinal * state.qty;
+      // Envío que se suma a la transferencia (solo domicilio pagado y sucursal).
+      const envioIncluido = (state.envioPagado && state.tipoEntrega !== 'Retiro') ? state.costoEnvio : 0;
+      const totalTransferido = subtotalProductos + envioIncluido;
 
       const payload = {
         nombre: document.getElementById('nombre').value.trim(),
@@ -3627,7 +3708,11 @@
         direccion: document.getElementById('direccion').value.trim(),
         depto: document.getElementById('depto').value.trim(),
         cantidad: state.qty,
-        total: subtotalProductos, // el envío es "por pagar" (al recibir/retirar), no se cobra acá
+        total: totalTransferido, // lo que el cliente transfirió: álbum + envío si lo pagó por adelantado
+        subtotal: subtotalProductos,
+        costoEnvio: state.tipoEntrega === 'Retiro' ? 0 : state.costoEnvio, // referencia (aprox.)
+        envioPagado: envioIncluido > 0, // true = ya viene pagado en la transferencia
+        pagoEnvio: state.tipoEntrega === 'Retiro' ? 'Sin envío (retiro en Temuco)' : (state.envioPagado ? 'Pagado en la compra' : 'Por pagar al recibir'),
         // Portada + Foto 01..40 + Sobre: links reales en imgbb, recién subidos arriba.
         fotos: fotos,
         comprobanteUrl: comprobanteUrl,
