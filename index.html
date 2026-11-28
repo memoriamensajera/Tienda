@@ -324,6 +324,8 @@
   .delivery-option-title{font-size:14px;font-weight:600;color:var(--ink);}
   .delivery-option-desc{font-size:12.5px;color:#6b6b6b;}
   .delivery-option-price{font-size:13px;font-weight:500;color:#8f8f8f;white-space:nowrap;margin-top:1px;}
+  /* precio que SE SUMA al total a transferir: destacado, para no confundirlo con el "por pagar" (gris) */
+  .delivery-option-price.is-added{font-size:14px;font-weight:700;color:var(--blue-deep);}
 
   /* ---------- tarjeta de pago (Transferencia) ---------- */
   .payment-option{
@@ -1618,7 +1620,7 @@
               <span class="delivery-option-title">Envío a domicilio, pagar ahora</span>
               <span class="delivery-option-desc">Sumamos el despacho a tu transferencia y no pagas nada al recibir</span>
             </span>
-            <span class="delivery-option-price" id="precioDomicilioPagado">-- aprox</span>
+            <span class="delivery-option-price is-added" id="precioDomicilioPagado">-- aprox</span>
           </label>
 
           <label class="delivery-option-row">
@@ -1628,7 +1630,7 @@
               <span class="delivery-option-title">Retiro en Punto Blue Express más cercano</span>
               <span class="delivery-option-desc">Solo se paga por adelantado: sumamos el despacho a tu transferencia</span>
             </span>
-            <span class="delivery-option-price" id="precioSucursal">-- aprox</span>
+            <span class="delivery-option-price is-added" id="precioSucursal">-- aprox</span>
           </label>
 
           <label class="delivery-option-row">
@@ -3327,7 +3329,7 @@
 
     // "por pagar": referencia de lo que cobra Blue Express al recibir.
     // "pagar ahora" y sucursal: lo que se suma al total de la transferencia.
-    porPagarEl.textContent = formatCLP(TARIFAS_ENVIO[tier].domicilio) + ' aprox';
+    porPagarEl.textContent = formatCLP(TARIFAS_ENVIO[tier].domicilio) + ' aprox.';
     domicilioPagadoEl.textContent = '+ ' + formatCLP(TARIFAS_ENVIO[tier].domicilio);
     sucursalEl.textContent = '+ ' + formatCLP(TARIFAS_ENVIO[tier].sucursal);
   }
