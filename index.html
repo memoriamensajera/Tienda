@@ -187,17 +187,80 @@
   /* aviso de plazo de entrega */
   .ship-note{
     display:flex;align-items:center;gap:12px;
-    border:1px solid #43a193;background:rgb(239 250 253);color:#07695c;
-    border-radius:9px;padding:12px 14px;margin:0 0 22px;
+    background:none;border:0;color:#3d7f74;
+    border-radius:0;padding:0 2px;margin:30px 0 26px; /* 10px de las cajas + 30px = ~40px de aire sobre el aviso */
   }
   .ship-note-icon{
-    flex:none;width:38px;height:38px;border-radius:50%;
-    background:#07695c;color:#fff;display:flex;align-items:center;justify-content:center;
+    flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;
+    padding:2px 14px 2px 0;border-right:1px solid rgba(61,127,116,.35);
+    color:#3d7f74;
   }
-  .ship-note-icon svg{width:20px;height:20px;}
-  .ship-note p{margin:0;font-size:14px;line-height:1.45;color:#07695c;}
-  .price-final{font-size:26px;font-weight:700;color:var(--blue-deep);}
-  .price-prev{font-size:16px;color:#6b6b6b;text-decoration:line-through;}
+  .ship-note-icon svg{width:24px;height:24px;}
+  .ship-note p{margin:0;font-size:13.5px;line-height:1.45;color:#3d7f74;}
+  .ship-note p strong{color:#2c6a60;}
+  /* carta personalizada (cross-sell) */
+  .carta-box{
+    border:1px solid var(--blue-bg);background:#F5FAFE;border-radius:9px; /* mismos celestes del acordeón "Cómo imprimir" */
+    margin:0 0 10px;transition:border-color .2s,background .2s;
+  }
+  .carta-box.is-on{border-color:var(--blue-deep);background:#F5FAFE;}
+  .carta-head{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;}
+  .carta-icon{
+    flex:none;width:38px;height:38px;border-radius:50%;
+    background:rgb(218 239 255);color:var(--blue-deep);display:flex;align-items:center;justify-content:center;
+  }
+  .carta-icon svg{width:20px;height:20px;}
+  .carta-title{flex:1;margin:0;font-size:14px;line-height:1.35;font-weight:600;color:#26407f;}
+  .carta-price{flex:none;font-size:14px;font-weight:700;color:var(--blue-deep);white-space:nowrap;}
+  .carta-switch{position:relative;flex:none;width:42px;height:24px;}
+  .carta-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1;}
+  .carta-switch-track{
+    position:absolute;inset:0;border-radius:99px;background:#c6cbd6;transition:background .2s;
+  }
+  .carta-switch-track::after{
+    content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;
+  }
+  .carta-switch input:checked + .carta-switch-track{background:var(--blue-deep);}
+  .carta-switch input:checked + .carta-switch-track::after{transform:translateX(18px);}
+  .carta-switch input:focus-visible + .carta-switch-track{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .carta-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  .carta-box.is-on .carta-body{grid-template-rows:1fr;}
+  .carta-body-inner{overflow:hidden;min-height:0;}
+  .carta-fields{margin:0 14px 14px;border:1px solid #b9c8ee;border-radius:8px;background:#fff;overflow:hidden;}
+  .carta-fields:focus-within{border-color:var(--blue-deep);}
+  .carta-msg{
+    display:block;width:100%;min-height:128px;resize:vertical;border:0;outline:0;
+    padding:12px 14px 4px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:transparent;
+  }
+  .carta-count{display:block;text-align:right;padding:0 14px 8px;font-size:11.5px;color:#8f8f8f;}
+  .carta-sign-row{display:flex;align-items:center;gap:10px;border-top:1px solid #dfe5f4;padding:0 14px;}
+  .carta-sign{
+    flex:1;min-width:0;border:0;outline:0;padding:11px 0;font:inherit;font-size:14px;
+    font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;color:var(--ink);background:transparent;
+  }
+  .carta-sign-row .carta-count{padding:0;white-space:nowrap;}
+  @media (prefers-reduced-motion:reduce){.carta-body,.carta-switch-track,.carta-switch-track::after{transition:none;}}
+  /* carta editable en el pago */
+  .checkout-carta{margin:0 0 24px;padding:14px;border:1px solid var(--blue-bg);background:#F5FAFE;border-radius:9px;}
+  .checkout-carta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;transition:margin .28s ease;}
+  .checkout-carta.is-off{background:transparent;}
+  .checkout-carta.is-off .checkout-carta-head{margin-bottom:0;}
+  .checkout-carta.is-off .checkout-carta-title{color:#8a8a8a;}
+  .checkout-carta.is-off .checkout-carta-quitar{color:var(--blue-deep);font-weight:600;}
+  .checkout-carta-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s ease;}
+  .checkout-carta.is-off .checkout-carta-body{grid-template-rows:0fr;}
+  .checkout-carta-inner{overflow:hidden;min-height:0;}
+  @media (prefers-reduced-motion:reduce){.checkout-carta-body,.checkout-carta-head{transition:none;}}
+  .checkout-carta-title{font-size:14px;font-weight:600;color:#26407f;}
+  .checkout-carta-quitar{all:unset;cursor:pointer;font-size:12.5px;color:#8a8a8a;text-decoration:underline;}
+  .checkout-carta-quitar:hover{color:var(--error);}
+  .checkout-carta.is-off .checkout-carta-quitar:hover{color:#26407f;}
+  .checkout-carta-quitar:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:3px;}
+  .checkout-carta .carta-fields{margin:0;}
+  .checkout-carta-hint{margin:8px 0 0;font-size:12.5px;color:#6b6b6b;}
+  .price-final{font-size:26px;font-weight:700;color:var(--blue-deep);display:inline-block;}
+  .price-prev{font-size:16px;color:#6b6b6b;text-decoration:line-through;display:inline-block;}
   .price-badge{
     font-size:12px;font-weight:600;color:#1c3f91;
     background:var(--blue-bg);padding:3px 9px;border-radius:99px;
@@ -1183,8 +1246,7 @@
 
         <p class="product-desc">
           No pierdas tus recuerdos entre las miles de fotos en tu celular,
-          materializa tus memorias con este álbum. Eliges hasta 40 fotos,
-          escoges la portada y nosotros armamos el resto.
+          materializa tus memorias con este álbum.
         </p>
 
         <div class="qty-row">
@@ -1196,8 +1258,44 @@
           </div>
         </div>
 
+        <div class="carta-box" id="regaloBox">
+          <label class="carta-head" for="regaloToggle">
+            <span class="carta-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg></span>
+            <span class="carta-title">Enviar envuelto en papel de regalo</span>
+            <span class="carta-price" id="regaloPrecio">+ $1.500</span>
+            <span class="carta-switch">
+              <input type="checkbox" id="regaloToggle" role="switch">
+              <span class="carta-switch-track"></span>
+            </span>
+          </label>
+        </div>
+
+        <div class="carta-box" id="cartaBox">
+          <label class="carta-head" for="cartaToggle">
+            <span class="carta-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg></span>
+            <span class="carta-title">Agrega una carta personalizada</span>
+            <span class="carta-price" id="cartaPrecio">+ $1.500</span>
+            <span class="carta-switch">
+              <input type="checkbox" id="cartaToggle" role="switch" aria-controls="cartaBody" aria-expanded="false">
+              <span class="carta-switch-track"></span>
+            </span>
+          </label>
+          <div class="carta-body" id="cartaBody">
+            <div class="carta-body-inner">
+              <div class="carta-fields">
+                <textarea class="carta-msg" id="cartaMensaje" maxlength="400" placeholder="Escribe tu mensaje..." aria-label="Mensaje de la carta"></textarea>
+                <span class="carta-count" id="cartaMensajeCount">0/400</span>
+                <div class="carta-sign-row">
+                  <input class="carta-sign" id="cartaFirma" type="text" maxlength="25" placeholder="Firma..." aria-label="Firma de la carta" autocomplete="off">
+                  <span class="carta-count" id="cartaFirmaCount">0/25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="ship-note">
-          <span class="ship-note-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/></svg></span>
+          <span class="ship-note-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 6.5A1.5 1.5 0 0 1 3 5h10.5A1.5 1.5 0 0 1 15 6.5V9h3.7a1.5 1.5 0 0 1 1.2.6l2.5 3.3c.2.27.1.4.1.8V17a1 1 0 0 1-1 1H1.5z"/><circle cx="7" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg></span>
           <p>Si compras hoy, tu álbum estará listo de <strong>1 a 2 días hábiles</strong> después de confirmar el pago.</p>
         </div>
 
@@ -1313,7 +1411,7 @@
         <!-- PASO 3 -->
         <section class="album-panel" data-panel="3">
           <p class="album-eyebrow">Tus recuerdos están más cerca</p>
-          <p class="album-final-title">Tu Album<br>Ya Esta Listo</p>
+          <p class="album-final-title">Tu Álbum<br>Está Casi Listo</p>
           <div class="album-stage">
             <div class="album-group">
               <img class="album-decor-stamps" data-decor-top src="" alt="">
@@ -1521,6 +1619,26 @@
         <span class="order-summary-price" id="orderTotalTextTop">$9.990</span>
       </div>
 
+      <div class="checkout-carta" id="checkoutCarta" hidden>
+        <div class="checkout-carta-head">
+          <span class="checkout-carta-title" id="checkoutCartaTitulo">Tu carta personalizada</span>
+          <button type="button" class="checkout-carta-quitar" id="cartaQuitar">Quitar carta</button>
+        </div>
+        <div class="checkout-carta-body">
+          <div class="checkout-carta-inner">
+            <div class="carta-fields">
+              <textarea class="carta-msg" id="cartaMensajePago" maxlength="400" placeholder="Escribe tu mensaje..." aria-label="Mensaje de la carta"></textarea>
+              <span class="carta-count" id="cartaMensajePagoCount">0/400</span>
+              <div class="carta-sign-row">
+                <input class="carta-sign" id="cartaFirmaPago" type="text" maxlength="25" placeholder="Firma..." aria-label="Firma de la carta" autocomplete="off">
+                <span class="carta-count" id="cartaFirmaPagoCount">0/25</span>
+              </div>
+            </div>
+            <p class="checkout-carta-hint">Puedes cambiarla hasta el momento de enviar tu pedido.</p>
+          </div>
+        </div>
+      </div>
+
       <form id="checkoutForm" novalidate>
         <h2 class="checkout-stage-title">Contacto</h2>
 
@@ -1688,6 +1806,8 @@
         </div>
         <dl class="order-breakdown" id="orderBreakdown">
           <div><dt id="bdSubtotalLabel">Subtotal (1 copia)</dt><dd id="bdSubtotal">$9.990</dd></div>
+          <div id="bdCartaRow" hidden><dt>Carta personalizada</dt><dd id="bdCarta">$1.500</dd></div>
+          <div id="bdRegaloRow" hidden><dt>Papel de regalo</dt><dd id="bdRegalo">$1.500</dd></div>
           <div><dt>Envío</dt><dd id="bdEnvio">—</dd></div>
           <div class="order-breakdown-total"><dt>Total a transferir</dt><dd id="bdTotal">$9.990</dd></div>
         </dl>
@@ -3161,10 +3281,14 @@
     title: 'Álbum de 40 Fotos + Portada Personalizada',
     priceFinal: 9990,
     pricePrev: 13990,
+    precioCarta: 1500, // extra opcional: carta con mensaje personalizado (una por pedido)
+    precioRegalo: 1500, // extra opcional: enviar envuelto en papel de regalo
+    regaloPorCopia: false, // false = $1.500 una sola vez por pedido; true = $1.500 por cada copia
     images: [
       'assets/img/album-1.webp',
       'assets/img/album-2.webp',
       'assets/img/album-3.webp',
+      'assets/img/mensaje-personalizado.webp', // penúltima
       'assets/img/album-4.webp',
     ],
   };
@@ -3182,7 +3306,16 @@
     tipoEntrega: 'Envío a domicilio', // 'Retiro' | 'Envío a domicilio' | 'Envío a sucursal'
     envioPagado: false, // true = el envío se suma a la transferencia; false = por pagar (domicilio) o sin envío (retiro)
     costoEnvio: 0,      // costo del envío según región y modalidad (0 si no hay región o es retiro)
+    carta: false,       // true = agregó la carta personalizada (+ PRODUCT.precioCarta, una sola vez)
+    regalo: false,      // true = pidió el envío en papel de regalo (+ PRODUCT.precioRegalo)
+    cartaTocada: false, // true = ya activó la carta alguna vez (el bloque del pago queda visible, plegado si la quita)
   };
+
+  // La carta suma apenas se activa el interruptor (el precio sube al instante).
+  function cartaActiva() { return state.carta; }
+  function montoCarta() { return cartaActiva() ? PRODUCT.precioCarta : 0; }
+  function montoRegalo() { return state.regalo ? PRODUCT.precioRegalo * (PRODUCT.regaloPorCopia ? state.qty : 1) : 0; }
+  function extrasPedido() { return montoCarta() + montoRegalo(); }
 
   /* ---------------------- tarifas de envío (Blue Express) ----------------------
      Lógica geográfica desde Temuco (origen), de norte a sur:
@@ -3248,8 +3381,47 @@
   renderGallery();
 
   /* ---------------------- precio + cantidad ---------------------- */
-  document.getElementById('priceFinal').textContent = formatCLP(PRODUCT.priceFinal);
-  document.getElementById('pricePrev').textContent = formatCLP(PRODUCT.pricePrev);
+  /* Precio grande de la página: copias × precio + carta (si la agregó), con animación de conteo.
+     El "% OFF" es el del álbum por unidad y no cambia. */
+  /* Transición elegante: el monto actual se desvanece apenas y el nuevo entra
+     con un fundido corto (sin pasar por números intermedios). */
+  const animPrecio = new WeakMap();
+  function animarMonto(el, hasta, animar) {
+    const textoNuevo = formatCLP(hasta);
+    const previo = animPrecio.get(el);
+    if (previo) { previo.cancelado = true; previo.anims.forEach(a => a.cancel()); animPrecio.delete(el); }
+    const valorActual = parseInt(String(el.textContent).replace(/\D/g, ''), 10);
+    const sinAnimacion = !animar || !el.animate || valorActual === hasta ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (sinAnimacion) { el.textContent = textoNuevo; return; }
+
+    const sube = hasta > valorActual;
+    const desplaza = sube ? 5 : -5; // sube: el nuevo entra desde abajo; baja: desde arriba
+    const estado = { cancelado: false, anims: [] };
+    animPrecio.set(el, estado);
+
+    const salida = el.animate(
+      [{ opacity: 1, transform: 'translateY(0)' }, { opacity: 0, transform: 'translateY(' + (-desplaza) + 'px)' }],
+      { duration: 130, easing: 'ease-in', fill: 'forwards' }
+    );
+    estado.anims.push(salida);
+    salida.onfinish = () => {
+      if (estado.cancelado) return;
+      el.textContent = textoNuevo;
+      const entrada = el.animate(
+        [{ opacity: 0, transform: 'translateY(' + desplaza + 'px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 240, easing: 'cubic-bezier(.22,.8,.3,1)' }
+      );
+      estado.anims.push(entrada);
+      salida.cancel(); // suelta el "forwards" para que no se quede invisible
+      entrada.onfinish = () => { if (animPrecio.get(el) === estado) animPrecio.delete(el); };
+    };
+  }
+  function actualizarPrecioPagina(animar) {
+    animarMonto(document.getElementById('priceFinal'), PRODUCT.priceFinal * state.qty + extrasPedido(), animar);
+    animarMonto(document.getElementById('pricePrev'), PRODUCT.pricePrev * state.qty + extrasPedido(), animar);
+  }
+  actualizarPrecioPagina(false);
   const discountPct = Math.round((1 - PRODUCT.priceFinal / PRODUCT.pricePrev) * 100);
   document.getElementById('priceBadge').textContent = discountPct + '% OFF';
 
@@ -3263,8 +3435,10 @@
          así que el envío siempre se suma al total a transferir.
      "envioPagado" indica si el envío va incluido en la transferencia. */
   function actualizarResumenPedido() {
-    const subtotal = PRODUCT.priceFinal * state.qty;
+    const subtotal = PRODUCT.priceFinal * state.qty; // solo las copias
+    const extras = extrasPedido(); // carta + papel de regalo
     const qtyTexto = state.qty + (state.qty === 1 ? ' copia' : ' copias');
+    const qtyTextoConExtras = qtyTexto + (cartaActiva() ? ' + carta' : '') + (state.regalo ? ' + papel de regalo' : '');
     const region = document.getElementById('region').value;
     const tier = tierDeRegion(region);
 
@@ -3278,13 +3452,13 @@
 
     const esRetiro = state.tipoEntrega === 'Retiro';
     const sumaEnvio = state.envioPagado && !esRetiro;
-    const total = subtotal + (sumaEnvio ? costo : 0);
+    const total = subtotal + extras + (sumaEnvio ? costo : 0);
 
-    document.getElementById('orderQtyTextTop').textContent = qtyTexto;
-    document.getElementById('orderTotalTextTop').textContent = formatCLP(subtotal);
+    document.getElementById('orderQtyTextTop').textContent = qtyTextoConExtras;
+    document.getElementById('orderTotalTextTop').textContent = formatCLP(subtotal + extras);
 
     // Texto bajo "Total a transferir"
-    let detalle = qtyTexto;
+    let detalle = qtyTextoConExtras;
     if (!esRetiro && !sumaEnvio) detalle += ' + envío por pagar';
     if (sumaEnvio) detalle += costo ? ' + envío' : ' + envío (elige tu región)';
     document.getElementById('orderQtyText').textContent = detalle;
@@ -3293,6 +3467,10 @@
     // Desglose: Subtotal / Envío / Total
     document.getElementById('bdSubtotalLabel').textContent = 'Subtotal (' + qtyTexto + ')';
     document.getElementById('bdSubtotal').textContent = formatCLP(subtotal);
+    document.getElementById('bdCartaRow').hidden = !cartaActiva();
+    document.getElementById('bdCarta').textContent = formatCLP(montoCarta());
+    document.getElementById('bdRegaloRow').hidden = !state.regalo;
+    document.getElementById('bdRegalo').textContent = formatCLP(montoRegalo());
     let envioTxt;
     if (esRetiro) envioTxt = 'Gratis';
     else if (sumaEnvio) envioTxt = costo ? formatCLP(costo) : 'Elige tu región';
@@ -3310,6 +3488,13 @@
       nota.hidden = true;
     }
 
+    if (state.carta) state.cartaTocada = true;
+    const bloqueCarta = document.getElementById('checkoutCarta');
+    bloqueCarta.hidden = !(state.carta || state.cartaTocada);
+    bloqueCarta.classList.toggle('is-off', !state.carta);
+    document.getElementById('checkoutCartaTitulo').textContent = state.carta ? 'Tu carta personalizada' : 'Sin carta';
+    document.getElementById('cartaQuitar').textContent = state.carta ? 'Quitar carta' : 'Agregar carta (+ ' + formatCLP(PRODUCT.precioCarta) + ')';
+    actualizarPrecioPagina(true);
     actualizarPreciosEnvio();
   }
 
@@ -3377,6 +3562,72 @@
     qtyValueEl.textContent = state.qty;
     actualizarResumenPedido();
   });
+
+  /* ---------------------- carta personalizada (+ $1.500, una por pedido) ----------------------
+     Muestra/oculta el recuadro, cuenta caracteres y suma $1.500 (una sola vez,
+     sin importar las copias). */
+  (function () {
+    const box = document.getElementById('cartaBox');
+    const toggle = document.getElementById('cartaToggle');
+    const msg = document.getElementById('cartaMensaje');
+    const firma = document.getElementById('cartaFirma');
+    const msgCount = document.getElementById('cartaMensajeCount');
+    const firmaCount = document.getElementById('cartaFirmaCount');
+    if (!box || !toggle) return;
+    toggle.addEventListener('change', () => {
+      box.classList.toggle('is-on', toggle.checked);
+      toggle.setAttribute('aria-expanded', String(toggle.checked));
+      state.carta = toggle.checked;
+      actualizarResumenPedido(); // suma/resta los $1.500 en el precio y en el pago
+      if (toggle.checked) setTimeout(() => msg.focus({ preventScroll: true }), 300);
+    });
+    msg.addEventListener('input', () => { msgCount.textContent = msg.value.length + '/400'; });
+    firma.addEventListener('input', () => { firmaCount.textContent = firma.value.length + '/25'; });
+  })();
+
+  /* ---------------------- carta en el pago: se ve de nuevo y se puede editar ----------------------
+     Los campos del pago y los de la página del producto están sincronizados en ambos
+     sentidos (el pedido siempre sale con lo último que se escribió). */
+  (function () {
+    const pares = [
+      { a: document.getElementById('cartaMensaje'), b: document.getElementById('cartaMensajePago'),
+        ca: document.getElementById('cartaMensajeCount'), cb: document.getElementById('cartaMensajePagoCount'), max: 400 },
+      { a: document.getElementById('cartaFirma'), b: document.getElementById('cartaFirmaPago'),
+        ca: document.getElementById('cartaFirmaCount'), cb: document.getElementById('cartaFirmaPagoCount'), max: 25 },
+    ];
+    pares.forEach((par) => {
+      const sincroniza = (origen, destino) => () => {
+        destino.value = origen.value;
+        par.ca.textContent = par.cb.textContent = origen.value.length + '/' + par.max;
+        const err = document.getElementById('checkoutError');
+        if (err && err.dataset.tipo === 'carta' && document.getElementById('cartaMensaje').value.trim()) {
+          err.hidden = true; delete err.dataset.tipo;
+        }
+      };
+      par.a.addEventListener('input', sincroniza(par.a, par.b));
+      par.b.addEventListener('input', sincroniza(par.b, par.a));
+    });
+    // "Quitar carta" pliega el bloque ("Sin carta"); "Agregar carta" lo vuelve a abrir con el texto que había.
+    document.getElementById('cartaQuitar').addEventListener('click', () => {
+      const t = document.getElementById('cartaToggle');
+      const agregar = !t.checked;
+      t.checked = agregar;
+      t.dispatchEvent(new Event('change'));
+      if (agregar) setTimeout(() => document.getElementById('cartaMensajePago').focus({ preventScroll: true }), 300);
+    });
+  })();
+
+  /* ---------------------- papel de regalo (+ $1.500) ---------------------- */
+  (function () {
+    const box = document.getElementById('regaloBox');
+    const toggle = document.getElementById('regaloToggle');
+    if (!box || !toggle) return;
+    toggle.addEventListener('change', () => {
+      box.classList.toggle('is-on', toggle.checked);
+      state.regalo = toggle.checked;
+      actualizarResumenPedido();
+    });
+  })();
 
   /* ---------------------- del wizard de fotos al checkout ----------------------
      El wizard de armado del álbum (embebido más arriba) llama a
@@ -3657,6 +3908,15 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!state.comprobanteFile) { setFieldError('group-comprobante', true); refrescarBotonPago(); }
+    if (state.carta && !document.getElementById('cartaMensaje').value.trim()) {
+      checkoutErrorEl.textContent = 'Agregaste una carta personalizada pero no escribiste el mensaje. Escríbelo en el recuadro de tu carta o quítala.';
+      checkoutErrorEl.dataset.tipo = 'carta';
+      checkoutErrorEl.hidden = false;
+      const campoCarta = document.getElementById('cartaMensajePago');
+      campoCarta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      campoCarta.focus({ preventScroll: true });
+      return;
+    }
     if (!validateForm()) { mostrarErrorCampos(); return; }
 
     checkoutErrorEl.hidden = true;
@@ -3693,10 +3953,13 @@
       }
 
       const correo = document.getElementById('correo').value.trim();
-      const subtotalProductos = PRODUCT.priceFinal * state.qty;
+      const subtotalProductos = PRODUCT.priceFinal * state.qty; // solo las copias
+      const precioCarta = montoCarta();
+      const precioRegalo = montoRegalo();
+      const extrasTotal = precioCarta + precioRegalo;
       // Envío que se suma a la transferencia (solo domicilio pagado y sucursal).
       const envioIncluido = (state.envioPagado && state.tipoEntrega !== 'Retiro') ? state.costoEnvio : 0;
-      const totalTransferido = subtotalProductos + envioIncluido;
+      const totalTransferido = subtotalProductos + extrasTotal + envioIncluido;
 
       const payload = {
         nombre: document.getElementById('nombre').value.trim(),
@@ -3712,6 +3975,12 @@
         cantidad: state.qty,
         total: totalTransferido, // lo que el cliente transfirió: álbum + envío si lo pagó por adelantado
         subtotal: subtotalProductos,
+        carta: cartaActiva(),
+        precioCarta: precioCarta,
+        papelRegalo: state.regalo,
+        precioRegalo: precioRegalo,
+        cartaMensaje: cartaActiva() ? document.getElementById('cartaMensaje').value.trim() : '',
+        cartaFirma: cartaActiva() ? document.getElementById('cartaFirma').value.trim() : '',
         costoEnvio: state.tipoEntrega === 'Retiro' ? 0 : state.costoEnvio, // referencia (aprox.)
         envioPagado: envioIncluido > 0, // true = ya viene pagado en la transferencia
         pagoEnvio: state.tipoEntrega === 'Retiro' ? 'Sin envío (retiro en Temuco)' : (state.envioPagado ? 'Pagado en la compra' : 'Por pagar al recibir'),
@@ -3748,7 +4017,7 @@
         sessionStorage.setItem('mm_pedido', JSON.stringify({
           pedido: resultado.numPedido,
           correo: correo,
-          total: subtotalProductos,
+          total: subtotalProductos + extrasTotal,
           cantidad: state.qty,
         }));
         sessionStorage.setItem('mm_compra_enviada', '1');
