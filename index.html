@@ -3454,15 +3454,14 @@
     const sumaEnvio = state.envioPagado && !esRetiro;
     const total = subtotal + extras + (sumaEnvio ? costo : 0);
 
-    document.getElementById('orderQtyTextTop').textContent = qtyTextoConExtras;
-    document.getElementById('orderTotalTextTop').textContent = formatCLP(subtotal + extras);
 
     // Texto bajo "Total a transferir"
     let detalle = qtyTextoConExtras;
     if (!esRetiro && !sumaEnvio) detalle += ' + envío por pagar';
     if (sumaEnvio) detalle += costo ? ' + envío' : ' + envío (elige tu región)';
-    document.getElementById('orderQtyText').textContent = detalle;
-    document.getElementById('orderTotalText').textContent = formatCLP(total);
+    // El resumen de arriba y el total de abajo muestran SIEMPRE el mismo monto y el mismo detalle.
+    ['orderQtyTextTop', 'orderQtyText'].forEach((id) => { document.getElementById(id).textContent = detalle; });
+    ['orderTotalTextTop', 'orderTotalText'].forEach((id) => { document.getElementById(id).textContent = formatCLP(total); });
 
     // Desglose: Subtotal / Envío / Total
     document.getElementById('bdSubtotalLabel').textContent = 'Subtotal (' + qtyTexto + ')';
