@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8CBHQJ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cuéntanos cómo te fue — Memoria Mensajera</title>
+<meta name="description" content="Deja tu reseña y cuéntanos cómo te fue con tu álbum.">
+<!-- Página privada de reseñas: que Google no la indexe. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<!-- Meta Pixel Code (el mismo que en index.html) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1018330134644523');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--blue-deep:#3B62C4;--blue-bg:#AEE0F9;--ink:#242424;--paper:#FBFAF7;--line:#E1E4E0;--success:#2F9E63;--gold:#F2B01E;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+  .site-header{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:center;}
+  .logo img{height:55px;width:auto;}
+  main{max-width:520px;margin:0 auto;padding:44px 20px 70px;}
+  h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.1;margin:0 0 12px;text-align:center;}
+  .lead{font-size:15px;line-height:1.6;color:#4A4A4A;text-align:center;margin:0 0 30px;}
+  .field{margin-bottom:24px;}
+  .field>label,.field>.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:9px;}
+  .opt{font-weight:500;color:#8a8a8a;}
+  .stars{display:flex;justify-content:center;gap:6px;direction:rtl;}
+  .stars input{position:absolute;opacity:0;pointer-events:none;}
+  .stars label{cursor:pointer;padding:2px;line-height:0;}
+  .stars svg{width:46px;height:46px;fill:#E4E1D8;transition:fill .15s,transform .15s;}
+  .stars label:hover svg,.stars label:hover~label svg,.stars input:checked~label svg{fill:var(--gold);}
+  .stars label:active svg{transform:scale(.9);}
+  .stars input:focus-visible+label{outline:2px solid var(--blue-deep);border-radius:6px;}
+  .star-hint{text-align:center;font-size:13px;color:#6b6b6b;min-height:20px;margin-top:8px;}
+  textarea,input[type=text]{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s;}
+  textarea{min-height:120px;resize:vertical;}
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(174,224,249,.6);}
+  .count{text-align:right;font-size:12px;color:#9a9a9a;margin-top:5px;}
+  .foto-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:1.5px dashed #B9C6E6;border-radius:12px;background:#F4F8FD;color:var(--blue-deep);font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+  .foto-btn:hover{background:#EAF3FB;}
+  .foto-prev{position:relative;border-radius:12px;overflow:hidden;background:#EFEDE6;}
+  .foto-prev img{width:100%;max-height:340px;object-fit:cover;}
+  .foto-quitar{position:absolute;top:10px;right:10px;border:0;border-radius:99px;background:rgba(36,36,36,.75);color:#fff;font:inherit;font-size:12px;font-weight:600;padding:7px 12px;cursor:pointer;}
+  .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--blue-deep);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:16px;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .btn:active{transform:scale(.99);}
+  .btn[disabled]{opacity:.55;cursor:default;}
+  .btn-sec{display:inline-block;text-decoration:none;text-align:center;background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue-deep);}
+  .legal{font-size:11.5px;line-height:1.5;color:#9a9a9a;text-align:center;margin:14px 4px 0;}
+  .error{font-size:13px;color:#B3261E;background:#FCEDEC;border-radius:10px;padding:11px 14px;margin-bottom:16px;}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .done{text-align:center;padding-top:20px;}
+  .done-icon{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+  .done p{font-size:15px;line-height:1.65;color:#4A4A4A;margin:0 0 10px;}
+  .done .btn{margin-top:26px;}
+  .redes{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
+  .redes h2{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-deep);margin:0 0 14px;}
+  .redes-row{display:flex;justify-content:center;gap:12px;}
+  .redes a{width:46px;height:46px;border-radius:50%;background:var(--blue-bg);color:var(--blue-deep);display:flex;align-items:center;justify-content:center;transition:transform .15s;}
+  .redes a:hover{transform:translateY(-2px);}
+  .redes svg{width:22px;height:22px;fill:currentColor;}
+  .help{margin-top:26px;font-size:12.5px;color:#6b6b6b;text-align:center;}
+  .help a{color:var(--blue-deep);font-weight:600;}
+  @media (max-width:480px){h1{font-size:32px;}.stars svg{width:42px;height:42px;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="logo"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"></a>
+</header>
+
+<main>
+  <!-- Formulario -->
+  <section id="vistaForm" hidden>
+    <h1>¿Cómo te fue con tu álbum?</h1>
+    <p class="lead">Tu opinión y tu foto nos ayudan muchísimo a seguir creciendo y a que más personas se animen a guardar sus recuerdos.</p>
+
+    <form id="resenaForm" novalidate>
+      <div class="field">
+        <span class="lbl" id="lblEstrellas" style="text-align:center">¿Cómo te fue con tu álbum?</span>
+        <div class="stars" role="radiogroup" aria-labelledby="lblEstrellas">
+          <input type="radio" name="estrellas" id="e5" value="5" checked><label for="e5" title="Quedé feliz"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+          <input type="radio" name="estrellas" id="e4" value="4"><label for="e4" title="Muy bueno"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+          <input type="radio" name="estrellas" id="e3" value="3"><label for="e3" title="Lindo"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+          <input type="radio" name="estrellas" id="e2" value="2"><label for="e2" title="No era lo que esperaba"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+          <input type="radio" name="estrellas" id="e1" value="1"><label for="e1" title="No me gustó"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></label>
+        </div>
+        <div class="star-hint" id="starHint">Quedé feliz</div>
+      </div>
+
+      <div class="field">
+        <label for="comentario">Cuéntanos tu experiencia <span class="opt">(opcional)</span></label>
+        <textarea id="comentario" maxlength="600" placeholder="¿Cómo reaccionó quien lo recibió? ¿Qué fue lo que más te gustó?"></textarea>
+        <div class="count"><span id="cuenta">0</span>/600</div>
+      </div>
+
+      <div class="field">
+        <label for="nombre">Tu nombre <span class="opt">(como quieres que aparezca)</span></label>
+        <input type="text" id="nombre" maxlength="40" placeholder="Ej: Camila" autocomplete="given-name">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Una foto de tu álbum</span>
+        <input type="file" id="fotoInput" accept="image/*" hidden>
+        <button type="button" class="foto-btn" id="fotoBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Subir una foto de mi álbum
+        </button>
+        <div class="foto-prev" id="fotoPrev" hidden>
+          <img id="fotoImg" alt="Vista previa de tu foto">
+          <button type="button" class="foto-quitar" id="fotoQuitar">Quitar</button>
+        </div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>No llenar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+      <div class="error" id="error" hidden></div>
+      <button type="submit" class="btn" id="enviar">Enviar reseña</button>
+      <p class="legal">Al enviar, autorizas a Memoria Mensajera a usar y publicar tu reseña y tu foto (en nuestro sitio y redes sociales) para dar a conocer nuestro trabajo.</p>
+    </form>
+  </section>
+
+  <!-- Gracias -->
+  <section id="vistaGracias" class="done" hidden>
+    <div class="done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h1>¡Muchas gracias!</h1>
+    <p>Leer tu opinión es lo que más nos motiva. Para un emprendimiento pequeño como el nuestro, cada reseña hace una enorme diferencia.</p>
+    <p>¿Conoces a alguien que merezca un recuerdo así?</p>
+    <a class="btn btn-sec" href="/">Regalar otro álbum</a>
+    <div class="redes">
+      <h2>Síguenos y comparte tu álbum</h2>
+      <div class="redes-row">
+        <a href="https://www.instagram.com/memoriamensajera" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2zm0 7.9A3.1 3.1 0 1 1 12 8.9a3.1 3.1 0 0 1 0 6.2zM17.3 6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2.8c-2.5 0-2.8 0-3.8.1-1 0-1.6.2-2.2.4a4.4 4.4 0 0 0-1.6 1 4.4 4.4 0 0 0-1 1.6c-.2.6-.4 1.200-.4 2.200-.1 1-.1 1.300-.1 3.800s0 2.800.1 3.800c0 1 .2 1.600.4 2.200.2.600.6 1.100 1 1.600s1 .8 1.600 1c.6.2 1.200.4 2.200.4 1 .1 1.300.1 3.800.1s2.800 0 3.800-.1c1 0 1.600-.2 2.200-.4a4.400 4.400 0 0 0 2.600-2.600c.2-.6.4-1.200.4-2.200.1-1 .1-1.300.1-3.800s0-2.800-.1-3.800c0-1-.2-1.600-.4-2.200a4.400 4.400 0 0 0-1-1.600 4.400 4.400 0 0 0-1.600-1c-.6-.2-1.200-.4-2.200-.4-1-.1-1.300-.1-3.800-.1zm0 1.700c2.500 0 2.700 0 3.700.1.900 0 1.400.2 1.700.3.400.2.700.4 1 .7.300.3.500.6.700 1 .1.300.3.800.3 1.700.1 1 .1 1.200.1 3.700s0 2.700-.1 3.700c0 .9-.2 1.400-.3 1.700-.2.400-.4.700-.7 1-.3.300-.6.500-1 .7-.3.100-.8.300-1.700.3-1 .1-1.200.1-3.700.1s-2.700 0-3.700-.1c-.9 0-1.400-.2-1.700-.3-.4-.2-.7-.4-1-.7-.3-.3-.5-.6-.7-1-.1-.3-.3-.8-.3-1.700-.1-1-.1-1.200-.1-3.700s0-2.700.1-3.700c0-.9.2-1.400.3-1.700.2-.4.4-.7.7-1 .3-.3.6-.5 1-.7.3-.1.8-.3 1.700-.3 1-.1 1.200-.1 3.700-.1z"/></svg></a>
+        <a href="https://www.facebook.com/people/Memoria-Mensajera/61595749122579/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.2h-3.100V7.800c0-.9.3-1.500 1.600-1.500h1.700V3.400c-.3 0-1.300-.1-2.400-.1-2.400 0-4.100 1.500-4.100 4.200v2.300H7.600V13h2.700v8z"/></svg></a>
+        <a href="https://www.tiktok.com/@memoriamensajera" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.600 3c.3 2.300 1.600 3.700 3.900 3.900v2.900c-1.300.1-2.500-.3-3.800-1.100v5.800c0 3.700-3 5.600-5.900 5.100-2.600-.5-4.400-3-3.900-5.700.5-2.700 3-4.300 5.400-3.800v3c-1.500-.5-2.900.3-3.100 1.600-.2 1.400 1 2.600 2.300 2.400 1-.1 1.800-.9 1.800-2.100V3z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sin pedido -->
+  <section id="vistaSin" class="done" hidden>
+    <h1>Este enlace no es válido</h1>
+    <p>Para dejar tu reseña, usa el botón que te enviamos en el correo de entrega de tu álbum.</p>
+    <a class="btn btn-sec" href="/">Ir al inicio</a>
+  </section>
+
+  <p class="help">¿Dudas? Escríbenos a <a href="mailto:memoriamensajera@gmail.com">memoriamensajera@gmail.com</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKW-3isY-EYpEF6w3wQZQVLs7gtH2KmSUctbmMptmRWYYTxRNXAL3vJp_lutBFH2I/exec';
+  var IMGBB_PROXY_URL = 'https://album-imgbb-proxy.memoriamensajera.workers.dev/';
+  var FORMATO_PEDIDO = /^\d{6}-\d{4}-\d$/;
+  var LADO_MAX = 1600, CALIDAD = 0.85;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var pedido = new URLSearchParams(location.search).get('pedido') || '';
+  var CLAVE = 'mm_resena_' + pedido;
+
+  if (!FORMATO_PEDIDO.test(pedido)) { $('vistaSin').hidden = false; return; }
+  var yaEnviada = false;
+  try { yaEnviada = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
+  if (yaEnviada) { $('vistaGracias').hidden = false; return; }
+  $('vistaForm').hidden = false;
+
+  var TEXTOS = { 1: 'No me gustó', 2: 'No era lo que esperaba', 3: 'Lindo', 4: 'Muy bueno', 5: 'Quedé feliz' };
+  // El enlace del correo puede traer ?e=1..5 (la estrella que tocó el cliente).
+  var pre = new URLSearchParams(location.search).get('e');
+  if (/^[1-5]$/.test(pre)) { $('e' + pre).checked = true; $('starHint').textContent = TEXTOS[pre]; }
+  document.querySelectorAll('input[name=estrellas]').forEach(function (r) {
+    r.addEventListener('change', function () { $('starHint').textContent = TEXTOS[r.value]; $('error').hidden = true; });
+  });
+  $('comentario').addEventListener('input', function () { $('cuenta').textContent = this.value.length; });
+
+  // ---- foto ----
+  var fotoFile = null;
+  $('fotoBtn').addEventListener('click', function () { $('fotoInput').click(); });
+  $('fotoInput').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    fotoFile = f;
+    $('fotoImg').src = URL.createObjectURL(f);
+    $('fotoPrev').hidden = false; $('fotoBtn').hidden = true; $('error').hidden = true;
+  });
+  $('fotoQuitar').addEventListener('click', function () {
+    fotoFile = null; $('fotoInput').value = '';
+    $('fotoPrev').hidden = true; $('fotoBtn').hidden = false;
+  });
+
+  function comprimir(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var e = Math.min(1, LADO_MAX / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * e); c.height = Math.round(img.height * e);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('compresion')); }, 'image/jpeg', CALIDAD);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('lectura')); };
+      img.src = url;
+    });
+  }
+
+  // Sin "expiration": la foto de la reseña debe quedarse (las del álbum caducan a la semana).
+  function subirFoto(blob) {
+    var fd = new FormData();
+    fd.append('image', blob);
+    return fetch(IMGBB_PROXY_URL, { method: 'POST', body: fd })
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var d; try { d = JSON.parse(t); } catch (e) { throw new Error('foto'); }
+        if (d && d.success && d.data && d.data.url) return d.data.url;
+        throw new Error('foto');
+      });
+  }
+
+  function mostrarError(msg) { $('error').textContent = msg; $('error').hidden = false; }
+
+  var enviando = false;
+  $('resenaForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (enviando) return;
+    var sel = document.querySelector('input[name=estrellas]:checked');
+    if (!sel) { mostrarError('Elige cómo te fue con tu álbum.'); return; }
+    if (!fotoFile) { mostrarError('Sube una foto de tu álbum: es lo que más nos ayuda.'); return; }
+    if ($('web').value) { mostrarGracias(); return; } // trampa anti-spam: se simula éxito
+
+    enviando = true; $('enviar').disabled = true; $('error').hidden = true;
+    $('enviar').textContent = 'Subiendo tu foto…';
+
+    var paso = comprimir(fotoFile).then(subirFoto).catch(function () { throw new Error('FOTO'); });
+
+    paso.then(function (urlFoto) {
+      $('enviar').textContent = 'Enviando…';
+      return fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          accion: 'resena', pedido: pedido, estrellas: Number(sel.value),
+          comentario: $('comentario').value.trim(), nombre: $('nombre').value.trim(), foto: urlFoto
+        })
+      });
+    }).then(function (r) { return r.text(); })
+      .then(function (t) {
+        var d; try { d = JSON.parse(t); } catch (e) { throw new Error('RESP'); }
+        if (!d.ok) throw new Error(d.error || 'RESP');
+        try { localStorage.setItem(CLAVE, '1'); } catch (e) {}
+        mostrarGracias();
+      })
+      .catch(function (err) {
+        enviando = false; $('enviar').disabled = false; $('enviar').textContent = 'Enviar reseña';
+        if (err && err.message === 'FOTO') mostrarError('No pudimos subir la foto. Intenta de nuevo o prueba con otra foto.');
+        else mostrarError('No pudimos enviar tu reseña. Revisa tu conexión e intenta de nuevo.');
+      });
+  });
+
+  function mostrarGracias() {
+    $('vistaForm').hidden = true; $('vistaGracias').hidden = false;
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+
+</body>
+</html>
