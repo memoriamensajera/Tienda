@@ -114,6 +114,7 @@
   }
   .gallery{
     padding-bottom:10px;
+    min-width:0;
   }
 
   /* Escritorio/tablet: la galería de la izquierda queda fija (sticky) mientras
@@ -135,7 +136,7 @@
   }
 
   @media (max-width:860px){
-    .product{grid-template-columns:1fr;gap:28px;padding:28px 0 0;}
+    .product{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 0;}
   }
 
   /* galería */
@@ -145,7 +146,9 @@
     background:#EFEDE6;
     aspect-ratio:4/5;
   }
-  .gallery-main img{width:100%;height:100%;object-fit:cover;}
+  .gallery-main{touch-action:pan-y;}
+  .gallery-main img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;}
+  .gallery-thumbs{max-width:100%;-webkit-overflow-scrolling:touch;}
   .gallery-thumbs{
     display:flex;
     gap:10px;
@@ -166,7 +169,7 @@
   .gallery-thumbs img{width:100%;height:100%;object-fit:cover;}
 
   /* info */
-  .product-info{padding-top:4px;padding-bottom:10px;}
+  .product-info{min-width:0;padding-top:4px;padding-bottom:10px;}
   .product-title{
     font-family:'Instrument Serif',serif;
     font-size:clamp(30px,4vw,42px);
@@ -3363,6 +3366,18 @@
   const galleryMainImg = document.getElementById('galleryMainImg');
   const galleryThumbs = document.getElementById('galleryThumbs');
 
+  let fotoActual = 0;
+  function mostrarFoto(i) {
+    const n = PRODUCT.images.length;
+    fotoActual = (i + n) % n;
+    galleryMainImg.src = PRODUCT.images[fotoActual];
+    const bs = galleryThumbs.querySelectorAll('button');
+    bs.forEach((b, k) => b.classList.toggle('is-active', k === fotoActual));
+    const b = bs[fotoActual];
+    if (b && galleryThumbs.scrollWidth > galleryThumbs.clientWidth) {
+      galleryThumbs.scrollTo({ left: b.offsetLeft - (galleryThumbs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    }
+  }
   function renderGallery() {
     galleryThumbs.innerHTML = '';
     PRODUCT.images.forEach((src, i) => {
@@ -3370,14 +3385,23 @@
       btn.className = i === 0 ? 'is-active' : '';
       btn.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' del álbum');
       btn.innerHTML = '<img src="' + src + '" alt="Álbum de 40 fotos personalizado, vista ' + (i + 1) + '" loading="lazy">';
-      btn.addEventListener('click', () => {
-        galleryMainImg.src = src;
-        galleryThumbs.querySelectorAll('button').forEach((b) => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-      });
+      btn.addEventListener('click', () => mostrarFoto(i));
       galleryThumbs.appendChild(btn);
     });
   }
+  /* swipe con el dedo sobre la foto principal */
+  (function () {
+    const zona = galleryMainImg.parentElement;
+    let x0 = null, y0 = 0;
+    zona.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    zona.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) mostrarFoto(fotoActual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    zona.addEventListener('touchcancel', () => { x0 = null; }, { passive: true });
+  })();
   renderGallery();
 
   /* ---------------------- precio + cantidad ---------------------- */
