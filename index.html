@@ -2020,7 +2020,7 @@
   'use strict';
 
   const CONCURRENCY = 3;
-  const MAX_RETRIES = 2;
+  const MAX_RETRIES = 4;
   // Lado máximo (px) de la copia que se mantiene en memoria PERMANENTEMENTE por cada
   // foto (para poder editar: recortar/rotar/espejo/zoom en vivo, en los 40 tiles a la
   // vez). 600px es de sobra para cualquier vista previa en pantalla y evita que
@@ -3336,7 +3336,7 @@
             if (attempt > MAX_RETRIES) {
               throw new Error('Falló ' + etiqueta + ': ' + (err && err.message ? err.message : err));
             }
-            await this.wait(700 * attempt);
+            await this.wait(1200 * attempt);
           }
         }
       }
@@ -4444,8 +4444,31 @@
       console.error('Error al enviar el pedido:', err && err.message ? err.message : err);
       checkoutProgressRow.hidden = true;
       delete checkoutErrorEl.dataset.tipo;
+      const msgErr = err && err.message ? err.message : 'error desconocido';
+      let subidas = 0;
+      try { subidas = window.albumWizardInstance.photos.filter((p) => p.status === 'done').length; } catch (e) {}
+      // Aviso silencioso al dueño para que pueda contactar a quien no pudo terminar.
+      try {
+        fetch(APPS_SCRIPT_URL, {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            accion: 'fallo',
+            nombre: document.getElementById('nombre').value.trim(),
+            apellido: document.getElementById('apellido').value.trim(),
+            correo: document.getElementById('correo').value.trim(),
+            telefono: document.getElementById('telefono').value.trim(),
+            cantidad: state.qty,
+            fotosSubidas: subidas + ' de ' + (window.albumWizardInstance.photos.length || 40),
+            error: msgErr,
+            dispositivo: navigator.userAgent,
+          }),
+        }).catch(() => {});
+      } catch (e) {}
       checkoutErrorEl.textContent =
-        'No pudimos completar tu compra (' + (err && err.message ? err.message : 'error desconocido') + '). Intenta de nuevo o escríbenos a ' + CORREO_CONTACTO + '.';
+        'Tu pedido todavía NO quedó registrado (' + msgErr + '). ' +
+        (subidas > 0 ? 'Ya se subieron ' + subidas + ' fotos y no se repetirán: ' : '') +
+        'revisa tu conexión y presiona "Pagar ahora" otra vez. No cierres ni recargues esta página. Si sigue fallando escríbenos a ' + CORREO_CONTACTO + ' (ya nos llegó un aviso).';
       checkoutErrorEl.hidden = false;
       state.enviando = false;
       refrescarBotonPago();
