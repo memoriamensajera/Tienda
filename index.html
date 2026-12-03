@@ -39,7 +39,7 @@
 <link rel="canonical" href="https://memoriamensajera.cl/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -3827,7 +3827,7 @@
       const res = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ accion: 'cupon', codigo: codigo }),
+        body: JSON.stringify({ accion: 'cupon', codigo: codigo, correo: ((document.getElementById('correo') || {}).value || '').trim() }),
       });
       return JSON.parse(await res.text());
     }
@@ -3903,7 +3903,7 @@
     $('cuponQuitarB').addEventListener('click', () => { $('cuponQuitar').click(); inputB.value = ''; refrescarBtns(); });
     syncB();
     // Se expone para revalidar justo antes de comprar.
-    window.mmCupon = { consultar: consultarCupon, quitar: () => $('cuponQuitar').click(), mensaje: (t) => { abrirResumen(true); abrirB(true); mostrarMsg(t); } };
+    window.mmCupon = { aplicar: (c) => { input.value = c; refrescarBtns(); return aplicar(); }, consultar: consultarCupon, quitar: () => $('cuponQuitar').click(), mensaje: (t) => { abrirResumen(true); abrirB(true); mostrarMsg(t); } };
     vista();
   })();
 
@@ -4585,5 +4585,247 @@
   });
 })();
 </script>
+
+<!-- Pop-up de bienvenida: nombre + correo a cambio del cupón HOLAFOTOS10 -->
+<style>
+  html.mm-pop-abierto{overflow:hidden;}
+  .mm-pop{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
+  .mm-pop.is-open{opacity:1;visibility:visible;}
+  .mm-pop-card{position:relative;width:100%;max-width:400px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .mm-pop.is-open .mm-pop-card{transform:none;}
+  .mm-pop-img{height:210px;background:#EFEDE6 center/cover no-repeat;border-radius:20px 20px 0 0;}
+  .mm-pop-badge{position:absolute;top:10px;left:10px;width:104px;height:104px;display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:auto;filter:drop-shadow(0 3px 6px rgba(20,40,100,.25));}
+  .mm-pop-star{position:absolute;inset:0;width:100%;height:100%;animation:mmgira 22s linear infinite;}
+  .mm-pop-star polygon{fill:#AEE0F9;}
+  .mm-pop-badge-txt{position:relative;display:flex;flex-direction:column;align-items:center;font-family:'Montserrat',sans-serif;color:#1c3f91;line-height:1;text-transform:uppercase;transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+  .mm-pop-badge-txt b{font-weight:800;font-size:27px;letter-spacing:-1px;}
+  .mm-pop-badge-txt i{font-style:normal;font-weight:600;font-size:9.5px;letter-spacing:.3px;margin-top:1px;}
+  @media (hover:hover){.mm-pop-badge:hover{transform:scale(1.15);}.mm-pop-badge:hover .mm-pop-badge-txt{transform:scale(1.08);}}
+  @keyframes mmgira{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){.mm-pop-star{animation:none;}}
+  .mm-pop-x{all:unset;position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#242424;box-shadow:0 1px 4px rgba(0,0,0,.18);}
+  .mm-pop-x:focus-visible{outline:2px solid #3B62C4;outline-offset:2px;}
+  .mm-pop-body{padding:22px 22px 20px;text-align:center;}
+  .mm-pop-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#3B62C4;}
+  .mm-pop h2{margin:0 0 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:45px;line-height:1;color:#242424;}
+  .mm-pop-sub{margin:0 0 18px;font-size:14px;line-height:1.55;color:#5a5a5a;}
+  .mm-pop-form{display:grid;gap:10px;text-align:left;}
+  .mm-pop-form input[type=text],.mm-pop-form input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E1E4E0;border-radius:11px;background:#fff;color:#242424;}
+  .mm-pop-form input:focus{outline:none;border-color:#3B62C4;box-shadow:0 0 0 3px rgba(174,224,249,.6);}
+  .mm-pop-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .mm-pop-err{margin:0;font-size:13px;color:#B3261E;text-align:center;}
+  .mm-pop-btn{all:unset;box-sizing:border-box;display:block;width:100%;text-align:center;cursor:pointer;padding:14px;border-radius:11px;background:#3B62C4;color:#fff;font-size:15.5px;font-weight:700;transition:opacity .15s,transform .1s;}
+  .mm-pop-btn:active{transform:scale(.99);}
+  .mm-pop-btn[disabled]{opacity:.6;cursor:default;}
+  .mm-pop-btn:focus-visible{outline:2px solid #242424;outline-offset:2px;}
+  .mm-pop-no{all:unset;display:inline-block;margin-top:12px;cursor:pointer;font-size:13px;color:#8a8a8a;text-decoration:underline;}
+  .mm-pop-legal{margin:12px 4px 0;font-size:11.5px;line-height:1.5;color:#9a9a9a;}
+  .mm-pop-code{margin:4px 0 14px;padding:16px;border:1.5px dashed #3B62C4;border-radius:13px;background:#F4F8FD;}
+  .mm-pop-code b{display:block;font-family:'Poppins',sans-serif;font-weight:600;font-size:28px;letter-spacing:1.5px;color:#3B62C4;line-height:1.2;}
+  .mm-pop-code span{display:block;margin-top:4px;font-size:13px;color:#5a5a5a;}
+  .mm-pop-chip{all:unset;box-sizing:border-box;position:fixed;left:14px;bottom:14px;z-index:8000;display:inline-flex;align-items:center;gap:8px;padding:10px 15px 10px 12px;border-radius:99px;background:#3B62C4;color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(36,64,140,.35);transition:transform .2s ease,opacity .25s ease;}
+  .mm-pop-chip:hover{transform:translateY(-2px);}
+  .mm-pop-chip:focus-visible{outline:2px solid #242424;outline-offset:2px;}
+  .mm-pop-chip[hidden]{display:none !important;}
+  .mm-pop [hidden]{display:none !important;}
+  @media (prefers-reduced-motion:reduce){.mm-pop,.mm-pop-card{transition:none;}}
+</style>
+
+<div class="mm-pop" id="mmPop" role="dialog" aria-modal="true" aria-labelledby="mmPopTitulo" aria-hidden="true">
+  <div class="mm-pop-card">
+    <button type="button" class="mm-pop-x" id="mmPopX" aria-label="Cerrar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="mm-pop-img" style="background-image:url('assets/img/album-1.webp')"></div>
+    <div class="mm-pop-badge" aria-hidden="true">
+      <svg class="mm-pop-star" viewBox="0 0 100 100"><polygon points="50.0,1.0 58.0,9.8 68.8,4.7 72.8,15.9 84.6,15.4 84.1,27.2 95.3,31.2 90.2,42.0 99.0,50.0 90.2,58.0 95.3,68.8 84.1,72.8 84.6,84.6 72.8,84.1 68.8,95.3 58.0,90.2 50.0,99.0 42.0,90.2 31.2,95.3 27.2,84.1 15.4,84.6 15.9,72.8 4.7,68.8 9.8,58.0 1.0,50.0 9.8,42.0 4.7,31.2 15.9,27.2 15.4,15.4 27.2,15.9 31.2,4.7 42.0,9.8"/></svg>
+      <span class="mm-pop-badge-txt"><b>10%</b><i>DESCUENTO</i></span>
+    </div>
+
+    <div class="mm-pop-body" id="mmPopForm">
+      <p class="mm-pop-kicker">Tus memorias más cerca</p>
+      <h2 id="mmPopTitulo">10% de descuento en tu primera compra</h2>
+      <p class="mm-pop-sub">Desbloquea el descuento para tu primer álbum</p>
+      <form class="mm-pop-form" id="mmPopFormEl" novalidate>
+        <input type="text" id="mmPopNombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40" aria-label="Tu nombre">
+        <input type="email" id="mmPopCorreo" placeholder="Tu correo" autocomplete="email" inputmode="email" maxlength="120" aria-label="Tu correo">
+        <div class="mm-pop-hp" aria-hidden="true"><input type="text" id="mmPopWeb" tabindex="-1" autocomplete="off"></div>
+        <p class="mm-pop-err" id="mmPopErr" role="alert" hidden></p>
+        <button type="submit" class="mm-pop-btn" id="mmPopEnviar">Quiero mi 10%</button>
+      </form>
+      <button type="button" class="mm-pop-no" id="mmPopNo">No, gracias</button>
+      <p class="mm-pop-legal">Recibirás descuentos y novedades de Memoria Mensajera.</p>
+    </div>
+
+    <div class="mm-pop-body" id="mmPopListo" hidden>
+      <p class="mm-pop-kicker">¡Listo!</p>
+      <h2>Tu descuento ya está aplicado</h2>
+      <div class="mm-pop-code"><b id="mmPopCodigo">HOLAFOTOS10</b><span>10% de descuento en tu primera compra</span></div>
+      <p class="mm-pop-sub" style="margin-bottom:16px;">Sigue armando tu álbum: lo descontamos al momento de pagar.</p>
+      <button type="button" class="mm-pop-btn" id="mmPopSeguir">Seguir armando mi álbum</button>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="mm-pop-chip" id="mmPopChip" hidden aria-label="Abrir tu descuento del 10%">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+  <span id="mmPopChipTxt">10% de descuento</span>
+</button>
+
+<script>
+(function () {
+  'use strict';
+  var URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyKW-3isY-EYpEF6w3wQZQVLs7gtH2KmSUctbmMptmRWYYTxRNXAL3vJp_lutBFH2I/exec';
+  var CODIGO = 'HOLAFOTOS10';
+  var CLAVE = 'mm_popup';
+  var CLAVE_PEND = 'mm_popup_pend';
+  var ESPERA_MS = 5000;       // sale a los 5 segundos o al primer scroll (lo que ocurra primero)
+  var REINTENTO_DIAS = 7;     // si lo cierra, no vuelve a salir solo por una semana (queda el botón)
+
+  var $ = function (id) { return document.getElementById(id); };
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function guardar(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  function quitar(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  var pop = $('mmPop'), chip = $('mmPopChip');
+  var est = leer(CLAVE) || {};
+  var abierto = false, enUso = false, ultimoFoco = null;
+
+  // ---------- envío al servidor en segundo plano (la persona nunca ve la carga) ----------
+  function enviarServidor(dato, intento) {
+    intento = intento || 0;
+    return fetch(URL_SCRIPT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ accion: 'suscribir', nombre: dato.nombre, correo: dato.correo }) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { var d = JSON.parse(t); if (!d || !d.ok) throw new Error('rechazado'); quitar(CLAVE_PEND); })
+      .catch(function () {
+        if (intento < 2) { setTimeout(function () { enviarServidor(dato, intento + 1); }, intento ? 15000 : 4000); }
+        else guardar(CLAVE_PEND, dato); // si no hubo caso, se reintenta en la próxima visita
+      });
+  }
+  var pend = leer(CLAVE_PEND);
+  if (pend && pend.correo) enviarServidor(pend, 1);
+
+  // ---------- cuándo aparece ----------
+  var noMostrarSolo = est.suscrito || (est.cerrado && Date.now() - est.cerrado < REINTENTO_DIAS * 864e5);
+  var compraHecha = false;
+  try { compraHecha = !!(sessionStorage.getItem('mm_compra_enviada')); } catch (e) {}
+  var cuponYaPuesto = false;
+  try { cuponYaPuesto = !!sessionStorage.getItem('mm_cupon'); } catch (e) {}
+
+  function enProducto() { var prod = $('screen-product'); return !!(prod && prod.classList.contains('is-active')); }
+  function actualizarChip() {
+    // El botón de abajo a la izquierda queda disponible si lo cerró o ya se suscribió.
+    var visible = !abierto && !compraHecha && enProducto() && (est.cerrado || est.suscrito);
+    chip.hidden = !visible;
+    $('mmPopChipTxt').textContent = est.suscrito ? 'Tu código ' + CODIGO : '10% de descuento';
+  }
+  function intentar() {
+    if (abierto || enUso || compraHecha || cuponYaPuesto || noMostrarSolo || est.mostrado) return;
+    if (!enProducto()) return; // no en pleno pago
+    abrir(false);
+  }
+  if (!compraHecha && !cuponYaPuesto && !noMostrarSolo) {
+    setTimeout(intentar, ESPERA_MS);
+    var primerScroll = function () {
+      if ((window.scrollY || window.pageYOffset) < 30) return;
+      window.removeEventListener('scroll', primerScroll);
+      intentar();
+    };
+    window.addEventListener('scroll', primerScroll, { passive: true });
+  }
+  // Si la persona ya está subiendo fotos para su álbum, no se le interrumpe.
+  document.addEventListener('change', function (e) { if (e.target && e.target.type === 'file') enUso = true; }, true);
+
+  // El botón se oculta en el pago y vuelve en el producto.
+  var prodEl = $('screen-product');
+  if (prodEl && window.MutationObserver) new MutationObserver(actualizarChip).observe(prodEl, { attributes: true, attributeFilter: ['class'] });
+  actualizarChip();
+
+  // ---------- abrir / cerrar ----------
+  function mostrarVista(listo) { $('mmPopForm').hidden = listo; $('mmPopListo').hidden = !listo; }
+  function abrir() {
+    abierto = true;
+    est.mostrado = true;
+    ultimoFoco = document.activeElement;
+    mostrarVista(!!est.suscrito);
+    pop.classList.add('is-open');
+    pop.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('mm-pop-abierto');
+    actualizarChip();
+    setTimeout(function () { var n = $('mmPopNombre'); if (n && !$('mmPopForm').hidden) n.focus({ preventScroll: true }); }, 350);
+  }
+  function cerrar() {
+    abierto = false;
+    pop.classList.remove('is-open');
+    pop.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('mm-pop-abierto');
+    if (!est.suscrito) { est.cerrado = Date.now(); guardar(CLAVE, est); }
+    actualizarChip();
+    if (ultimoFoco && ultimoFoco.focus) { try { ultimoFoco.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  chip.addEventListener('click', function () { abrir(); });
+  $('mmPopX').addEventListener('click', cerrar);
+  $('mmPopNo').addEventListener('click', cerrar);
+  $('mmPopSeguir').addEventListener('click', cerrar);
+  pop.addEventListener('click', function (e) { if (e.target === pop) cerrar(); });
+  document.addEventListener('keydown', function (e) {
+    if (!abierto) return;
+    if (e.key === 'Escape') { cerrar(); return; }
+    if (e.key === 'Tab') { // el foco se queda dentro del pop-up
+      var f = pop.querySelectorAll('button:not([hidden]):not([disabled]),input:not([tabindex="-1"])');
+      f = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+
+  // ---------- enviar ----------
+  function error(t) { var el = $('mmPopErr'); el.textContent = t; el.hidden = !t; }
+  $('mmPopFormEl').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nombre = $('mmPopNombre').value.trim(), correo = $('mmPopCorreo').value.trim();
+    if (nombre.length < 2) { error('Escribe tu nombre.'); $('mmPopNombre').focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(correo)) { error('Escribe un correo válido.'); $('mmPopCorreo').focus(); return; }
+    error('');
+    // Éxito inmediato: el servidor trabaja por detrás y la persona sigue con su álbum.
+    if (!$('mmPopWeb').value) enviarServidor({ nombre: nombre, correo: correo });
+    listo(nombre, correo);
+  });
+
+  function listo(nombre, correo) {
+    est.suscrito = true;
+    guardar(CLAVE, est);
+    try { sessionStorage.setItem('mm_cupon', CODIGO); } catch (e) {}
+    $('mmPopCodigo').textContent = CODIGO;
+    mostrarVista(true);
+    // Deja listos sus datos para el pago y el cupón aplicado.
+    function rellenar(id, v) {
+      var el = document.getElementById(id);
+      if (el && !el.value) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    rellenar('nombre', nombre); rellenar('correo', correo);
+    aplicarCupon();
+    actualizarChip();
+    // Se cierra solo a los 5 segundos si la persona no lo cierra antes.
+    setTimeout(function () { if (abierto && !$('mmPopListo').hidden) cerrar(); }, 5000);
+  }
+  function aplicarCupon() { if (window.mmCupon && window.mmCupon.aplicar) window.mmCupon.aplicar(CODIGO); }
+
+  // Si el cupón no alcanzó a validarse (mala conexión), se reintenta al entrar al pago.
+  var pago = $('screen-checkout');
+  if (pago && window.MutationObserver) {
+    new MutationObserver(function () {
+      if (!pago.classList.contains('is-active')) return;
+      var guardado = null; try { guardado = sessionStorage.getItem('mm_cupon'); } catch (e) {}
+      var puesto = document.getElementById('cuponOk') && !document.getElementById('cuponOk').hidden;
+      if (guardado && !puesto) { var c = document.getElementById('cuponInput'); if (c && window.mmCupon) window.mmCupon.aplicar(guardado); }
+    }).observe(pago, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+
 </body>
 </html>
