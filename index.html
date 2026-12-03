@@ -4607,8 +4607,9 @@
   .mm-pop-x:focus-visible{outline:2px solid #3B62C4;outline-offset:2px;}
   .mm-pop-body{padding:22px 22px 20px;text-align:center;}
   .mm-pop-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#3B62C4;}
-  .mm-pop h2{margin:0 0 8px;font-family:'Instrument Serif',serif;font-weight:400;font-size:45px;line-height:1;color:#242424;}
-  .mm-pop-sub{margin:0 0 18px;font-size:14px;line-height:1.55;color:#5a5a5a;}
+  .mm-pop h2{margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:45px;line-height:1;color:#242424;}
+  @media (max-width:380px){.mm-pop h2{font-size:40px;}}
+  .mm-pop-sub{margin:0 0 20px;font-size:14px;line-height:1.55;color:#5a5a5a;text-wrap:balance;}
   .mm-pop-form{display:grid;gap:10px;text-align:left;}
   .mm-pop-form input[type=text],.mm-pop-form input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E1E4E0;border-radius:11px;background:#fff;color:#242424;}
   .mm-pop-form input:focus{outline:none;border-color:#3B62C4;box-shadow:0 0 0 3px rgba(174,224,249,.6);}
@@ -4644,8 +4645,8 @@
 
     <div class="mm-pop-body" id="mmPopForm">
       <p class="mm-pop-kicker">Tus memorias más cerca</p>
-      <h2 id="mmPopTitulo">10% de descuento en tu primera compra</h2>
-      <p class="mm-pop-sub">Desbloquea el descuento para tu primer álbum</p>
+      <h2 id="mmPopTitulo">10% De Descuento<br>En Tu Compra</h2>
+      <p class="mm-pop-sub">Desbloquea el descuento para tu primera compra</p>
       <form class="mm-pop-form" id="mmPopFormEl" novalidate>
         <input type="text" id="mmPopNombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40" aria-label="Tu nombre">
         <input type="email" id="mmPopCorreo" placeholder="Tu correo" autocomplete="email" inputmode="email" maxlength="120" aria-label="Tu correo">
