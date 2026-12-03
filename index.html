@@ -341,12 +341,89 @@
   .order-summary-text{font-size:14px;}
   .order-summary-text strong{display:block;font-size:15px;margin-bottom:2px;}
   .order-summary-price{margin-left:auto;font-weight:700;color:var(--blue-deep);white-space:nowrap;}
-  .order-breakdown{margin:-8px 0 20px;padding:0 14px;font-size:14px;}
+  .order-breakdown{margin:0;padding:0;font-size:14px;}
   .order-breakdown > div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:#4A4A4A;}
   .order-breakdown dt,.order-breakdown dd{margin:0;}
   .order-breakdown dd{white-space:nowrap;}
   .order-breakdown-total{border-top:1px solid var(--line);margin-top:4px;padding-top:9px !important;font-weight:700;color:var(--ink) !important;}
-  .order-breakdown-note{margin:-10px 14px 20px;font-size:12.5px;color:#6b6b6b;}
+  .cupon{margin:0 0 14px;font-size:14px;}
+  .cupon [hidden],.resumen [hidden],.carta-mini [hidden]{display:none !important;}
+  .cupon-ok{padding:4px 0;}
+  .cupon-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;background:#FAFAF7;padding:4px 4px 4px 14px;transition:border-color .15s;}
+  .cupon-row:focus-within{border-color:#c4c7c0;}
+  .cupon-row input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;letter-spacing:.3px;text-transform:uppercase;padding:9px 0;color:var(--ink);}
+  .cupon-row input::placeholder{text-transform:none;letter-spacing:0;color:#8f8f8f;}
+  .cupon-btn{all:unset;cursor:default;box-sizing:border-box;position:relative;padding:9px 16px;border-radius:8px;background:#ECEBE6;color:#9a9a9a;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s;}
+  .cupon-btn.is-ready{background:var(--ink);color:#fff;cursor:pointer;}
+  .cupon-btn.is-loading{color:transparent;pointer-events:none;}
+  .cupon-btn.is-loading::after{content:"";position:absolute;inset:0;margin:auto;width:15px;height:15px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:cuponspin .7s linear infinite;}
+  @keyframes cuponspin{to{transform:rotate(360deg);}}
+  .cupon-msg{margin:8px 0 0;font-size:13px;color:#B3261E;}
+  .cupon-ok{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:var(--success);}
+  .cupon-ok svg{flex:none;}
+  .cupon-ok span{min-width:0;}
+  .cupon-ok button{all:unset;cursor:pointer;margin-left:auto;font-size:12.5px;font-weight:500;color:#8a8a8a;text-decoration:underline;}
+  /* resumen colapsable: barra (producto + copias + monto) y panel con el detalle */
+  .resumen{margin:28px 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+  .resumen-bar{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:11px;padding:13px 12px;cursor:pointer;}
+  .resumen-bar:focus-visible{outline:2px solid var(--blue-deep);outline-offset:-2px;}
+  .resumen-bar img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none;display:block;}
+  .resumen-thumb{position:relative;flex:none;width:44px;height:44px;}
+  .resumen-badge{position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:var(--blue-deep);color:#fff;font-size:11.5px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff;}
+  .resumen-info{flex:1;min-width:0;font-size:13px;color:#6b6b6b;}
+  .resumen-info strong{display:block;font-size:14px;line-height:1.3;color:var(--ink);margin-bottom:2px;}
+  .resumen-total{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+  .resumen-total small{font-size:11.5px;color:#6b6b6b;}
+  .resumen-monto{display:inline-flex;align-items:center;gap:7px;}
+  .resumen-monto b{font-size:22px;line-height:1;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .clp-chip{font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#6b6b6b;background:#F0EFEA;border-radius:5px;padding:3px 6px;}
+  .resumen-chev{flex:none;color:#6b6b6b;transition:transform .25s ease;}
+  .resumen.is-open .resumen-chev{transform:rotate(180deg);}
+  .resumen-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
+  .resumen.is-open .resumen-panel{grid-template-rows:1fr;}
+  .resumen-inner{overflow:hidden;min-height:0;padding:0 14px;}
+  .resumen.is-open .resumen-inner{padding-bottom:14px;}
+  .resumen-inner::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:14px;}
+  .cupon-pill{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:500;color:#5f5f5f;}
+  .cupon-pill[hidden]{display:none !important;}
+  .cupon-pill:hover{border-color:#c9cdc7;}
+  .cupon-pill:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .resumen.resumen-b{margin:6px 0 18px;}
+  .resumen-bottom{margin:6px 0 4px;padding:14px 2px 0;border-top:1px solid var(--line);}
+  .resumen-bottom .order-breakdown-note{margin:6px 0 0;}
+  .resumen-bottom-titulo{font-size:15px;font-weight:600;color:var(--ink);margin:0 0 8px;}
+  .resumen-bottom .pagar-total{margin:10px 0 18px;padding:9px 0 0;border-top:1px solid var(--line);}
+  .entrega-aviso{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:12px;background:#F4F3EF;padding:18px 16px;margin-bottom:22px;font-size:14px;color:#6b6b6b;}
+  .entrega-aviso svg{flex:none;color:#8a8a8a;}
+  .entrega-aviso[hidden]{display:none !important;}
+  .pagar-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px;padding:0 2px;}
+  .pagar-total-label{font-size:15px;font-weight:600;color:var(--ink);}
+  /* carta del pago: fila delgada, se despliega al tocarla; el interruptor la quita o la agrega */
+  .carta-mini{margin:0 0 22px;}
+  .carta-box.carta-mini#checkoutRegalo{margin-bottom:8px;}
+  .carta-mini .carta-head{padding:7px 12px;gap:10px;cursor:default;}
+  .carta-mini-main{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .carta-mini-main:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:6px;}
+  .carta-mini .carta-icon{width:30px;height:30px;}
+  .carta-mini .carta-icon svg{width:16px;height:16px;}
+  .carta-mini .carta-title{font-size:13.5px;white-space:nowrap;}
+  .carta-mini .carta-price{font-size:13px;}
+  .carta-mini .carta-switch{width:38px;height:22px;}
+  .carta-mini .carta-switch-track::after{top:3px;left:3px;width:16px;height:16px;}
+  .carta-mini .carta-switch input:checked + .carta-switch-track::after{transform:translateX(16px);}
+  .carta-mini-chev{flex:none;color:#6b7aa8;transition:transform .25s ease;}
+  .carta-box.carta-mini.is-open .carta-mini-chev{transform:rotate(180deg);}
+  .carta-box.carta-mini:not(.is-on){background:transparent;border-color:var(--line);}
+  .carta-box.carta-mini:not(.is-on) .carta-title,.carta-box.carta-mini:not(.is-on) .carta-price{color:#8a8a8a;}
+  .carta-box.carta-mini .carta-body{grid-template-rows:0fr;}
+  .carta-box.carta-mini.is-on.is-open .carta-body{grid-template-rows:1fr;}
+  /* opciones de despacho: aparecen al completar los datos de entrega */
+  .reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s ease,opacity .4s ease;}
+  .reveal.is-open{grid-template-rows:1fr;opacity:1;}
+  .reveal-inner{overflow:hidden;min-height:0;}
+  @media (prefers-reduced-motion:reduce){.resumen-panel,.resumen-chev,.reveal,.carta-mini-chev{transition:none;}}
+  .order-breakdown .bd-desc dd{color:var(--success);font-weight:600;}
+  .order-breakdown-note{margin:8px 0 0;font-size:12.5px;color:#6b6b6b;}
 
   /* ---------- opciones de despacho: una sola caja dividida en 4 ----------
      La caja recorta (overflow:hidden) y redondea las esquinas. La opción
@@ -1613,22 +1690,85 @@
       <h2 class="checkout-title">Completa tu pedido</h2>
       <p class="checkout-sub">Te pediremos tus datos de envío y el comprobante de tu pago.</p>
 
-      <div class="order-summary">
-        <img id="orderSummaryImgTop" src="assets/img/album-1.webp" alt="" loading="lazy" width="56" height="56">
-        <div class="order-summary-text">
-          <strong>Álbum de 40 Fotos + Portada Personalizada</strong>
-          <span id="orderQtyTextTop">1 copia</span>
+      <div class="resumen" id="resumenBox">
+        <button type="button" class="resumen-bar" id="resumenToggle" aria-expanded="false" aria-controls="resumenPanel">
+          <span class="resumen-thumb">
+            <img id="orderSummaryImgTop" src="assets/img/album-1.webp" alt="" loading="lazy" width="48" height="48">
+            <span class="resumen-badge" id="orderQtyBadge" aria-label="1 copia">1</span>
+          </span>
+          <span class="resumen-info">
+            <strong>Álbum de 40 fotos</strong>
+            <span id="orderQtyTextTop">1 álbum</span>
+          </span>
+          <span class="resumen-total">
+            <small id="orderTotalLabelTop">Total sin envío</small>
+            <span class="resumen-monto"><span class="clp-chip">CLP</span><b id="orderTotalTextTop">$9.990</b></span>
+          </span>
+          <svg class="resumen-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="resumen-panel" id="resumenPanel">
+          <div class="resumen-inner">
+            <div class="cupon" id="cuponBox">
+              <div id="cuponBody">
+                <div class="cupon-row">
+                  <input type="text" id="cuponInput" maxlength="40" placeholder="Código de descuento" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de descuento">
+                  <button type="button" class="cupon-btn" id="cuponAplicar">Aplicar</button>
+                </div>
+              </div>
+              <p class="cupon-msg" id="cuponMsg" role="alert" hidden></p>
+              <div class="cupon-ok" id="cuponOk" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                <span id="cuponOkTxt"></span>
+                <button type="button" id="cuponQuitar">Quitar</button>
+              </div>
+            </div>
+            <dl class="order-breakdown" id="orderBreakdown">
+              <div><dt id="bdSubtotalLabel">Subtotal (1 copia)</dt><dd id="bdSubtotal">$9.990</dd></div>
+              <div id="bdCartaRow" hidden><dt>Carta personalizada</dt><dd id="bdCarta">$1.500</dd></div>
+              <div id="bdRegaloRow" hidden><dt>Papel de regalo</dt><dd id="bdRegalo">$1.500</dd></div>
+              <div id="bdDescRow" class="bd-desc" hidden><dt id="bdDescLabel">Cupón</dt><dd id="bdDesc">−$0</dd></div>
+              <div><dt>Envío</dt><dd id="bdEnvio">Completa tus datos de envío</dd></div>
+              <div class="order-breakdown-total"><dt id="bdTotalLabel">Total sin envío</dt><dd id="bdTotal">$9.990</dd></div>
+            </dl>
+            <p class="order-breakdown-note" id="bdNota" hidden></p>
+          </div>
         </div>
-        <span class="order-summary-price" id="orderTotalTextTop">$9.990</span>
       </div>
 
-      <div class="checkout-carta" id="checkoutCarta" hidden>
-        <div class="checkout-carta-head">
-          <span class="checkout-carta-title" id="checkoutCartaTitulo">Tu carta personalizada</span>
-          <button type="button" class="checkout-carta-quitar" id="cartaQuitar">Quitar carta</button>
+      <button type="button" class="cupon-pill" id="cuponToggle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></svg>
+        Agregar cupón
+      </button>
+
+      <div class="carta-box carta-mini" id="checkoutRegalo">
+        <div class="carta-head">
+          <label class="carta-mini-main" for="regaloToggleMini">
+            <span class="carta-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43zM9 3h2.932l.023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0zM1 4v2h6V4zm8 0v2h6V4zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5z"/></svg></span>
+            <span class="carta-title">Papel de regalo</span>
+            <span class="carta-price">+ $1.500</span>
+          </label>
+          <label class="carta-switch" aria-label="Enviar en papel de regalo">
+            <input type="checkbox" id="regaloToggleMini" role="switch">
+            <span class="carta-switch-track"></span>
+          </label>
         </div>
-        <div class="checkout-carta-body">
-          <div class="checkout-carta-inner">
+      </div>
+
+      <div class="carta-box carta-mini" id="checkoutCarta">
+        <div class="carta-head">
+          <button type="button" class="carta-mini-main" id="cartaMiniMain" aria-expanded="false" aria-controls="cartaMiniBody">
+            <span class="carta-icon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg></span>
+            <span class="carta-title" id="checkoutCartaTitulo">Tu carta</span>
+            <span class="carta-price">+ $1.500</span>
+            <svg class="carta-mini-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <label class="carta-switch" aria-label="Incluir carta personalizada">
+            <input type="checkbox" id="cartaToggleMini" role="switch">
+            <span class="carta-switch-track"></span>
+          </label>
+        </div>
+        <div class="carta-body" id="cartaMiniBody">
+          <div class="carta-body-inner">
             <div class="carta-fields">
               <textarea class="carta-msg" id="cartaMensajePago" maxlength="400" placeholder="Escribe tu mensaje..." aria-label="Mensaje de la carta"></textarea>
               <span class="carta-count" id="cartaMensajePagoCount">0/400</span>
@@ -1637,7 +1777,6 @@
                 <span class="carta-count" id="cartaFirmaPagoCount">0/25</span>
               </div>
             </div>
-            <p class="checkout-carta-hint">Puedes cambiarla hasta el momento de enviar tu pedido.</p>
           </div>
         </div>
       </div>
@@ -1722,10 +1861,16 @@
         </div>
 
         <p class="stage-subtitle">Opciones de Despacho</p>
+        <div class="entrega-aviso" id="entregaAviso">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+          <span>Ingresa tu dirección de envío para ver los métodos disponibles.</span>
+        </div>
+
+        <div class="reveal" id="opcionesDespacho"><div class="reveal-inner">
 
         <div class="delivery-options-box">
           <label class="delivery-option-row">
-            <input type="radio" name="tipoEntregaOpcion" id="optDomicilioPorPagar" value="domicilio_por_pagar" checked>
+            <input type="radio" name="tipoEntregaOpcion" id="optDomicilioPorPagar" value="domicilio_por_pagar">
             <span class="delivery-option-dot"></span>
             <span class="delivery-option-body">
               <span class="delivery-option-title">Envío a domicilio, pagar al recibir</span>
@@ -1764,6 +1909,7 @@
             <span class="delivery-option-price">Gratis</span>
           </label>
         </div>
+        </div></div>
 
         <h2 class="checkout-stage-title">Pago</h2>
 
@@ -1799,22 +1945,43 @@
           <div class="field-error">Adjunta el comprobante de tu pago.</div>
         </div>
 
-        <div class="order-summary">
-          <img id="orderSummaryImg" src="assets/img/album-1.webp" alt="" loading="lazy" width="56" height="56">
-          <div class="order-summary-text">
-            <strong>Total a transferir</strong>
-            <span id="orderQtyText">1 copia</span>
+        <div class="resumen resumen-b" id="resumenBoxB">
+          <button type="button" class="resumen-bar" id="resumenToggleB" aria-expanded="false" aria-controls="resumenPanelB">
+            <span class="resumen-thumb">
+              <img id="orderSummaryImgB" src="assets/img/album-1.webp" alt="" loading="lazy" width="48" height="48">
+              <span class="resumen-badge" id="orderQtyBadgeB" aria-label="1 copia">1</span>
+            </span>
+            <span class="resumen-info">
+              <strong>Álbum de 40 fotos</strong>
+              <span id="orderQtyTextB">1 álbum</span>
+            </span>
+            <span class="resumen-total">
+              <small id="orderTotalLabel">Total sin envío</small>
+              <span class="resumen-monto"><span class="clp-chip">CLP</span><b id="orderTotalText">$9.990</b></span>
+            </span>
+            <svg class="resumen-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="resumen-panel" id="resumenPanelB">
+            <div class="resumen-inner">
+              <div class="cupon">
+                <div id="cuponBodyB">
+                  <div class="cupon-row">
+                    <input type="text" id="cuponInputB" maxlength="40" placeholder="Código de descuento" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de descuento">
+                    <button type="button" class="cupon-btn" id="cuponAplicarB">Aplicar</button>
+                  </div>
+                </div>
+                <p class="cupon-msg" id="cuponMsgB" role="alert" hidden></p>
+                <div class="cupon-ok" id="cuponOkB" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+                  <span id="cuponOkTxtB"></span>
+                  <button type="button" id="cuponQuitarB">Quitar</button>
+                </div>
+              </div>
+              <dl class="order-breakdown" id="orderBreakdownB"></dl>
+              <p class="order-breakdown-note" id="bdNotaB" hidden></p>
+            </div>
           </div>
-          <span class="order-summary-price" id="orderTotalText">$9.990</span>
         </div>
-        <dl class="order-breakdown" id="orderBreakdown">
-          <div><dt id="bdSubtotalLabel">Subtotal (1 copia)</dt><dd id="bdSubtotal">$9.990</dd></div>
-          <div id="bdCartaRow" hidden><dt>Carta personalizada</dt><dd id="bdCarta">$1.500</dd></div>
-          <div id="bdRegaloRow" hidden><dt>Papel de regalo</dt><dd id="bdRegalo">$1.500</dd></div>
-          <div><dt>Envío</dt><dd id="bdEnvio">—</dd></div>
-          <div class="order-breakdown-total"><dt>Total a transferir</dt><dd id="bdTotal">$9.990</dd></div>
-        </dl>
-        <p class="order-breakdown-note" id="bdNota" hidden></p>
 
         <div class="checkout-progress" id="checkoutProgressRow" hidden>
           <div class="checkout-progress-track">
@@ -3307,10 +3474,12 @@
     comprobanteDataUrl: null,
     comprobanteBlob: null,
     tipoEntrega: 'Envío a domicilio', // 'Retiro' | 'Envío a domicilio' | 'Envío a sucursal'
+    envioElegido: false, // false = aún no eligió método de despacho (el total se muestra "sin envío")
     envioPagado: false, // true = el envío se suma a la transferencia; false = por pagar (domicilio) o sin envío (retiro)
     costoEnvio: 0,      // costo del envío según región y modalidad (0 si no hay región o es retiro)
     carta: false,       // true = agregó la carta personalizada (+ PRODUCT.precioCarta, una sola vez)
     regalo: false,      // true = pidió el envío en papel de regalo (+ PRODUCT.precioRegalo)
+    cupon: null,        // { codigo, tipo, valor, descripcion } validado por el servidor (el descuento real lo recalcula el servidor al comprar)
     cartaTocada: false, // true = ya activó la carta alguna vez (el bloque del pago queda visible, plegado si la quita)
   };
 
@@ -3458,10 +3627,22 @@
        - Punto Blue Express: Blue Express solo lo admite pagado por adelantado,
          así que el envío siempre se suma al total a transferir.
      "envioPagado" indica si el envío va incluido en la transferencia. */
+  /* Descuento del cupón: solo sobre el álbum (copias). El de "Envío gratis" cubre el envío. */
+  function descuentoCupon(subtotal, costo, esRetiro) {
+    const c = state.cupon;
+    const r0 = { album: 0, envio: 0, gratis: false };
+    if (!c) return r0;
+    if (c.tipo === 'Porcentaje') return { album: Math.floor(subtotal * c.valor / 100), envio: 0, gratis: false };
+    if (c.tipo === 'Monto') return { album: Math.min(Math.floor(c.valor), subtotal), envio: 0, gratis: false };
+    if (c.tipo === 'Envío gratis' && !esRetiro) return { album: 0, envio: costo, gratis: true };
+    return r0;
+  }
+
   function actualizarResumenPedido() {
     const subtotal = PRODUCT.priceFinal * state.qty; // solo las copias
     const extras = extrasPedido(); // carta + papel de regalo
     const qtyTexto = state.qty + (state.qty === 1 ? ' copia' : ' copias');
+    const qtyTextoAlbum = state.qty + (state.qty === 1 ? ' álbum' : ' álbumes');
     const qtyTextoConExtras = qtyTexto + (cartaActiva() ? ' + carta' : '') + (state.regalo ? ' + papel de regalo' : '');
     const region = document.getElementById('region').value;
     const tier = tierDeRegion(region);
@@ -3475,17 +3656,25 @@
     state.costoEnvio = costo;
 
     const esRetiro = state.tipoEntrega === 'Retiro';
-    const sumaEnvio = state.envioPagado && !esRetiro;
-    const total = subtotal + extras + (sumaEnvio ? costo : 0);
+    const desc = descuentoCupon(subtotal, costo, esRetiro);
+    const sumaEnvio = (state.envioPagado || desc.gratis) && !esRetiro;
+    const envioCobrado = (sumaEnvio && !desc.gratis) ? costo : 0;
+    const total = subtotal + extras - desc.album + envioCobrado;
 
 
-    // Texto bajo "Total a transferir"
-    let detalle = qtyTextoConExtras;
-    if (!esRetiro && !sumaEnvio) detalle += ' + envío por pagar';
-    if (sumaEnvio) detalle += costo ? ' + envío' : ' + envío (elige tu región)';
-    // El resumen de arriba y el total de abajo muestran SIEMPRE el mismo monto y el mismo detalle.
-    ['orderQtyTextTop', 'orderQtyText'].forEach((id) => { document.getElementById(id).textContent = detalle; });
+    // Arriba: producto + copias; el monto de la barra y el de abajo son SIEMPRE el mismo.
+    const tieneRegion = !!region;
+    const envioListo = state.envioElegido; // ya eligió método de despacho
+    const lineaProducto = qtyTextoAlbum + (cartaActiva() ? ' + carta' : '') + (state.regalo ? ' + papel de regalo' : '') +
+      ((envioListo && sumaEnvio) ? ' + envío' : '');
+    document.getElementById('orderQtyTextTop').textContent = lineaProducto;
+    const badge = document.getElementById('orderQtyBadge');
+    badge.textContent = state.qty;
+    badge.setAttribute('aria-label', qtyTexto);
     ['orderTotalTextTop', 'orderTotalText'].forEach((id) => { document.getElementById(id).textContent = formatCLP(total); });
+    // Antes de elegir el despacho: "Total sin envío". Después: "Debes transferir".
+    const etiquetaTotal = envioListo ? 'Debes transferir' : 'Total sin envío';
+    ['orderTotalLabelTop', 'orderTotalLabel', 'bdTotalLabel'].forEach((id) => { document.getElementById(id).textContent = etiquetaTotal; });
 
     // Desglose: Subtotal / Envío / Total
     document.getElementById('bdSubtotalLabel').textContent = 'Subtotal (' + qtyTexto + ')';
@@ -3494,15 +3683,30 @@
     document.getElementById('bdCarta').textContent = formatCLP(montoCarta());
     document.getElementById('bdRegaloRow').hidden = !state.regalo;
     document.getElementById('bdRegalo').textContent = formatCLP(montoRegalo());
+    document.getElementById('bdDescRow').hidden = !desc.album;
+    if (desc.album) {
+      document.getElementById('bdDescLabel').textContent = 'Cupón ' + state.cupon.codigo;
+      document.getElementById('bdDesc').textContent = '−' + formatCLP(desc.album);
+    }
+    const cuponOkTxt = document.getElementById('cuponOkTxt');
+    if (state.cupon) {
+      cuponOkTxt.textContent = 'Cupón ' + state.cupon.codigo + ': ' + state.cupon.descripcion +
+        ((state.cupon.tipo === 'Envío gratis' && esRetiro) ? ' (aplica solo a envíos, no a retiro)' : '');
+    }
     let envioTxt;
-    if (esRetiro) envioTxt = 'Gratis';
+    if (!envioListo) envioTxt = document.getElementById('opcionesDespacho').classList.contains('is-open') ? 'Elige un método de envío' : 'Completa tus datos de envío';
+    else if (esRetiro) envioTxt = 'Gratis';
+    else if (desc.gratis) envioTxt = 'Gratis (cupón)';
     else if (sumaEnvio) envioTxt = costo ? formatCLP(costo) : 'Elige tu región';
     else envioTxt = 'Por pagar al recibir';
     document.getElementById('bdEnvio').textContent = envioTxt;
     document.getElementById('bdTotal').textContent = formatCLP(total);
 
     const nota = document.getElementById('bdNota');
-    if (!esRetiro && !sumaEnvio) {
+    if (!envioListo) {
+      nota.textContent = 'Completa todos tus datos de entrega antes de transferir, para conocer el precio final.';
+      nota.hidden = false;
+    } else if (!esRetiro && !sumaEnvio) {
       nota.textContent = costo
         ? 'El envío (aprox. ' + formatCLP(costo) + ') lo pagas a Blue Express al recibir tu pedido.'
         : 'El envío lo pagas a Blue Express al recibir tu pedido.';
@@ -3511,12 +3715,29 @@
       nota.hidden = true;
     }
 
+    // Resumen de abajo: espejo exacto del de arriba (barra, desglose y cupón).
+    const $m = (id) => document.getElementById(id);
+    $m('orderSummaryImgB').src = $m('orderSummaryImgTop').src;
+    $m('orderQtyBadgeB').textContent = state.qty;
+    $m('orderQtyBadgeB').setAttribute('aria-label', qtyTexto);
+    $m('orderQtyTextB').textContent = lineaProducto;
+    const clon = $m('orderBreakdown').cloneNode(true);
+    clon.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    $m('orderBreakdownB').innerHTML = clon.innerHTML;
+    $m('bdNotaB').textContent = nota.textContent;
+    $m('bdNotaB').hidden = nota.hidden;
+    if (window.mmSyncCuponB) window.mmSyncCuponB();
+    // Carta y papel de regalo: siempre visibles; apagados si aún no los agregó.
+    const regMini = $m('checkoutRegalo');
+    if (regMini) { regMini.classList.toggle('is-on', state.regalo); $m('regaloToggleMini').checked = state.regalo; }
+    $m('checkoutCartaTitulo').textContent = state.carta ? 'Tu carta' : 'Agregar carta personalizada';
+
     if (state.carta) state.cartaTocada = true;
     const bloqueCarta = document.getElementById('checkoutCarta');
-    bloqueCarta.hidden = !(state.carta || state.cartaTocada);
-    bloqueCarta.classList.toggle('is-off', !state.carta);
-    document.getElementById('checkoutCartaTitulo').textContent = state.carta ? 'Tu carta personalizada' : 'Sin carta';
-    document.getElementById('cartaQuitar').textContent = state.carta ? 'Quitar carta' : 'Agregar carta (+ ' + formatCLP(PRODUCT.precioCarta) + ')';
+    bloqueCarta.hidden = false; // siempre visible, para poder agregarla después
+    bloqueCarta.classList.toggle('is-on', state.carta);
+    document.getElementById('cartaToggleMini').checked = state.carta;
+    if (!state.carta) { bloqueCarta.classList.remove('is-open'); document.getElementById('cartaMiniMain').setAttribute('aria-expanded', 'false'); }
     actualizarPrecioPagina(true);
     actualizarPreciosEnvio();
   }
@@ -3547,7 +3768,10 @@
      obligatorios para todas las opciones, y conservan lo que la persona
      escribió aunque cambie de opción. */
   function actualizarOpcionEntrega() {
-    const seleccionado = document.querySelector('input[name="tipoEntregaOpcion"]:checked').value;
+    const marcado = document.querySelector('input[name="tipoEntregaOpcion"]:checked');
+    state.envioElegido = !!marcado;
+    if (!marcado) { state.tipoEntrega = 'Envío a domicilio'; state.envioPagado = false; actualizarResumenPedido(); return; }
+    const seleccionado = marcado.value;
 
     if (seleccionado === 'retiro') {
       state.tipoEntrega = 'Retiro';
@@ -3573,6 +3797,131 @@
     clearFieldError('group-region');
     actualizarResumenPedido();
   });
+
+  /* ---------------------- cupón de descuento ----------------------
+     El sitio solo pregunta al servidor si el código sirve y muestra el descuento;
+     al comprar, el servidor lo vuelve a validar y calcula el valor real. También
+     acepta el cupón por enlace (?cupon=CODIGO), útil para newsletters. */
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const toggle = $('cuponToggle'), body = $('cuponBody'), input = $('cuponInput');
+    const btn = $('cuponAplicar'), msg = $('cuponMsg'), ok = $('cuponOk');
+    if (!toggle) return;
+
+    function mostrarMsg(t) { msg.textContent = t; msg.hidden = !t; }
+    const resumen = $('resumenBox'), resumenBtn = $('resumenToggle');
+    function abrirResumen(abrir) {
+      resumen.classList.toggle('is-open', abrir);
+      resumenBtn.setAttribute('aria-expanded', String(abrir));
+      vista();
+    }
+    function vista() {
+      const aplicado = !!state.cupon;
+      ok.hidden = !aplicado;
+      body.hidden = aplicado;
+      // El botón "Agregar cupón" solo aparece con el resumen cerrado y sin cupón.
+      toggle.hidden = aplicado || resumen.classList.contains('is-open');
+    }
+    resumenBtn.addEventListener('click', () => abrirResumen(!resumen.classList.contains('is-open')));
+    async function consultarCupon(codigo) {
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ accion: 'cupon', codigo: codigo }),
+      });
+      return JSON.parse(await res.text());
+    }
+    async function aplicar() {
+      const codigo = input.value.trim();
+      if (!codigo) return;
+      mostrarMsg('');
+      btn.disabled = true; btn.classList.add('is-loading');
+      try {
+        const d = await consultarCupon(codigo);
+        if (d && d.ok) {
+          state.cupon = { codigo: d.codigo, tipo: d.tipo, valor: Number(d.valor) || 0, descripcion: d.descripcion };
+          vista();
+          actualizarResumenPedido();
+        } else {
+          mostrarMsg((d && d.error) || 'No pudimos validar el cupón.');
+        }
+      } catch (e) {
+        mostrarMsg('No pudimos verificar el cupón. Revisa tu conexión e intenta de nuevo.');
+      }
+      btn.disabled = false; btn.classList.remove('is-loading');
+    }
+    toggle.addEventListener('click', () => {
+      abrirResumen(true);
+      setTimeout(() => input.focus({ preventScroll: true }), 320);
+    });
+    btn.addEventListener('click', aplicar);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicar(); } });
+    $('cuponQuitar').addEventListener('click', () => {
+      state.cupon = null; input.value = ''; mostrarMsg('');
+      try { sessionStorage.removeItem('mm_cupon'); } catch (e) {}
+      vista();
+      actualizarResumenPedido();
+    });
+    // Cupón que llega por enlace: ?cupon=CODIGO
+    try {
+      const pre = new URLSearchParams(location.search).get('cupon');
+      if (pre) {
+        sessionStorage.setItem('mm_cupon', pre.slice(0, 40));
+      }
+      const guardado = sessionStorage.getItem('mm_cupon');
+      if (guardado) { input.value = guardado; setTimeout(aplicar, 0); }
+    } catch (e) {}
+    // Resumen de abajo: mismo cupón, sincronizado con el de arriba.
+    const boxB = $('resumenBoxB'), btnB = $('resumenToggleB'), inputB = $('cuponInputB'), aplicarB = $('cuponAplicarB');
+    function abrirB(abrir) {
+      boxB.classList.toggle('is-open', abrir);
+      btnB.setAttribute('aria-expanded', String(abrir));
+    }
+    btnB.addEventListener('click', () => abrirB(!boxB.classList.contains('is-open')));
+    function syncB() {
+      $('cuponMsgB').textContent = msg.textContent; $('cuponMsgB').hidden = msg.hidden;
+      $('cuponOkB').hidden = ok.hidden; $('cuponBodyB').hidden = body.hidden;
+      $('cuponOkTxtB').textContent = $('cuponOkTxt').textContent;
+      aplicarB.disabled = btn.disabled;
+      aplicarB.classList.toggle('is-loading', btn.classList.contains('is-loading'));
+      if (document.activeElement !== inputB) inputB.value = input.value;
+      refrescarBtns();
+    }
+    // El botón se pone negro solo cuando hay un código escrito.
+    function refrescarBtns() {
+      btn.classList.toggle('is-ready', !!input.value.trim());
+      aplicarB.classList.toggle('is-ready', !!inputB.value.trim());
+    }
+    input.addEventListener('input', refrescarBtns);
+    inputB.addEventListener('input', refrescarBtns);
+    window.mmSyncCuponB = syncB;
+    const obs = new MutationObserver(syncB);
+    [msg, ok, body, btn, $('cuponOkTxt')].forEach((el) => obs.observe(el, { attributes: true, childList: true, characterData: true, subtree: true }));
+    function aplicarDesdeB() { if (!inputB.value.trim()) return; input.value = inputB.value; refrescarBtns(); btn.click(); }
+    aplicarB.addEventListener('click', aplicarDesdeB);
+    inputB.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarDesdeB(); } });
+    $('cuponQuitarB').addEventListener('click', () => { $('cuponQuitar').click(); inputB.value = ''; refrescarBtns(); });
+    syncB();
+    // Se expone para revalidar justo antes de comprar.
+    window.mmCupon = { consultar: consultarCupon, quitar: () => $('cuponQuitar').click(), mensaje: (t) => { abrirResumen(true); abrirB(true); mostrarMsg(t); } };
+    vista();
+  })();
+
+  /* Las opciones de despacho aparecen cuando ya están los datos de entrega
+     (región, comuna y dirección); así no se muestra todo de golpe. */
+  (function () {
+    const caja = document.getElementById('opcionesDespacho');
+    const campos = ['region', 'comuna', 'direccion'].map((id) => document.getElementById(id));
+    function revisar() {
+      if (caja.classList.contains('is-open')) return;
+      const ok = campos[0].value && campos[1].value.trim().length >= 2 && campos[2].value.trim().length >= 5;
+      if (ok) { caja.classList.add('is-open'); const av = document.getElementById('entregaAviso'); if (av) av.hidden = true; actualizarResumenPedido(); }
+    }
+    campos.forEach((c) => { c.addEventListener('input', revisar); c.addEventListener('change', revisar); });
+    // Si el navegador autocompleta o el formulario falla por un dato, se muestran igual.
+    document.getElementById('checkoutForm').addEventListener('submit', () => { caja.classList.add('is-open'); const av = document.getElementById('entregaAviso'); if (av) av.hidden = true; actualizarResumenPedido(); }, true);
+    revisar();
+  })();
 
   const qtyValueEl = document.getElementById('qtyValue');
   document.getElementById('qtyMinus').addEventListener('click', () => {
@@ -3630,13 +3979,24 @@
       par.a.addEventListener('input', sincroniza(par.a, par.b));
       par.b.addEventListener('input', sincroniza(par.b, par.a));
     });
-    // "Quitar carta" pliega el bloque ("Sin carta"); "Agregar carta" lo vuelve a abrir con el texto que había.
-    document.getElementById('cartaQuitar').addEventListener('click', () => {
+    // Fila delgada: tocarla abre/cierra el editor; el interruptor quita o agrega la carta.
+    const caja = document.getElementById('checkoutCarta');
+    const principal = document.getElementById('cartaMiniMain');
+    const interruptor = document.getElementById('cartaToggleMini');
+    function abrirEditor(abrir) {
+      caja.classList.toggle('is-open', abrir);
+      principal.setAttribute('aria-expanded', String(abrir));
+      if (abrir) setTimeout(() => document.getElementById('cartaMensajePago').focus({ preventScroll: true }), 320);
+    }
+    principal.addEventListener('click', () => {
+      if (!state.carta) { interruptor.checked = true; interruptor.dispatchEvent(new Event('change')); abrirEditor(true); return; }
+      abrirEditor(!caja.classList.contains('is-open'));
+    });
+    interruptor.addEventListener('change', () => {
       const t = document.getElementById('cartaToggle');
-      const agregar = !t.checked;
-      t.checked = agregar;
-      t.dispatchEvent(new Event('change'));
-      if (agregar) setTimeout(() => document.getElementById('cartaMensajePago').focus({ preventScroll: true }), 300);
+      t.checked = interruptor.checked;
+      t.dispatchEvent(new Event('change')); // actualiza estado, precio y resumen
+      if (interruptor.checked) abrirEditor(true);
     });
   })();
 
@@ -3652,6 +4012,12 @@
     });
   })();
 
+  (function () {
+    const mini = document.getElementById('regaloToggleMini'), t = document.getElementById('regaloToggle');
+    if (!mini || !t) return;
+    mini.addEventListener('change', () => { t.checked = mini.checked; t.dispatchEvent(new Event('change')); });
+  })();
+
   /* ---------------------- del wizard de fotos al checkout ----------------------
      El wizard de armado del álbum (embebido más arriba) llama a
      window.onAlbumWizardComplete(previewUrl) al elegir "Comprar" en el paso 3.
@@ -3661,7 +4027,6 @@
      checkoutForm submit), junto con el comprobante de pago. */
   window.onAlbumWizardComplete = function (previewUrl) {
     if (previewUrl) {
-      document.getElementById('orderSummaryImg').src = previewUrl;
       document.getElementById('orderSummaryImgTop').src = previewUrl;
     }
     actualizarResumenPedido();
@@ -3780,6 +4145,9 @@
     setFieldError('group-region', !region); if (!region) ok = false;
     setFieldError('group-comuna', comuna.length < 2); if (comuna.length < 2) ok = false;
     setFieldError('group-direccion', direccion.length < 5); if (direccion.length < 5) ok = false;
+
+    // Hay que elegir un método de despacho (ya no viene uno marcado por defecto).
+    if (!state.envioElegido) ok = false;
 
     return ok;
   }
@@ -3903,15 +4271,16 @@
     if (grupoConError(GRUPOS_CONTACTO)) faltas.push('tus datos de contacto');
     if (grupoConError(GRUPOS_ENTREGA)) faltas.push('tus datos de entrega');
     if (grupoConError(['group-comprobante'])) faltas.push('el comprobante de pago');
+    if (!state.envioElegido) faltas.push('el método de envío');
 
     const lista = faltas.length > 1
       ? faltas.slice(0, -1).join(', ') + ' ni ' + faltas[faltas.length - 1]
       : (faltas[0] || 'todos los campos necesarios');
-    checkoutErrorEl.textContent = 'No has completado ' + lista + '. Revisa los campos marcados en rojo.';
+    checkoutErrorEl.textContent = 'No has completado ' + lista + '.' + (document.querySelector('#checkoutForm .has-error') ? ' Revisa los campos marcados en rojo.' : '');
     checkoutErrorEl.dataset.tipo = 'campos';
     checkoutErrorEl.hidden = false;
 
-    const primero = document.querySelector('#checkoutForm .has-error');
+    const primero = document.querySelector('#checkoutForm .has-error') || (!state.envioElegido && document.getElementById('opcionesDespacho'));
     if (primero) primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -3935,6 +4304,8 @@
       checkoutErrorEl.textContent = 'Agregaste una carta personalizada pero no escribiste el mensaje. Escríbelo en el recuadro de tu carta o quítala.';
       checkoutErrorEl.dataset.tipo = 'carta';
       checkoutErrorEl.hidden = false;
+      document.getElementById('checkoutCarta').classList.add('is-open');
+      document.getElementById('cartaMiniMain').setAttribute('aria-expanded', 'true');
       const campoCarta = document.getElementById('cartaMensajePago');
       campoCarta.scrollIntoView({ behavior: 'smooth', block: 'center' });
       campoCarta.focus({ preventScroll: true });
@@ -3951,6 +4322,20 @@
     submitBtn.classList.add('is-loading');
 
     try {
+      // 0) Si hay cupón, se confirma que siga disponible ANTES de subir nada.
+      if (state.cupon && window.mmCupon) {
+        let vigente = true, motivo = '';
+        try {
+          const d = await window.mmCupon.consultar(state.cupon.codigo);
+          if (d && !d.ok) { vigente = false; motivo = d.error || ''; }
+        } catch (e) { /* si no hay respuesta, el servidor lo vuelve a validar al guardar */ }
+        if (!vigente) {
+          const codigoPrevio = state.cupon.codigo;
+          window.mmCupon.quitar();
+          window.mmCupon.mensaje('El cupón ' + codigoPrevio + ' ya no está disponible. ' + motivo);
+          throw new Error('El cupón ' + codigoPrevio + ' ya no está disponible, así que actualizamos tu total. Revisa el monto antes de transferir y vuelve a presionar el botón');
+        }
+      }
       // 1) Recién ahora se suben de verdad las 40 fotos + portada a imgbb
       //    (hasta este momento solo existían como blobs en el navegador).
       submitBtnText.textContent = 'Subiendo fotos del álbum...';
@@ -3981,8 +4366,10 @@
       const precioRegalo = montoRegalo();
       const extrasTotal = precioCarta + precioRegalo;
       // Envío que se suma a la transferencia (solo domicilio pagado y sucursal).
-      const envioIncluido = (state.envioPagado && state.tipoEntrega !== 'Retiro') ? state.costoEnvio : 0;
-      const totalTransferido = subtotalProductos + extrasTotal + envioIncluido;
+      const esRetiroFinal = state.tipoEntrega === 'Retiro';
+      const desc = descuentoCupon(subtotalProductos, state.costoEnvio, esRetiroFinal);
+      const envioIncluido = (state.envioPagado && !esRetiroFinal && !desc.gratis) ? state.costoEnvio : 0;
+      const totalTransferido = subtotalProductos + extrasTotal - desc.album + envioIncluido;
 
       const payload = {
         nombre: document.getElementById('nombre').value.trim(),
@@ -4005,7 +4392,9 @@
         cartaMensaje: cartaActiva() ? document.getElementById('cartaMensaje').value.trim() : '',
         cartaFirma: cartaActiva() ? document.getElementById('cartaFirma').value.trim() : '',
         costoEnvio: state.tipoEntrega === 'Retiro' ? 0 : state.costoEnvio, // referencia (aprox.)
-        envioPagado: envioIncluido > 0, // true = ya viene pagado en la transferencia
+        envioPagado: envioIncluido > 0 || desc.gratis, // true = el envío va pagado (en la transferencia, o por ti si es gratis por cupón)
+        cupon: state.cupon ? state.cupon.codigo : '',
+        descuento: desc.album + desc.envio, // referencia: el servidor recalcula el descuento real
         pagoEnvio: state.tipoEntrega === 'Retiro' ? 'Sin envío (retiro en Temuco)' : (state.envioPagado ? 'Pagado en la compra' : 'Por pagar al recibir'),
         // Portada + Foto 01..40 + Sobre: links reales en imgbb, recién subidos arriba.
         fotos: fotos,
@@ -4040,10 +4429,11 @@
         sessionStorage.setItem('mm_pedido', JSON.stringify({
           pedido: resultado.numPedido,
           correo: correo,
-          total: subtotalProductos + extrasTotal,
+          total: subtotalProductos + extrasTotal - desc.album,
           cantidad: state.qty,
         }));
         sessionStorage.setItem('mm_compra_enviada', '1');
+        sessionStorage.removeItem('mm_cupon');
       } catch (e) { /* sin sessionStorage la página igual muestra el N.º de pedido */ }
 
       // El botón queda bloqueado mientras se cambia de página (evita doble clic).

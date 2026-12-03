@@ -73,6 +73,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--blue-deep);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:16px;cursor:pointer;transition:opacity .15s,transform .1s;}
   .btn:active{transform:scale(.99);}
   .btn[disabled]{opacity:.55;cursor:default;}
+  a.btn{text-decoration:none;}
   .btn-sec{display:inline-block;text-decoration:none;text-align:center;background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue-deep);}
   .legal{font-size:11.5px;line-height:1.5;color:#9a9a9a;text-align:center;margin:14px 4px 0;}
   .error{font-size:13px;color:#B3261E;background:#FCEDEC;border-radius:10px;padding:11px 14px;margin-bottom:16px;}
@@ -81,6 +82,11 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   .done-icon{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
   .done p{font-size:15px;line-height:1.65;color:#4A4A4A;margin:0 0 10px;}
   .done .btn{margin-top:26px;}
+  .cupon-card{margin:22px 0 4px;padding:18px 16px;border:1.5px dashed var(--blue-deep);border-radius:14px;background:#F4F8FD;}
+  .cupon-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px;}
+  .cupon-code{font-family:'Instrument Serif',serif;font-size:34px;letter-spacing:1px;color:var(--blue-deep);line-height:1.1;word-break:break-all;}
+  .cupon-card p{margin:6px 0 0;font-size:14px;}
+  .cupon-copy{all:unset;cursor:pointer;margin-top:10px;font-size:13px;font-weight:600;color:var(--blue-deep);text-decoration:underline;}
   .redes{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
   .redes h2{font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-deep);margin:0 0 14px;}
   .redes-row{display:flex;justify-content:center;gap:12px;}
@@ -102,7 +108,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   <!-- Formulario -->
   <section id="vistaForm" hidden>
     <h1>¿Cómo te fue con tu álbum?</h1>
-    <p class="lead">Tu opinión y tu foto nos ayudan muchísimo a seguir creciendo y a que más personas se animen a guardar sus recuerdos.</p>
+    <p class="lead">Tu opinión y tu foto nos ayudan muchísimo a seguir creciendo y a que más personas se animen a guardar sus recuerdos. <b>Como agradecimiento, te regalamos un cupón de descuento</b> para tu próxima compra.</p>
 
     <form id="resenaForm" novalidate>
       <div class="field">
@@ -153,8 +159,14 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
     <div class="done-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h1>¡Muchas gracias!</h1>
     <p>Leer tu opinión es lo que más nos motiva. Para un emprendimiento pequeño como el nuestro, cada reseña hace una enorme diferencia.</p>
-    <p>¿Conoces a alguien que merezca un recuerdo así?</p>
-    <a class="btn btn-sec" href="/">Regalar otro álbum</a>
+    <div class="cupon-card" id="cuponCard" hidden>
+      <small>Tu cupón de regalo</small>
+      <div class="cupon-code" id="cuponCodigo"></div>
+      <p id="cuponDesc"></p>
+      <p style="font-size:12px;color:#9a9a9a;">Un solo uso. También te lo enviamos por correo.</p>
+      <button type="button" class="cupon-copy" id="cuponCopiar">Copiar código</button>
+    </div>
+    <a class="btn" id="cuponUsar" href="/" style="margin-top:20px;">Regalar otro álbum</a>
     <div class="redes">
       <h2>Síguenos y comparte tu álbum</h2>
       <div class="redes-row">
@@ -190,7 +202,25 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   if (!FORMATO_PEDIDO.test(pedido)) { $('vistaSin').hidden = false; return; }
   var yaEnviada = false;
   try { yaEnviada = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
-  if (yaEnviada) { $('vistaGracias').hidden = false; return; }
+  var CLAVE_CUPON = 'mm_resena_cupon_' + pedido;
+  function mostrarCupon(c) {
+    if (!c || !c.codigo) return;
+    $('cuponCodigo').textContent = c.codigo;
+    $('cuponDesc').textContent = c.descripcion || '';
+    $('cuponCard').hidden = false;
+    $('cuponUsar').href = '/?cupon=' + encodeURIComponent(c.codigo);
+    $('cuponUsar').textContent = 'Usar mi cupón';
+    $('cuponCopiar').onclick = function () {
+      var btn = this;
+      var listo = function () { btn.textContent = '¡Copiado!'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(c.codigo).then(listo, function () {});
+      else listo();
+    };
+  }
+  if (yaEnviada) {
+    try { mostrarCupon(JSON.parse(localStorage.getItem(CLAVE_CUPON) || 'null')); } catch (e) {}
+    $('vistaGracias').hidden = false; return;
+  }
   $('vistaForm').hidden = false;
 
   var TEXTOS = { 1: 'No me gustó', 2: 'No era lo que esperaba', 3: 'Lindo', 4: 'Muy bueno', 5: 'Quedé feliz' };
@@ -278,7 +308,8 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
       .then(function (t) {
         var d; try { d = JSON.parse(t); } catch (e) { throw new Error('RESP'); }
         if (!d.ok) throw new Error(d.error || 'RESP');
-        try { localStorage.setItem(CLAVE, '1'); } catch (e) {}
+        try { localStorage.setItem(CLAVE, '1'); if (d.cupon) localStorage.setItem(CLAVE_CUPON, JSON.stringify(d.cupon)); } catch (e) {}
+        mostrarCupon(d.cupon);
         mostrarGracias();
       })
       .catch(function (err) {
