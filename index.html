@@ -4850,24 +4850,42 @@
   }
 })();
 </script>
-<a class="wsp-flotante" target="_blank" rel="noopener" aria-label="Haz tu pedido por WhatsApp"
-   href="https://wa.me/56974231437?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
-  <span class="wsp-pildora" aria-hidden="true">Haz tu pedido por WhatsApp</span>
-  <img src="https://memoria-fotos-r2.memoriamensajera.workers.dev/fijo/WhatsApp_icon.webp" alt="">
-</a>
-<style>
-  .wsp-flotante{position:fixed;right:16px;bottom:16px;z-index:8000;width:56px;height:56px;}
-  .wsp-flotante img{width:100%;height:100%;object-fit:contain;transition:transform .2s;}
-  .wsp-pildora{
-    position:absolute;right:66px;top:50%;transform:translate(8px,-50%);
-    background:#fff;color:#242424;border:1px solid #E1E4E0;border-radius:99px;
-    padding:10px 16px;font:600 13.5px 'Inter',sans-serif;white-space:nowrap;
-    box-shadow:0 4px 14px rgba(0,0,0,.12);
-    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
-  }
-  .wsp-flotante:hover .wsp-pildora,
-  .wsp-flotante:focus-visible .wsp-pildora{opacity:1;transform:translate(0,-50%);}
-  .wsp-flotante:hover img{transform:scale(1.08);}
-</style>
+          <a class="wsp-chip" id="wspChip" target="_blank" rel="noopener"
+             href="https://wa.me/56974231437?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
+            Pedir por WhatsApp
+          </a>
+          <style>
+            .wsp-chip{
+              position:fixed;left:14px;bottom:14px;z-index:8000;
+              padding:10px 16px;border-radius:99px;text-decoration:none;
+              background:#E3F3E8;color:#276B43;border:1px solid #BFE0CA;
+              font:600 13.5px 'Inter',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.08);
+            }
+            .wsp-chip:hover{background:#D5ECDD;}
+            /* si está la píldora del cupón, WhatsApp se pone encima */
+            .mm-pop-chip:not([hidden]) ~ .wsp-chip{bottom:66px;}
+            .wsp-chip[hidden]{display:none;}
+          </style>
+          <script>
+          (function () {
+            var chip = document.getElementById('wspChip');
+            var producto = document.getElementById('screen-product');
+            var armador = document.getElementById('album-wizard-main');
+            var empezo = false;
+          
+            function revisar() {
+              chip.hidden = empezo || !producto.classList.contains('is-active');
+            }
+            function empezar() { empezo = true; revisar(); }
+          
+            // Desaparece al elegir o arrastrar fotos
+            armador.addEventListener('change', function (e) { if (e.target.type === 'file') empezar(); }, true);
+            armador.addEventListener('drop', empezar, true);
+          
+            // Desaparece en el pago
+            new MutationObserver(revisar).observe(producto, { attributes: true, attributeFilter: ['class'] });
+            revisar();
+          })();
+          </script>
 </body>
 </html>
