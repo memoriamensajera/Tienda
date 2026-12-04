@@ -4850,42 +4850,51 @@
   }
 })();
 </script>
-          <a class="wsp-chip" id="wspChip" target="_blank" rel="noopener"
-             href="https://wa.me/56974231437?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
-            Pedir por WhatsApp
-          </a>
-          <style>
-            .wsp-chip{
-              position:fixed;left:14px;bottom:14px;z-index:8000;
-              padding:10px 16px;border-radius:99px;text-decoration:none;
-              background:#E3F3E8;color:#276B43;border:1px solid #BFE0CA;
-              font:600 13.5px 'Inter',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.08);
-            }
-            .wsp-chip:hover{background:#D5ECDD;}
-            /* si está la píldora del cupón, WhatsApp se pone encima */
-            .mm-pop-chip:not([hidden]) ~ .wsp-chip{bottom:66px;}
-            .wsp-chip[hidden]{display:none;}
-          </style>
-          <script>
-          (function () {
-            var chip = document.getElementById('wspChip');
-            var producto = document.getElementById('screen-product');
-            var armador = document.getElementById('album-wizard-main');
-            var empezo = false;
-          
-            function revisar() {
-              chip.hidden = empezo || !producto.classList.contains('is-active');
-            }
-            function empezar() { empezo = true; revisar(); }
-          
-            // Desaparece al elegir o arrastrar fotos
-            armador.addEventListener('change', function (e) { if (e.target.type === 'file') empezar(); }, true);
-            armador.addEventListener('drop', empezar, true);
-          
-            // Desaparece en el pago
-            new MutationObserver(revisar).observe(producto, { attributes: true, attributeFilter: ['class'] });
-            revisar();
-          })();
-          </script>
+
+        <a class="wsp-chip" id="wspChip" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"
+           href="https://wa.me/569XXXXXXXX?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
+          <img src="https://memoria-fotos-r2.memoriamensajera.workers.dev/fijo/WhatsApp_icon.webp" alt="">
+          <span class="wsp-texto" aria-hidden="true">Pedir por WhatsApp</span>
+        </a>
+        <style>
+          .wsp-chip{
+            position:fixed;left:14px;bottom:14px;z-index:8000;
+            width:40px;height:40px;border-radius:50%;
+            display:flex;align-items:center;justify-content:center;
+            background:#E3F3E8;border:1px solid #BFE0CA;box-shadow:0 4px 12px rgba(0,0,0,.08);
+          }
+          .wsp-chip img{width:24px;height:24px;object-fit:contain;}
+          .wsp-texto{
+            position:absolute;left:48px;top:50%;transform:translateY(-50%);
+            padding:8px 13px;border-radius:99px;white-space:nowrap;
+            background:#E3F3E8;color:#276B43;border:1px solid #BFE0CA;
+            font:600 13px 'Inter',sans-serif;
+            opacity:0;pointer-events:none;transition:opacity .2s;
+          }
+          .wsp-chip:hover .wsp-texto,
+          .wsp-chip:focus-visible .wsp-texto{opacity:1;}
+          /* si está la píldora del cupón, queda justo encima */
+          .mm-pop-chip:not([hidden]) ~ .wsp-chip{bottom:58px;}
+          .wsp-chip[hidden]{display:none;}
+        </style>
+        <script>
+        (function () {
+          var chip = document.getElementById('wspChip');
+          var producto = document.getElementById('screen-product');
+          var armador = document.getElementById('album-wizard-main');
+          var empezo = false;
+        
+          function revisar() {
+            chip.hidden = empezo || !producto.classList.contains('is-active');
+          }
+          function empezar() { empezo = true; revisar(); }
+        
+          armador.addEventListener('change', function (e) { if (e.target.type === 'file') empezar(); }, true);
+          armador.addEventListener('drop', empezar, true);
+          new MutationObserver(revisar).observe(producto, { attributes: true, attributeFilter: ['class'] });
+          revisar();
+        })();
+        </script>
+  
 </body>
 </html>
