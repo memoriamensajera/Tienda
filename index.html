@@ -4777,7 +4777,10 @@
     pop.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('mm-pop-abierto');
     actualizarChip();
-    setTimeout(function () { var n = $('mmPopNombre'); if (n && !$('mmPopForm').hidden) n.focus({ preventScroll: true }); }, 350);
+        // Solo en computador: en celular el teclado sale recién al tocar un campo
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setTimeout(function () { var n = $('mmPopNombre'); if (n && !$('mmPopForm').hidden) n.focus({ preventScroll: true }); }, 350);
+    }
   }
   function cerrar() {
     abierto = false;
@@ -4852,7 +4855,7 @@
 </script>
 
         <a class="wsp-chip" id="wspChip" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"
-           href="https://wa.me/569XXXXXXXX?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
+           href="https://wa.me/569974231437?text=Hola%2C%20quiero%20pedir%20un%20%C3%A1lbum%20de%20fotos">
           <img src="https://memoria-fotos-r2.memoriamensajera.workers.dev/fijo/WhatsApp_icon.webp" alt="">
           <span class="wsp-texto" aria-hidden="true">Pedir por WhatsApp</span>
         </a>
