@@ -1286,12 +1286,12 @@
   @media (min-width:861px) and (max-width:1000px){.reviews-grid{columns:3;}}
   @media (max-width:860px){
     .reviews{margin-top:56px;}
-    .reviews-grid{
-      display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
-      margin:0 -20px;padding:0 20px 14px;scroll-padding:0 20px;
-      scrollbar-width:thin;
-    }
-    .review-card{flex:0 0 72%;max-width:300px;margin:0;scroll-snap-align:start;}
+    .reviews-grid{columns:2;column-gap:10px;}
+    .review-card{margin:0 0 10px;border-radius:12px;}
+    .review-body{padding:10px 10px 12px;}
+    .review-name{font-size:14px;gap:4px;}
+    .review-stars{font-size:14px;letter-spacing:1px;margin-bottom:8px;}
+    .review-text{font-size:13px;line-height:1.5;overflow-wrap:break-word;}
   }
 
   /* =====================================================================
