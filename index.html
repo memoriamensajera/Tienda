@@ -84,6 +84,33 @@
   button{font-family:inherit;}
   a{color:inherit;}
 
+  /* ---------- gorro navideño en el logo ---------- */
+  .logo{position:relative;}
+  .logo-gorro{position:absolute;left:3px;top:-17px;width:40px;height:32px;transform:scaleX(-1) rotate(8deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));}
+
+  /* ---------- banda de oferta ---------- */
+  .promo{display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 12px;background:#3B62C4;color:#fff;font-size:14px;font-weight:700;line-height:1.3;}
+  .promo[hidden]{display:none;}
+  .promo-texto{min-width:0;overflow:hidden;white-space:nowrap;}
+  .promo-pista{display:inline-block;}
+  .promo-pista span{display:inline-block;}
+  .promo-pista span + span{display:none;}
+  .promo.is-movil .promo-texto{flex:1;}
+  .promo.is-movil .promo-pista{animation:promoMueve 14s linear infinite;}
+  .promo.is-movil .promo-pista span{padding-right:48px;}
+  .promo.is-movil .promo-pista span + span{display:inline-block;}
+  @keyframes promoMueve{to{transform:translateX(-50%);}}
+  .promo-reloj{flex:none;display:flex;gap:5px;}
+  .promo-reloj div{min-width:40px;padding:3px 5px;border-radius:7px;background:#fff;color:#3B62C4;text-align:center;line-height:1.05;}
+  .promo-reloj b{display:block;font-size:15px;font-variant-numeric:tabular-nums;}
+  .promo-reloj small{font-size:9px;font-weight:700;text-transform:uppercase;}
+  @media (prefers-reduced-motion:reduce){
+    .promo.is-movil .promo-pista{animation:none;}
+    .promo.is-movil .promo-texto{white-space:normal;font-size:12.5px;}
+    .promo.is-movil .promo-pista span{padding:0;}
+    .promo.is-movil .promo-pista span + span{display:none;}
+  }
+
   /* ---------- header ---------- */
   .site-header{
     padding:15px 20px;
@@ -1242,12 +1269,13 @@
     font-size:clamp(40px,6vw,64px);line-height:1.1;margin:0 0 10px;
   }
   .reviews-sub{font-size:15px;line-height:1.6;color:#4A4A4A;margin:0;}
-  .reviews-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+  .reviews-grid{columns:4;column-gap:18px;}
+  .review-name + .review-stars{margin-top:8px;}
   .review-card{
     background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
-    display:flex;flex-direction:column;margin:0;
+    display:inline-block;width:100%;margin:0 0 18px;break-inside:avoid;
   }
-  .review-photo{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;background:#EFEDE6;}
+  .review-photo{display:block;width:100%;height:auto;background:#EFEDE6;}
   .review-body{padding:14px 16px 18px;}
   .review-name{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;margin:0;}
   .review-name svg{width:15px;height:15px;flex:none;color:var(--blue-deep);}
@@ -1255,14 +1283,15 @@
   .review-stars{color:#F2A81D;font-size:17px;letter-spacing:2px;margin:0 0 10px;line-height:1;}
   .review-text{font-size:14px;line-height:1.55;color:#333;margin:0;}
 
+  @media (min-width:861px) and (max-width:1000px){.reviews-grid{columns:3;}}
   @media (max-width:860px){
     .reviews{margin-top:56px;}
     .reviews-grid{
-      display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+      display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
       margin:0 -20px;padding:0 20px 14px;scroll-padding:0 20px;
       scrollbar-width:thin;
     }
-    .review-card{flex:0 0 72%;max-width:300px;scroll-snap-align:start;}
+    .review-card{flex:0 0 72%;max-width:300px;margin:0;scroll-snap-align:start;}
   }
 
   /* =====================================================================
@@ -1298,8 +1327,45 @@
 </head>
 <body>
 
+<!-- Banda de oferta: se oculta sola al terminar el plazo (fecha en data-fin). -->
+<div class="promo" id="promo" data-fin="2026-12-07T23:59:59-03:00" hidden>
+  <div class="promo-texto"><div class="promo-pista"><span>🎉 Aprovecha nuestro 29% de descuento de inauguración hasta el 7 de diciembre</span><span aria-hidden="true">🎉 Aprovecha nuestro 29% de descuento de inauguración hasta el 7 de diciembre</span></div></div>
+  <div class="promo-reloj" role="timer" aria-label="Tiempo restante de la oferta">
+    <div><b id="promoH">00</b><small>hrs</small></div>
+    <div><b id="promoM">00</b><small>min</small></div>
+    <div><b id="promoS">00</b><small>seg</small></div>
+  </div>
+</div>
+<script>
+(function () {
+  var banda = document.getElementById('promo');
+  var fin = new Date(banda.dataset.fin).getTime();
+  var texto = banda.querySelector('.promo-texto');
+  var frase = banda.querySelector('.promo-pista span');
+  var dos = function (n) { return (n < 10 ? '0' : '') + n; };
+  function reloj() {
+    var falta = fin - Date.now();
+    if (falta <= 0) { banda.hidden = true; return; }
+    var seg = Math.ceil(falta / 1000);
+    document.getElementById('promoH').textContent = dos(Math.floor(seg / 3600));
+    document.getElementById('promoM').textContent = dos(Math.floor(seg / 60) % 60);
+    document.getElementById('promoS').textContent = dos(seg % 60);
+    banda.hidden = false;
+  }
+  function ajustar() {          /* el texto se mueve solo si no cabe */
+    banda.classList.remove('is-movil');
+    if (frase.offsetWidth > texto.clientWidth + 1) banda.classList.add('is-movil');
+  }
+  reloj(); ajustar();
+  setInterval(reloj, 1000);
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('load', ajustar);
+  if (document.fonts) document.fonts.ready.then(ajustar);
+})();
+</script>
+
 <header class="site-header">
-  <a href="#" class="logo" id="logoLink"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"></a>
+  <a href="#" class="logo" id="logoLink"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"><svg class="logo-gorro" viewBox="0 0 120 96" aria-hidden="true" focusable="false"><path d="M14 66C18 36 40 12 72 10c18-1 31 8 34 22 1 6-1 13-6 17-3-6-9-10-16-9-9 2-11 12-8 26z" fill="#d8231b"/><path d="M62 13C48 24 38 44 36 66h11c1-21 6-39 15-53z" fill="#a8130d" opacity=".45"/><rect x="6" y="60" width="86" height="22" rx="11" fill="#fff"/><path d="M14 73c11 3 23 4 35 3s25-3 36-6" stroke="#e4ddd0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="102" cy="51" r="11.5" fill="#fff"/><circle cx="98.5" cy="47.5" r="4" fill="#efe9de"/></svg></a>
 </header>
 
 <main>
@@ -1612,6 +1678,30 @@
         <p class="reviews-sub">Un regalo con fotos para tu pareja, tu mamá o para ti.</p>
       </div>
       <div class="reviews-grid">
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/Soledad.webp" alt="Álbum de fotos personalizado de Soledad" loading="lazy" onerror="this.remove()">
+          <figcaption class="review-body">
+            <p class="review-name">Soledad <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><path d="M12 2l2.4 1.9 3-.3 1.2 2.8 2.7 1.4-.6 3 1.4 2.6-2 2.3.1 3.1-3 .8-1.6 2.6-2.9-1.1L9.1 22l-1.6-2.6-3-.8.1-3.1-2-2.3 1.4-2.6-.6-3L5.1 6.4l1.2-2.8 3 .3L12 2z" opacity=".0"/><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Perfectas!!!<br>Me encantaron, dejaré guardado su nombre!!!</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/Lorena.webp" alt="Álbum de fotos personalizado de Lorena" loading="lazy" onerror="this.remove()">
+          <figcaption class="review-body">
+            <p class="review-name">Lorena <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><path d="M12 2l2.4 1.9 3-.3 1.2 2.8 2.7 1.4-.6 3 1.4 2.6-2 2.3.1 3.1-3 .8-1.6 2.6-2.9-1.1L9.1 22l-1.6-2.6-3-.8.1-3.1-2-2.3 1.4-2.6-.6-3L5.1 6.4l1.2-2.8 3 .3L12 2z" opacity=".0"/><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Muy buen servicio, el porte del álbum ideal, la entrega del producto rapidísimo, precio justo, calidad de las fotos muy buenas….. quede muy satisfecha</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/Katita.webp" alt="Álbum de fotos personalizado de Katita" loading="lazy" onerror="this.remove()">
+          <figcaption class="review-body">
+            <p class="review-name">Katita <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><path d="M12 2l2.4 1.9 3-.3 1.2 2.8 2.7 1.4-.6 3 1.4 2.6-2 2.3.1 3.1-3 .8-1.6 2.6-2.9-1.1L9.1 22l-1.6-2.6-3-.8.1-3.1-2-2.3 1.4-2.6-.6-3L5.1 6.4l1.2-2.8 3 .3L12 2z" opacity=".0"/><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Les presento Mi Michi Álbum, más que un Álbum es un recuerdo para siempre, ya que una de ellas ya es un angelito, al tenerlas impresas puedo verlas cada vez que quiera.<br>Está muy bello y volveré a comprar sin duda.</p>
+          </figcaption>
+        </figure>
         <figure class="review-card">
           <img class="review-photo" src="assets/img/review1.webp" alt="Álbum de fotos personalizado de Camila" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
@@ -4668,8 +4758,8 @@
 
     <div class="mm-pop-body" id="mmPopForm">
       <p class="mm-pop-kicker">Tus memorias más cerca</p>
-      <h2 id="mmPopTitulo">10% De Descuento<br>En Tu Compra</h2>
-      <p class="mm-pop-sub">Desbloquea el descuento para tu primera compra</p>
+      <h2 id="mmPopTitulo">10% De Descuento<br>En Tu Álbum</h2>
+      <p class="mm-pop-sub">Desbloquea el descuento para tu primer álbum</p>
       <form class="mm-pop-form" id="mmPopFormEl" novalidate>
         <input type="text" id="mmPopNombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40" aria-label="Tu nombre">
         <input type="email" id="mmPopCorreo" placeholder="Tu correo" autocomplete="email" inputmode="email" maxlength="120" aria-label="Tu correo">
@@ -4684,7 +4774,7 @@
     <div class="mm-pop-body" id="mmPopListo" hidden>
       <p class="mm-pop-kicker">¡Listo!</p>
       <h2>Tu descuento ya está aplicado</h2>
-      <div class="mm-pop-code"><b id="mmPopCodigo">HOLAFOTOS10</b><span>10% de descuento en tu primera compra</span></div>
+      <div class="mm-pop-code"><b id="mmPopCodigo">HOLAFOTOS10</b><span>10% de descuento en tu álbum, una vez por correo</span></div>
       <p class="mm-pop-sub" style="margin-bottom:16px;">Sigue armando tu álbum: lo descontamos al momento de pagar.</p>
       <button type="button" class="mm-pop-btn" id="mmPopSeguir">Seguir armando mi álbum</button>
     </div>
