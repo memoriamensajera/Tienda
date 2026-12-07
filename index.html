@@ -1461,6 +1461,7 @@
 
         <div class="album-wizard-heading">
           <p class="album-wizard-kicker">Arma tu álbum</p>
+          <p class="album-resume-note" id="albumResumeNote" hidden>Retomamos tu álbum donde lo dejaste. <button type="button" id="albumResumeNuevo">Empezar de nuevo</button></p>
         </div>
 
       <div class="album-wizard"
@@ -1478,6 +1479,39 @@
         <div class="album-progress-bar">
           <span data-seg="1"></span><span data-seg="2"></span><span data-seg="3"></span>
         </div>
+
+<!-- PASO L: recuperando un álbum guardado -->
+        <section class="album-panel" data-panel="L">
+          <div class="album-start-wrap">
+            <div class="album-loader-ring" aria-hidden="true"></div>
+            <p class="album-start-eyebrow" style="margin:0;">Recuperando tu álbum...</p>
+          </div>
+        </section>
+
+        <!-- PASO 0: datos de contacto antes de subir fotos -->
+        <section class="album-panel" data-panel="0">
+          <div class="album-start-wrap">
+            <p class="album-start-eyebrow">Solo toma unos minutos</p>
+            <p class="album-start-title">Comienza Tu<br>Álbum Aquí</p>
+            <form class="album-start-form" id="albumStartForm" novalidate>
+              <input type="text" id="albumStartNombre" placeholder="Tu nombre" autocomplete="given-name" maxlength="40" aria-label="Tu nombre">
+              <input type="email" id="albumStartCorreo" placeholder="Tu correo electrónico" autocomplete="email" inputmode="email" maxlength="120" aria-label="Tu correo electrónico">
+              <p class="album-start-err" id="albumStartErr" role="alert" hidden></p>
+              <button type="submit" id="albumStartBtn" class="album-start-btn is-off" aria-disabled="true">Comenzar a subir fotos</button>
+            </form>
+            <p class="album-start-legal">Usaremos tu correo para avisarte sobre tu álbum.</p>
+          </div>
+        </section>
+
+        <!-- PASO E: álbum vencido o ya comprado -->
+        <section class="album-panel" data-panel="E">
+          <div class="album-start-wrap">
+            <p class="album-start-eyebrow" id="albumExpEyebrow">Pasaron más de 3 días</p>
+            <p class="album-start-title" id="albumExpTitulo">Tus Fotos<br>Ya No Están</p>
+            <p class="album-exp-texto" id="albumExpTexto">Las eliminamos para cuidar tu privacidad. Armar tu álbum de nuevo toma solo unos minutos.</p>
+            <div class="album-start-form"><button type="button" class="album-start-btn" id="albumExpBtn">Armar mi álbum de nuevo</button></div>
+          </div>
+        </section>
 
         <!-- PASO 1 -->
         <section class="album-panel album-is-active" data-panel="1">
@@ -2099,6 +2133,98 @@
 
 <script>
 /* =====================================================================
+   Carritos: el avance del álbum se guarda en el servidor (hoja "Carritos").
+   Cada carrito tiene un token secreto; con él se puede retomar el álbum.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbyKW-3isY-EYpEF6w3wQZQVLs7gtH2KmSUctbmMptmRWYYTxRNXAL3vJp_lutBFH2I/exec';
+  var K_TOKEN = 'mm_carrito', K_CONTACTO = 'mm_contacto';
+  var emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  var tokenRe = /^[a-f0-9]{32}$/;
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  var memContacto = null;
+
+  async function api(body, ms) {
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 20000) : null;
+    try {
+      var res = await fetch(URL_SCRIPT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined,
+      });
+      return JSON.parse(await res.text());
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  var M = {
+    token: (function () { var t = lsGet(K_TOKEN) || ''; return tokenRe.test(t) ? t : ''; })(),
+    _ensuring: null,
+
+    getContacto: function () {
+      if (memContacto) return memContacto;
+      try {
+        var c = JSON.parse(lsGet(K_CONTACTO) || 'null');
+        if (c && c.nombre && c.nombre.length >= 2 && emailRe.test(c.correo || '')) { memContacto = c; return c; }
+      } catch (e) {}
+      return null;
+    },
+    setContacto: function (c) {
+      memContacto = { nombre: c.nombre, correo: c.correo };
+      lsSet(K_CONTACTO, JSON.stringify(memContacto));
+    },
+    setToken: function (t) {
+      M.token = tokenRe.test(t || '') ? t : '';
+      if (M.token) lsSet(K_TOKEN, M.token); else lsDel(K_TOKEN);
+    },
+    clearToken: function () { M.setToken(''); },
+
+    /* Crea el carrito (fila "Comenzó") si todavía no existe. Devuelve el token o ''. */
+    ensure: function () {
+      if (M.token) return Promise.resolve(M.token);
+      var c = M.getContacto();
+      if (!c) return Promise.resolve('');
+      if (M._ensuring) return M._ensuring;
+      M._ensuring = api({ accion: 'carrito_iniciar', nombre: c.nombre, correo: c.correo, token: '' }).then(function (d) {
+        M._ensuring = null;
+        if (d && d.ok && d.token) {
+          M.setToken(d.token);
+          if (d.nuevo && window.fbq) { try { fbq('track', 'Lead'); } catch (e) {} }
+        }
+        return M.token;
+      }, function () { M._ensuring = null; return ''; });
+      return M._ensuring;
+    },
+
+    obtener: function (token) { return api({ accion: 'carrito_obtener', token: token }, 9000); },
+
+    /* Manda el avance. Si el carrito ya no existe, venció o se compró, empieza uno nuevo y reintenta. */
+    actualizar: async function (payload, reintento) {
+      try {
+        var token = await M.ensure();
+        if (!token) return null;
+        var body = Object.assign({}, payload, { accion: 'carrito_actualizar', token: token });
+        var d = await api(body);
+        if (d && (d.codigo === 'no_existe' || d.vencido || d.comprado) && !reintento) {
+          M.clearToken();
+          return M.actualizar(payload, true);
+        }
+        return d;
+      } catch (e) { return null; }
+    },
+  };
+  window.mmCarrito = M;
+})();
+</script>
+
+<script>
+/* =====================================================================
    Wizard de armado del álbum (album-fotos.js original, con dos cambios:
    - se quitó la detección de variante de Shopify (no aplica aquí)
    - ya no sube nada a imgbb al hacer clic en "Comprar" del paso 3: solo
@@ -2119,6 +2245,8 @@
   // Lado máximo (px) del render en ALTA resolución que se genera SOLO al momento de
   // comprar, una foto a la vez, releyendo el archivo original (no la copia liviana).
   const MAX_EXPORT_SIDE = 2000;
+  // Fotos que se suben a la vez en segundo plano (a 2 la subida es rápida y la memoria queda acotada).
+  const UPLOAD_CONCURRENCY = 2;
 
   function clamp01(value) {
     return Math.min(1, Math.max(0, value));
@@ -2161,6 +2289,15 @@
       this.toastTimer = null;
       this.toastUndoHandler = null;
       this.confettiCleanupTimer = null;
+
+      // Subida anticipada: cada foto se sube a R2 apenas termina de procesarse.
+      this.uploadQueue = [];
+      this.uploadsRunning = 0;
+      this.syncTimer = null;
+      this.syncing = false;
+      this.syncAgain = false;
+      this.continuing = false;
+      this.fase = 'fotos'; // fotos | portada | pago (para el estado del carrito)
 
       this.queue = [];
       this.runningCrops = 0;
@@ -2325,7 +2462,14 @@
       });
 
       this.root.querySelectorAll('[data-go-step]').forEach((btn) => {
-        btn.addEventListener('click', () => this.goToStep(btn.dataset.goStep));
+        btn.addEventListener('click', () => {
+          // "Continuar" del paso 1: antes de pasar se asegura que todas las fotos estén guardadas.
+          if (btn.dataset.goStep === '2' && btn.closest('[data-panel="1"]')) {
+            this.continueFromStep1();
+            return;
+          }
+          this.goToStep(btn.dataset.goStep);
+        });
       });
 
       if (this.toastUndoBtn) {
@@ -2589,7 +2733,7 @@
 
     async openStampEdit() {
       const original = this.photos[this.coverIndex];
-      if (!original) return;
+      if (!original || !original.source) return; // foto recuperada del servidor: ya viene recortada
       const cover = await this.ensureCoverOverride(original);
       this.stampEditOpen = true;
       if (this.stampMaskEl) this.stampMaskEl.classList.add('album-is-editing');
@@ -2696,6 +2840,9 @@
 
       if (files.length === 0) return;
 
+      // Crea el carrito en el servidor (si todavía no existe) apenas empieza a subir fotos.
+      if (window.mmCarrito && window.mmCarrito.getContacto()) window.mmCarrito.ensure();
+
       this.emptyStateEl.style.display = 'none';
       this.filledStateEl.style.display = 'flex';
       this.uploadCardEl.classList.remove('album-is-empty');
@@ -2726,6 +2873,11 @@
           url: null,
           retries: 0,
           _wasDragging: false,
+          rev: 0,
+          uploading: false,
+          uploadFailed: false,
+          uploadTries: 0,
+          discarded: false,
         };
         this.photos.push(photo);
         this.queue.push(photo.id);
@@ -2955,6 +3107,8 @@
     // El recorte vuelve a quedar centrado y sin zoom porque al rotar cambian las
     // proporciones y un offset/zoom previo ya no tendría sentido.
     async applyEdit(photo) {
+      photo.rev = (photo.rev || 0) + 1; // si estaba subiéndose, esa versión queda obsoleta
+      this.dropCoverOverride(photo);
       const { canvas: rotatedCanvas, width, height } = this.buildRotatedCanvas(photo);
       photo.rotatedW = width;
       photo.rotatedH = height;
@@ -2979,11 +3133,14 @@
       photo.url = null;
       this.updateThumb(photo);
       this.updateStatus();
+      this.queueUpload(photo);
     }
 
     // Se llama al soltar el arrastre o cambiar el zoom: solo recalcula el recorte
     // final (la vista previa ya se venía mostrando en vivo vía CSS).
     async applyCropOffset(photo) {
+      photo.rev = (photo.rev || 0) + 1;
+      this.dropCoverOverride(photo);
       const { canvas: rotatedCanvas, width, height } = this.buildRotatedCanvas(photo);
       photo.isDraggable = this.computeIsDraggable(width, height, photo.zoom);
       const blob = await this.cropCanvasToBlob(rotatedCanvas, width, height, photo.offsetX, photo.offsetY, photo.zoom);
@@ -2991,6 +3148,8 @@
       photo.blob = blob;
       photo.blobUrl = URL.createObjectURL(blob);
       photo.url = null;
+      photo.status = 'ready';
+      this.queueUpload(photo);
     }
 
     // ---------- render paso 1 ----------
@@ -3141,6 +3300,7 @@
 
     discardPhoto(photo, tile) {
       const index = this.photos.indexOf(photo);
+      photo.discarded = true;
       this.photos = this.photos.filter((p) => p.id !== photo.id);
       this.queue = this.queue.filter((id) => id !== photo.id);
       this.selectedTileId = null;
@@ -3148,6 +3308,7 @@
       this.tileEls.delete(photo.id);
       this.renderAddTile();
       this.updateStatus();
+      this.scheduleSync();
 
       // No se revocan las URLs todavía: se guardan un momento por si el usuario
       // presiona "Deshacer". Si había otra eliminación pendiente sin deshacer,
@@ -3173,6 +3334,9 @@
 
       const insertAt = Math.min(index, this.photos.length);
       this.photos.splice(insertAt, 0, photo);
+      photo.discarded = false;
+      this.queueUpload(photo);
+      this.scheduleSync();
       if (photo.status === 'pending') {
         this.queue.push(photo.id);
         this.cropPump();
@@ -3265,7 +3429,12 @@
         const falta = this.numPhotos - ready;
         this.statusRowEl.innerHTML = `<span class="album-dot"></span> Te falta ${falta} foto${falta > 1 ? 's' : ''}`;
       } else {
-        this.statusRowEl.innerHTML = `<span class="album-dot album-is-filled"></span> ¡Listo, muy lindas fotos!`;
+        const subidas = this.photos.filter((p) => p.url).length;
+        if (this.canUpload() && subidas < this.photos.length) {
+          this.statusRowEl.innerHTML = `<span class="album-ring"></span> Guardando tus fotos ${subidas}/${this.photos.length}`;
+        } else {
+          this.statusRowEl.innerHTML = `<span class="album-dot album-is-filled"></span> ¡Listo, muy lindas fotos!`;
+        }
       }
     }
 
@@ -3319,10 +3488,13 @@
       });
       this.root.classList.toggle('album-step-3', stepNum === '3');
 
+      if (stepNum === '1' || stepNum === '2') this.fase = 'fotos';
       if (stepNum === '2') this.renderStamp();
       if (stepNum === '3') {
         this.renderFinal();
         this.launchConfetti();
+        this.fase = 'portada';
+        this.syncCartNow();
       }
 
       const activePanel = this.root.querySelector('[data-panel].album-is-active');
@@ -3338,6 +3510,238 @@
       if (!original || !this.finalCoverEl) return;
       const cover = this.coverOverrides.get(original.id);
       this.finalCoverEl.src = (cover ? cover.blobUrl : original.blobUrl) || '';
+    }
+
+    // ---------- subida anticipada (segundo plano) y carrito ----------
+
+    canUpload() {
+      return !!(window.mmCarrito && window.mmCarrito.getContacto());
+    }
+
+    enableUploads() {
+      this.photos.forEach((p) => this.queueUpload(p));
+    }
+
+    queueUpload(photo) {
+      if (!photo || !this.canUpload()) return;
+      if (photo.discarded || photo.url || photo.uploading || photo.uploadFailed) return;
+      if (!(photo.status === 'ready' || photo.status === 'done') || !(photo.master || photo.file)) return;
+      if (this.uploadQueue.indexOf(photo.id) === -1) this.uploadQueue.push(photo.id);
+      this.pumpUploads();
+    }
+
+    pumpUploads() {
+      while (this.uploadsRunning < UPLOAD_CONCURRENCY && this.uploadQueue.length > 0) {
+        const id = this.uploadQueue.shift();
+        const photo = this.photos.find((p) => p.id === id);
+        if (!photo || photo.url || photo.uploading || photo.uploadFailed) continue;
+        this.uploadOne(photo);
+      }
+    }
+
+    // Vuelve a generar la foto en alta resolución y la sube. Si la foto se edita o se
+    // elimina mientras sube (rev cambia), esa subida se descarta y se repite con la nueva.
+    async uploadOne(photo) {
+      photo.uploading = true;
+      this.uploadsRunning++;
+      const rev = photo.rev;
+      let reintentar = false;
+      try {
+        const blob = await this.renderFinalBlob(photo);
+        const url = await this.uploadToImgbb(blob);
+        if (photo.rev !== rev) {
+          reintentar = true;
+        } else if (!photo.discarded) {
+          photo.url = url;
+          photo.status = 'done';
+          photo.uploadTries = 0;
+        }
+      } catch (err) {
+        photo.uploadTries = (photo.uploadTries || 0) + 1;
+        if (photo.uploadTries > MAX_RETRIES) {
+          photo.uploadFailed = true;
+        } else {
+          setTimeout(() => this.queueUpload(photo), 1200 * photo.uploadTries);
+        }
+      } finally {
+        photo.uploading = false;
+        this.uploadsRunning--;
+        if (reintentar) this.queueUpload(photo);
+        this.notifyUploadProgress();
+        this.scheduleSync();
+        this.pumpUploads();
+      }
+    }
+
+    notifyUploadProgress() {
+      if (!this.photos.some((p) => p.status === 'cropping')) this.updateStatus();
+    }
+
+    // Espera a que todas las fotos estén subidas (normalmente ya lo están).
+    flushUploads(onProgress) {
+      return new Promise((resolve, reject) => {
+        let sinActividad = 0;
+        const tick = () => {
+          const list = this.photos;
+          list.forEach((p) => this.queueUpload(p));
+          const total = list.length;
+          const hechas = list.filter((p) => p.url).length;
+          if (hechas >= total) { resolve(); return; }
+          this.setUploadProgress(hechas, total);
+          if (onProgress) onProgress(hechas, total);
+          const activo = this.uploadsRunning > 0 || this.uploadQueue.length > 0 || list.some((p) => p.uploading);
+          const fallidas = list.filter((p) => p.uploadFailed).length;
+          sinActividad = activo ? 0 : sinActividad + 1;
+          if (!activo && fallidas > 0) {
+            reject(new Error(fallidas === 1
+              ? 'No pudimos guardar 1 foto. Revisa tu conexión y presiona Continuar otra vez.'
+              : 'No pudimos guardar ' + fallidas + ' fotos. Revisa tu conexión y presiona Continuar otra vez.'));
+            return;
+          }
+          if (sinActividad > 24) { reject(new Error('No pudimos guardar tus fotos. Intenta de nuevo.')); return; }
+          setTimeout(tick, 250);
+        };
+        tick();
+      });
+    }
+
+    resetUploadFailures() {
+      this.photos.forEach((p) => {
+        if (p.uploadFailed) { p.uploadFailed = false; p.uploadTries = 0; }
+      });
+    }
+
+    async continueFromStep1() {
+      if (this.continuing) return;
+      this.continuing = true;
+      try {
+        if (!this.canUpload()) { this.goToStep('0'); return; }
+        this.resetUploadFailures();
+        this.enableUploads();
+        if (this.photos.some((p) => !p.url)) {
+          this.showUploadOverlay();
+          try {
+            await this.flushUploads();
+          } catch (err) {
+            this.hideUploadOverlay();
+            this.showToast(err && err.message ? err.message : 'No pudimos guardar tus fotos.', { duration: 6000 });
+            return;
+          }
+          if (this.uploadTextEl) this.uploadTextEl.textContent = '¡Fotos guardadas!';
+          this.showUploadCheck();
+          await this.wait(800);
+          this.hideUploadOverlay();
+        }
+        this.fase = 'fotos';
+        this.syncCartNow();
+        this.goToStep('2');
+      } finally {
+        this.continuing = false;
+      }
+    }
+
+    // ---- sincronización con la hoja "Carritos" ----
+    scheduleSync(ms) {
+      clearTimeout(this.syncTimer);
+      this.syncTimer = setTimeout(() => this.syncCartNow(), ms || 4000);
+    }
+
+    estadoCarrito() {
+      if (this.fase === 'pago') return 'En pago';
+      if (this.fase === 'portada') return 'Portada elegida';
+      const todas = this.photos.length >= this.numPhotos && this.photos.every((p) => p.url);
+      return todas ? 'Fotos subidas' : 'Comenzó';
+    }
+
+    async syncCartNow() {
+      clearTimeout(this.syncTimer);
+      const M = window.mmCarrito;
+      if (!M || !M.getContacto() || this.photos.length === 0) return;
+      if (this.syncing) { this.syncAgain = true; return; }
+      this.syncing = true;
+      try {
+        const subidas = this.photos.filter((p) => p.url);
+        const payload = { estado: this.estadoCarrito(), fotos: subidas.map((p) => p.url) };
+        if (this.fase !== 'fotos' && subidas.length === this.photos.length) {
+          payload.portadaIndex = this.coverIndex + 1;
+          try { payload.portadaUrl = await this.ensureCoverUploaded(); } catch (e) { payload.portadaUrl = ''; }
+        }
+        const extras = typeof window.mmEstadoPedido === 'function' ? window.mmEstadoPedido() : null;
+        if (extras) Object.assign(payload, extras);
+        await M.actualizar(payload);
+      } catch (e) {
+        /* se reintenta en la próxima sincronización */
+      } finally {
+        this.syncing = false;
+        if (this.syncAgain) { this.syncAgain = false; this.scheduleSync(800); }
+      }
+    }
+
+    // ---- portada ----
+    coverSnapshot(c) {
+      return [c.userRotation, c.flip, c.zoom, c.offsetX, c.offsetY].join('|');
+    }
+    coverIsEdited(cover, original) {
+      return this.coverSnapshot(cover) !== this.coverSnapshot(original);
+    }
+    dropCoverOverride(photo) {
+      const c = this.coverOverrides.get(photo.id);
+      if (c) {
+        if (c.blobUrl && /^blob:/.test(c.blobUrl)) URL.revokeObjectURL(c.blobUrl);
+        this.coverOverrides.delete(photo.id);
+      }
+    }
+    // Devuelve el link de la portada: el de la propia foto si no la editó (no se sube nada
+    // extra) o el de la copia editada, que se sube una sola vez.
+    async ensureCoverUploaded() {
+      const original = this.photos[this.coverIndex];
+      if (!original) return '';
+      const cover = this.coverOverrides.get(original.id);
+      if (!cover) return original.url || '';
+      if (!cover.source) return cover.url || original.url || ''; // portada editada recuperada del servidor
+      if (!this.coverIsEdited(cover, original)) return original.url || '';
+      if (cover.url) return cover.url;
+      for (let i = 0; i < 2; i++) {
+        const snap = this.coverSnapshot(cover);
+        const blob = await this.renderFinalBlob(cover);
+        const url = await this.uploadToImgbb(blob);
+        if (this.coverSnapshot(cover) === snap) { cover.url = url; return url; }
+      }
+      throw new Error('La portada cambió mientras se guardaba. Intenta de nuevo.');
+    }
+
+    // ---- recuperar un carrito guardado (link del correo o mismo navegador) ----
+    restoreFromCart(d) {
+      const urls = Array.isArray(d.fotos) ? d.fotos : [];
+      urls.slice(0, this.numPhotos).forEach((url) => {
+        this.photos.push({
+          id: 'p' + Math.random().toString(36).slice(2),
+          file: null, master: null, source: null,
+          autoRotate: false, userRotation: 0, flip: false,
+          offsetX: 0.5, offsetY: 0.5, zoom: 1,
+          rotatedW: 0, rotatedH: 0, isDraggable: false,
+          blob: null, blobUrl: url, previewUrl: url,
+          status: 'done', url: url, retries: 0,
+          rev: 0, uploading: false, uploadFailed: false, uploadTries: 0, discarded: false,
+          restored: true, _wasDragging: false,
+        });
+      });
+      if (this.photos.length === 0) return;
+      this.coverIndex = Math.min(Math.max((Number(d.portadaIndex) || 1) - 1, 0), this.photos.length - 1);
+      const original = this.photos[this.coverIndex];
+      if (d.portadaUrl && d.portadaUrl !== original.url) {
+        // portada editada (zoom, giro...) que ya estaba subida aparte
+        this.coverOverrides.set(original.id, {
+          id: 'cover-' + original.id, source: null, master: null,
+          blobUrl: d.portadaUrl, previewUrl: d.portadaUrl, url: d.portadaUrl, status: 'done',
+          userRotation: 0, flip: false, zoom: 1, offsetX: 0.5, offsetY: 0.5,
+        });
+      }
+      this.emptyStateEl.style.display = 'none';
+      this.filledStateEl.style.display = 'flex';
+      this.uploadCardEl.classList.remove('album-is-empty');
+      this.renderGrid();
+      this.updateStatus();
     }
 
     // ---------- subida a imgbb (solo al comprar) + carrito ----------
@@ -3487,11 +3891,18 @@
         // las 40 fotos + portada ocurre recién al confirmar la compra (ver
         // subirFotosPendientes más abajo), justo antes de generar el número
         // de pedido — así todo se sube junto con el comprobante de pago.
-        const coverPhoto = await this.ensureCoverOverride(originalCover);
-        this.pendingCoverPhoto = coverPhoto;
+        let portadaVista = originalCover.blobUrl;
+        if (originalCover.source) {
+          const coverPhoto = await this.ensureCoverOverride(originalCover);
+          this.pendingCoverPhoto = coverPhoto;
+          portadaVista = coverPhoto.blobUrl;
+        } else {
+          const guardada = this.coverOverrides.get(originalCover.id);
+          if (guardada) portadaVista = guardada.blobUrl;
+        }
 
         if (typeof window.onAlbumWizardComplete === 'function') {
-          window.onAlbumWizardComplete(coverPhoto.blobUrl);
+          window.onAlbumWizardComplete(portadaVista);
         }
       } catch (err) {
         console.error('Error al preparar la portada:', err && err.message ? err.message : err);
@@ -3504,13 +3915,16 @@
     // (en el script de más abajo) justo al confirmar la compra, junto con la
     // subida del comprobante de pago.
     async subirFotosPendientes(onProgress) {
-      const originalCover = this.photos[this.coverIndex];
-      const coverPhoto = this.pendingCoverPhoto || (await this.ensureCoverOverride(originalCover));
+      // Normalmente las fotos ya están subidas desde el paso 1: aquí solo se verifica.
+      this.resetUploadFailures();
+      this.enableUploads();
+      if (this.photos.some((p) => !p.url)) await this.flushUploads(onProgress);
 
-      const itemsToUpload = [...this.photos, coverPhoto];
-      await this.uploadAllPhotos(itemsToUpload, onProgress);
+      if (!this.photos[this.coverIndex]) throw new Error('Falta elegir la portada');
+      const portadaUrl = await this.ensureCoverUploaded();
+      if (!portadaUrl) throw new Error('No se pudo guardar la portada');
 
-      const properties = { Portada: coverPhoto.url };
+      const properties = { Portada: portadaUrl };
       this.photos.forEach((photo, index) => {
         const label = 'Foto ' + String(index + 1).padStart(2, '0');
         properties[label] = photo.url;
@@ -3578,6 +3992,17 @@
   function montoCarta() { return cartaActiva() ? PRODUCT.precioCarta : 0; }
   function montoRegalo() { return state.regalo ? PRODUCT.precioRegalo * (PRODUCT.regaloPorCopia ? state.qty : 1) : 0; }
   function extrasPedido() { return montoCarta() + montoRegalo(); }
+  // Lo que el servidor guarda del carrito (copias y extras).
+  window.mmEstadoPedido = function () {
+    return {
+      copias: state.qty,
+      carta: state.carta,
+      mensaje: state.carta ? document.getElementById('cartaMensaje').value.trim() : '',
+      firma: state.carta ? document.getElementById('cartaFirma').value.trim() : '',
+      regalo: state.regalo,
+      cupon: state.cupon ? state.cupon.codigo : '',
+    };
+  };
 
   /* ---------------------- tarifas de envío (Blue Express) ----------------------
      Lógica geográfica desde Temuco (origen), de norte a sur:
@@ -4121,6 +4546,7 @@
     }
     actualizarResumenPedido();
     showScreen('checkout');
+    try { var w = window.albumWizardInstance; w.fase = 'pago'; w.syncCartNow(); } catch (e) {}
   };
 
   document.getElementById('backToProduct').addEventListener('click', () => showScreen('product'));
@@ -4489,6 +4915,7 @@
         // Portada + Foto 01..40 + Sobre: links reales en imgbb, recién subidos arriba.
         fotos: fotos,
         comprobanteUrl: comprobanteUrl,
+        token: (window.mmCarrito && window.mmCarrito.token) || '', // para marcar el carrito como comprado
       };
 
       submitBtnText.textContent = 'Enviando pedido...';
@@ -4523,6 +4950,7 @@
           cantidad: state.qty,
         }));
         sessionStorage.setItem('mm_compra_enviada', '1');
+        try { localStorage.removeItem('mm_carrito'); } catch (e) {} // la próxima vez empieza un álbum nuevo
         sessionStorage.removeItem('mm_cupon');
       } catch (e) { /* sin sessionStorage la página igual muestra el N.º de pedido */ }
 
@@ -4836,6 +5264,9 @@
   }
   function intentar() {
     if (abierto || enUso || compraHecha || cuponYaPuesto || noMostrarSolo || est.mostrado) return;
+    if (window.mmCarrito && window.mmCarrito.getContacto()) return; // ya dejó nombre y correo en el álbum
+    var panelActivo = document.querySelector('.album-wizard .album-panel.album-is-active');
+    if (panelActivo && /^[0LE]$/.test(panelActivo.dataset.panel)) return; // no encima de los pasos de inicio
     if (!enProducto()) return; // no en pleno pago
     abrir(false);
   }
@@ -4989,5 +5420,190 @@
         })();
         </script>
   
+<style>
+.album-wizard.album-step-0{background:var(--blue-bg-deep);}
+.album-wizard .album-start-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px 24px;}
+.album-wizard .album-start-eyebrow{color:#fff;text-align:center;font-family:'Inter',sans-serif;font-size:14px;margin:0 0 10px;}
+.album-wizard .album-start-title{
+  font-family:'Instrument Serif',serif;font-style:normal;font-weight:400;text-align:center;
+  font-size:clamp(40px,12.5vw,70px);line-height:90%;margin:0 0 30px;color:var(--blue-bg);
+}
+.album-wizard .album-start-form{width:100%;max-width:380px;display:grid;gap:10px;}
+.album-wizard .album-start-form input{
+  width:100%;height:50px;padding:0 16px;border:0;border-radius:var(--radius-btn);
+  font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);background:#fff;
+}
+.album-wizard .album-start-form input::placeholder{color:#8f9bb8;}
+.album-wizard .album-start-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(174,224,249,.75);}
+.album-wizard .album-start-err{margin:0;font-size:13px;color:#FFE1E1;text-align:center;}
+.album-wizard .album-start-btn{
+  width:100%;height:50px;margin-top:4px;background:#242424;color:#fff;border:none;cursor:pointer;
+  border-radius:var(--radius-btn);font-weight:700;font-size:16px;font-family:'Inter',sans-serif;
+  transition:opacity .15s;
+}
+.album-wizard .album-start-btn.is-off{opacity:.4;}
+.album-wizard .album-start-legal{margin:18px 0 0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.72);text-align:center;}
+.album-wizard .album-exp-texto{color:rgba(255,255,255,.88);font-size:14px;line-height:1.6;text-align:center;max-width:340px;margin:0 0 22px;}
+.album-wizard .album-loader-ring{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:album-spin .8s linear infinite;margin-bottom:18px;}
+.album-resume-note{margin:6px 0 0;font-size:12.5px;color:#6b6b6b;}
+.album-resume-note[hidden]{display:none;}
+.album-resume-note button{all:unset;cursor:pointer;color:var(--blue-deep);text-decoration:underline;font-weight:600;}
+</style>
+<script>
+/* Paso inicial (nombre y correo), recuperar un álbum guardado y pantalla de álbum vencido. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var M = window.mmCarrito, wiz = window.albumWizardInstance;
+  var emailRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+  var tokenRe = /^[a-f0-9]{32}$/;
+  if (!M || !wiz) return;
+
+  try {
+    if (/[?&]reset/.test(location.search)) { localStorage.removeItem('mm_contacto'); localStorage.removeItem('mm_carrito'); M.token = ''; }
+  } catch (e) {}
+
+  // Los pasos de inicio (0, L, E) usan el fondo azul oscuro y no marcan la barra de progreso.
+  var irAPaso = wiz.goToStep.bind(wiz);
+  wiz.goToStep = function (n) {
+    irAPaso(n);
+    var inicio = /^[0LE]$/.test(String(n));
+    wiz.root.classList.toggle('album-step-0', inicio);
+    if (inicio) wiz.root.querySelectorAll('[data-seg]').forEach(function (sg) { sg.classList.remove('album-is-done'); });
+  };
+
+  function prellenarPago(c) {
+    [['nombre', c.nombre], ['correo', c.correo]].forEach(function (p) {
+      var el = $(p[0]);
+      if (el && !el.value) { el.value = p[1]; el.dispatchEvent(new Event('input', { bubbles: true })); }
+    });
+  }
+  function irAlInicio() { wiz.goToStep(M.getContacto() ? '1' : '0'); }
+
+  // ---- paso 0: nombre y correo ----
+  // El botón se activa solo cuando el nombre y el correo son válidos.
+  function revisarPaso0() {
+    var ok = $('albumStartNombre').value.trim().length >= 2 && emailRe.test($('albumStartCorreo').value.trim());
+    $('albumStartBtn').classList.toggle('is-off', !ok);
+    $('albumStartBtn').setAttribute('aria-disabled', ok ? 'false' : 'true');
+    if (ok) $('albumStartErr').hidden = true;
+  }
+  ['albumStartNombre', 'albumStartCorreo'].forEach(function (id) {
+    $(id).addEventListener('input', revisarPaso0);
+    $(id).addEventListener('change', revisarPaso0);
+  });
+  setTimeout(revisarPaso0, 300); // por si el navegador autocompletó los campos
+  $('albumStartForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = $('albumStartNombre').value.trim().replace(/\s+/g, ' '), c = $('albumStartCorreo').value.trim(), er = $('albumStartErr');
+    var okC = emailRe.test(c);
+    if (n.length < 2 && !c) { er.textContent = 'Ingresa tu nombre y tu correo para comenzar.'; er.hidden = false; $('albumStartNombre').focus(); return; }
+    if (n.length < 2) { er.textContent = 'Ingresa tu nombre para comenzar.'; er.hidden = false; $('albumStartNombre').focus(); return; }
+    if (!c) { er.textContent = 'Ingresa tu correo para comenzar.'; er.hidden = false; $('albumStartCorreo').focus(); return; }
+    if (!okC) { er.textContent = 'Revisa tu correo: parece que le falta algo.'; er.hidden = false; $('albumStartCorreo').focus(); return; }
+    er.hidden = true;
+    var datos = { nombre: n, correo: c };
+    M.setContacto(datos);
+    prellenarPago(datos);
+    M.ensure();          // crea la fila "Comenzó" en la hoja
+    wiz.enableUploads();
+    wiz.goToStep('1');
+  });
+
+  // Si deja sus datos en el pop-up del 10%, también sirven para el álbum.
+  var popForm = $('mmPopFormEl');
+  if (popForm) popForm.addEventListener('submit', function () {
+    var n = $('mmPopNombre').value.trim(), c = $('mmPopCorreo').value.trim();
+    if (n.length >= 2 && emailRe.test(c) && !M.getContacto()) {
+      M.setContacto({ nombre: n, correo: c });
+      wiz.enableUploads();
+      var activo = document.querySelector('.album-wizard .album-panel.album-is-active');
+      if (activo && activo.dataset.panel === '0') wiz.goToStep('1');
+    }
+  }, true);
+
+  // ---- cambios en carta / regalo / copias: se guardan en el carrito ----
+  ['cartaMensaje', 'cartaFirma', 'cartaMensajePago', 'cartaFirmaPago'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('input', function () { wiz.scheduleSync(); });
+  });
+  ['cartaToggle', 'regaloToggle', 'cartaToggleMini', 'regaloToggleMini'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('change', function () { wiz.scheduleSync(); });
+  });
+  ['qtyMinus', 'qtyPlus'].forEach(function (id) {
+    var el = $(id); if (el) el.addEventListener('click', function () { wiz.scheduleSync(); });
+  });
+
+  // ---- pantalla de álbum vencido / ya comprado ----
+  function mostrarFinal(vencido) {
+    $('albumExpEyebrow').textContent = vencido ? 'Pasaron más de 3 días' : 'Todo listo';
+    $('albumExpTitulo').innerHTML = vencido ? 'Tus Fotos<br>Ya No Están' : 'Ya Recibimos<br>Este Álbum';
+    $('albumExpTexto').textContent = vencido
+      ? 'Las eliminamos para cuidar tu privacidad. Armar tu álbum de nuevo toma solo unos minutos.'
+      : 'Este álbum ya fue pedido. ¿Quieres armar otro?';
+    $('albumExpBtn').textContent = vencido ? 'Armar mi álbum de nuevo' : 'Armar otro álbum';
+    wiz.goToStep('E');
+  }
+  function limpiarUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  $('albumExpBtn').addEventListener('click', function () {
+    M.clearToken();
+    limpiarUrl();
+    irAlInicio();
+  });
+  $('albumResumeNuevo').addEventListener('click', function () {
+    if (!confirm('¿Empezar un álbum nuevo? Se quitarán las fotos que ves ahora.')) return;
+    M.clearToken();
+    limpiarUrl();
+    location.reload();
+  });
+
+  // ---- restaurar copias, carta y papel de regalo en la página ----
+  function restaurarExtras(d) {
+    var copias = Math.min(10, Math.max(1, Number(d.copias) || 1));
+    for (var i = 1; i < copias; i++) $('qtyPlus').click();
+    if (d.regalo && !$('regaloToggle').checked) { $('regaloToggle').checked = true; $('regaloToggle').dispatchEvent(new Event('change')); }
+    if (d.carta && !$('cartaToggle').checked) {
+      $('cartaMensaje').value = d.mensaje || '';
+      $('cartaMensaje').dispatchEvent(new Event('input', { bubbles: true }));
+      $('cartaFirma').value = d.firma || '';
+      $('cartaFirma').dispatchEvent(new Event('input', { bubbles: true }));
+      $('cartaToggle').checked = true;
+      $('cartaToggle').dispatchEvent(new Event('change'));
+      setTimeout(function () { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }, 450); // que no abra el teclado
+    }
+  }
+
+  // ---- arranque ----
+  async function retomar(token) {
+    wiz.goToStep('L');
+    var d = null;
+    try { d = await M.obtener(token); } catch (e) { d = null; }
+    if (!d) { irAlInicio(); return; }           // sin respuesta del servidor: se sigue normal
+    if (!d.ok) { M.clearToken(); limpiarUrl(); irAlInicio(); return; } // ese álbum no existe
+
+    if (d.nombre && emailRe.test(d.correo || '')) {
+      M.setContacto({ nombre: d.nombre, correo: d.correo });
+      prellenarPago({ nombre: d.nombre, correo: d.correo });
+    }
+    if (d.comprado) { M.setToken(token); mostrarFinal(false); return; }
+    if (d.vencido) { M.setToken(token); restaurarExtras(d); mostrarFinal(true); return; }
+
+    M.setToken(token);
+    wiz.restoreFromCart(d);
+    restaurarExtras(d);
+    wiz.enableUploads();
+    limpiarUrl();
+    var llegoAlFinal = (d.estado === 'Portada elegida' || d.estado === 'En pago') && wiz.photos.length >= wiz.numPhotos;
+    if (wiz.photos.length > 0) $('albumResumeNote').hidden = false;
+    wiz.goToStep(llegoAlFinal ? '3' : '1');
+  }
+
+  var params = new URLSearchParams(location.search);
+  var urlToken = (params.get('retomar') || '').toLowerCase();
+  var token = tokenRe.test(urlToken) ? urlToken : M.token;
+  if (M.getContacto()) prellenarPago(M.getContacto());
+  if (token) retomar(token);
+  else irAlInicio();
+})();
+</script>
 </body>
 </html>
