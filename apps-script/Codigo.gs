@@ -129,6 +129,8 @@ function doPost(e) {
 
     const ahora = new Date();
     const numPedido = generarNumeroPedido(ahora);
+    // Las fotos pasan de carritos/ a ventas/N-PEDIDO/ (si falla, quedan los links originales).
+    try { data.fotos = moverFotosAVentas(data.fotos, numPedido); } catch (err) { Logger.log('moverFotosAVentas: ' + err); }
     const fotosTexto = formatearFotos(data.fotos);
     const direccionCompleta = [data.direccion, data.depto].filter(Boolean).join(', ');
 
@@ -2082,4 +2084,47 @@ function enviarCorreoCarrito(p) {
     htmlBody: construirPlantillaCorreo(saludo, cuerpo),
     name: NOMBRE_TIENDA,
   });
+}
+
+
+// ------------------------------------------------------------------
+// Fotos: pasar de carritos/ a ventas/N-PEDIDO/ en R2
+// ------------------------------------------------------------------
+// Requiere la propiedad del script CLAVE_FOTOS (Configuración del proyecto >
+// Propiedades de la secuencia de comandos), igual al secreto CLAVE del Worker.
+// No se escribe aquí para que no quede en el repositorio.
+const WORKER_FOTOS_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/';
+
+function moverFotosAVentas(fotos, numPedido) {
+  if (!fotos || typeof fotos !== 'object') return fotos;
+  const clave = PropertiesService.getScriptProperties().getProperty('CLAVE_FOTOS');
+  if (!clave) return fotos; // sin clave configurada: se deja todo como estaba
+
+  const unicas = [];
+  Object.keys(fotos).forEach(function (k) {
+    const u = String(fotos[k] || '');
+    if (u.indexOf(WORKER_FOTOS_URL) === 0 && unicas.indexOf(u) === -1) unicas.push(u);
+  });
+
+  const nuevo = {};
+  for (let i = 0; i < unicas.length; i += 20) {
+    const lote = unicas.slice(i, i + 20);
+    let urls = [];
+    try {
+      const res = UrlFetchApp.fetch(WORKER_FOTOS_URL + 'confirmar', {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { 'X-Clave': clave },
+        payload: JSON.stringify({ pedido: String(numPedido).replace(/[^A-Za-z0-9_-]/g, '-'), urls: lote }),
+        muteHttpExceptions: true,
+      });
+      const r = JSON.parse(res.getContentText());
+      if (r && r.ok && Array.isArray(r.urls)) urls = r.urls;
+    } catch (err) { Logger.log('confirmar lote: ' + err); }
+    lote.forEach(function (u, j) { if (urls[j]) nuevo[u] = urls[j]; });
+  }
+
+  const salida = {};
+  Object.keys(fotos).forEach(function (k) { salida[k] = nuevo[fotos[k]] || fotos[k]; });
+  return salida;
 }

@@ -3561,6 +3561,8 @@
       const rev = photo.rev;
       let reintentar = false;
       try {
+        // Espera a que el carrito exista para que la foto quede en su carpeta.
+        if (window.mmCarrito) await window.mmCarrito.ensure();
         const blob = await this.renderFinalBlob(photo);
         const url = await this.uploadToImgbb(blob);
         if (photo.rev !== rev) {
@@ -3785,6 +3787,8 @@
       // Con el Worker, "expiration" va como campo del FormData (el Worker lo
       // acota entre 60 y 15552000 segundos y se lo pasa a imgbb).
       formData.append('expiration', String(Math.min(15552000, Math.max(60, this.expirationSeconds))));
+      // Con el token del carrito, el Worker guarda las fotos en su carpeta (carritos/TOKEN/).
+      if (window.mmCarrito && window.mmCarrito.token) formData.append('token', window.mmCarrito.token);
       return fetch(this.imgbbProxyUrl, {
         method: 'POST',
         body: formData,
