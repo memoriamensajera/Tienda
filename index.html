@@ -5310,7 +5310,7 @@
     if (abierto || enUso || compraHecha || cuponYaPuesto || noMostrarSolo || est.mostrado) return;
     if (window.mmCarrito && window.mmCarrito.getContacto()) return; // ya dejó nombre y correo en el álbum
     var panelActivo = document.querySelector('.album-wizard .album-panel.album-is-active');
-    if (panelActivo && /^[0LE]$/.test(panelActivo.dataset.panel)) return; // no encima de los pasos de inicio
+    if (panelActivo && /^[LE]$/.test(panelActivo.dataset.panel)) return; // no encima de "recuperando" ni "álbum vencido"
     if (!enProducto()) return; // no en pleno pago
     abrir(false);
   }
@@ -5325,6 +5325,8 @@
   }
   // Si la persona ya está subiendo fotos para su álbum, no se le interrumpe.
   document.addEventListener('change', function (e) { if (e.target && e.target.type === 'file') enUso = true; }, true);
+  // Tampoco si ya está escribiendo su nombre y correo en el primer paso del álbum.
+  document.addEventListener('focusin', function (e) { if (e.target && e.target.closest && e.target.closest('#albumStartForm')) enUso = true; }, true);
 
   // El botón se oculta en el pago y vuelve en el producto.
   var prodEl = $('screen-product');
