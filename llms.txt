@@ -17,7 +17,7 @@
 
 - [Sitio Web Principal y Flujo de Compra](https://memoriamensajera.cl/): Aplicación de una sola página (SPA) donde ocurre todo el proceso de selección, subida de imágenes y pago.
 - [Contacto por WhatsApp](https://wa.me/56974231437): Atención directa para clientes.
-- [Contacto por correo](mailto:memoriamensajera@gmail.com): Canal de atención para clientes e instrucciones de compra.
+- [Contacto por correo](mailto:hola@memoriamensajera.cl): Canal de atención para clientes e instrucciones de compra.
 
 ## Despacho y Políticas
 
