@@ -1268,6 +1268,27 @@
     .howto-video,.howto-intro,.howto-steps li,.howto-gift,.howto-cta{transition:none !important;}
   }
 
+  /* ---- acordeón "Cómo imprimir": estilo de las publicaciones (celeste, Poppins, sello postal) ---- */
+  .howto{border:0;border-radius:16px;background:#fff;}
+  .howto-head{background:#B9E7FD;padding:22px 28px;gap:18px;justify-content:flex-start;}
+  .howto-head:hover{background:#B9E7FD;filter:brightness(1.02);}
+  .howto-head-text{flex:1;}
+  .howto-title-text{font-family:'Poppins',sans-serif;font-style:normal;font-weight:500;font-size:30px;line-height:1.15;letter-spacing:-.015em;color:#2F56BD;}
+  .howto-title-text em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.16em;letter-spacing:0;color:#0B6E57;}
+  .howto-sello{flex:none;width:52px;height:52px;transform:rotate(-4deg);}
+  .howto-sello svg{width:100%;height:100%;display:block;}
+  .howto-pildora{flex:none;padding:10px 18px;border-radius:999px;background:#2F56BD;color:#fff;font:600 14.5px 'Poppins',sans-serif;}
+  .howto-toggle{background:#fff;color:#2F56BD;width:42px;height:42px;border-radius:50%;border:2px solid #2F56BD;}
+  .howto-head:hover .howto-toggle,.howto.is-open .howto-toggle{background:#2F56BD;color:#fff;}
+  .howto-toggle svg{width:18px;height:18px;}
+  @media (max-width:860px){
+    .howto-head{padding:16px;gap:12px;}
+    .howto-title-text{font-size:18px;line-height:1.2;}
+    .howto-sello{width:42px;height:42px;}
+    .howto-pildora{display:none;}
+    .howto-toggle{width:38px;height:38px;}
+  }
+
   /* =====================================================================
      Sección: reseñas
      ===================================================================== */
@@ -1649,10 +1670,11 @@
     <section class="howto" id="como-imprimir">
       <h2 class="howto-title">
         <button type="button" class="howto-head" id="howtoHead" aria-expanded="false" aria-controls="howtoPanel">
+          <span class="howto-sello"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M0 0 L0.6000000000000001 0 A3.4 3.4 0 0 0 7.4 0 L8 0 L8.6 0 A3.4 3.4 0 0 0 15.4 0 L16 0 L16.6 0 A3.4 3.4 0 0 0 23.4 0 L24 0 L24.6 0 A3.4 3.4 0 0 0 31.4 0 L32 0 L32.6 0 A3.4 3.4 0 0 0 39.4 0 L40 0 L40.6 0 A3.4 3.4 0 0 0 47.4 0 L48 0 L48 0.6000000000000001 A3.4 3.4 0 0 0 48 7.4 L48 8 L48 8.6 A3.4 3.4 0 0 0 48 15.4 L48 16 L48 16.6 A3.4 3.4 0 0 0 48 23.4 L48 24 L48 24.6 A3.4 3.4 0 0 0 48 31.4 L48 32 L48 32.6 A3.4 3.4 0 0 0 48 39.4 L48 40 L48 40.6 A3.4 3.4 0 0 0 48 47.4 L48 48 L47.4 48 A3.4 3.4 0 0 0 40.6 48 L40 48 L39.4 48 A3.4 3.4 0 0 0 32.6 48 L32 48 L31.4 48 A3.4 3.4 0 0 0 24.6 48 L24 48 L23.4 48 A3.4 3.4 0 0 0 16.6 48 L16 48 L15.4 48 A3.4 3.4 0 0 0 8.6 48 L8 48 L7.4 48 A3.4 3.4 0 0 0 0.6000000000000001 48 L0 48 L0 47.4 A3.4 3.4 0 0 0 0 40.6 L0 40 L0 39.4 A3.4 3.4 0 0 0 0 32.6 L0 32 L0 31.4 A3.4 3.4 0 0 0 0 24.6 L0 24 L0 23.4 A3.4 3.4 0 0 0 0 16.6 L0 16 L0 15.4 A3.4 3.4 0 0 0 0 8.6 L0 8 L0 7.4 A3.4 3.4 0 0 0 0 0.6000000000000001 L0 0 Z" fill="#0B6E57"/><g stroke="#2FB48F" stroke-opacity=".45" stroke-width=".7" fill="none"><path d="M12 5V43M5 12H43"/><path d="M19 5V43M5 19H43"/><path d="M26 5V43M5 26H43"/><path d="M33 5V43M5 33H43"/><path d="M40 5V43M5 40H43"/></g><path d="M19 15.5v17a1.2 1.2 0 001.9 1l13.5-8.5a1.2 1.2 0 000-2L20.9 14.5a1.2 1.2 0 00-1.9 1z" fill="#fff"/></svg></span>
           <span class="howto-head-text">
-            <span class="howto-kicker">Álbum de fotos personalizado en 4 pasos</span>
-            <span class="howto-title-text"><span class="t-desktop">¿Cómo imprimir tus fotos?</span><span class="t-mobile">¿Cómo imprimir fotos del celular?</span></span>
+            <span class="howto-title-text"><span class="t-desktop">¿Cómo imprimir <em>tus fotos</em>?</span><span class="t-mobile">¿Cómo imprimir <em>fotos del celular</em>?</span></span>
           </span>
+          <span class="howto-pildora" aria-hidden="true">Ver paso a paso</span>
           <span class="howto-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
         </button>
       </h2>
@@ -1719,7 +1741,7 @@
     <section class="reviews" aria-labelledby="reviewsTitle">
       <div class="reviews-head">
         <h2 class="reviews-title" id="reviewsTitle">Historias Que Ya Viven En Un Álbum</h2>
-        <p class="reviews-sub">Mira cómo quedaron sus álbumes.</p>
+        <p class="reviews-sub">Mira cómo quedaron sus recuerdos.</p>
       </div>
       <div class="reviews-grid">
         <figure class="review-card">
