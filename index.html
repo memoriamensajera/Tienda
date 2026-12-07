@@ -360,6 +360,15 @@
     margin:16px 0 12px;
   }
 
+  .mis-fotos{margin:0 0 16px;}
+  .mis-fotos[hidden]{display:none;}
+  .mis-fotos-titulo{margin:0 0 8px;font-size:13px;font-weight:600;color:#5f5f5f;}
+  .mis-fotos-fila{display:flex;gap:6px;}
+  .mis-fotos-fila > *{flex:1 1 0;min-width:0;max-width:64px;aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative;background:#ECEBE6;}
+  .mis-fotos-fila img{width:100%;height:100%;object-fit:cover;display:block;}
+  .mis-fotos-fila .portada{outline:2px solid var(--blue-deep);outline-offset:-2px;}
+  .mis-fotos-fila .portada span{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:var(--blue-deep);color:#fff;font-size:9px;font-weight:700;text-align:center;letter-spacing:.02em;}
+  .mis-fotos-fila .mas{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue-deep);}
   .order-summary{
     display:flex;gap:14px;align-items:center;
     background:#F3F2EC;border-radius:8px;padding:14px;margin:28px 0 20px;
@@ -1813,6 +1822,11 @@
       <button class="back-link" id="backToProduct">&larr; Volver al producto</button>
       <h2 class="checkout-title">Completa tu pedido</h2>
       <p class="checkout-sub">Te pediremos tus datos de envío y el comprobante de tu pago.</p>
+
+      <div class="mis-fotos" id="misFotos" hidden>
+        <p class="mis-fotos-titulo">Tu álbum</p>
+        <div class="mis-fotos-fila" id="misFotosFila"></div>
+      </div>
 
       <div class="resumen" id="resumenBox">
         <button type="button" class="resumen-bar" id="resumenToggle" aria-expanded="false" aria-controls="resumenPanel">
@@ -4545,9 +4559,35 @@
       document.getElementById('orderSummaryImgTop').src = previewUrl;
     }
     actualizarResumenPedido();
+    mostrarMisFotos(previewUrl);
     showScreen('checkout');
     try { var w = window.albumWizardInstance; w.fase = 'pago'; w.syncCartNow(); } catch (e) {}
   };
+
+  // Vista rápida: la portada y unas pocas fotos repartidas, para que la persona recuerde su álbum.
+  function mostrarMisFotos(portadaUrl) {
+    try {
+      var w = window.albumWizardInstance, fila = document.getElementById('misFotosFila'), caja = document.getElementById('misFotos');
+      var fotos = w.photos.filter(function (p) { return p.blobUrl; });
+      if (!fila || fotos.length === 0) return;
+      var ci = Math.min(w.coverIndex, fotos.length - 1);
+      var otras = fotos.filter(function (_, i) { return i !== ci; });
+      var n = Math.min(4, otras.length), elegidas = [];
+      for (var i = 0; i < n; i++) elegidas.push(otras[Math.floor(i * otras.length / n)]);
+      fila.innerHTML = '';
+      var c = document.createElement('div'); c.className = 'portada';
+      var ci_img = document.createElement('img'); ci_img.src = portadaUrl || fotos[ci].blobUrl; ci_img.alt = 'Portada';
+      var et = document.createElement('span'); et.textContent = 'PORTADA';
+      c.appendChild(ci_img); c.appendChild(et); fila.appendChild(c);
+      elegidas.forEach(function (p) {
+        var d = document.createElement('div'), im = document.createElement('img');
+        im.src = p.blobUrl; im.alt = ''; d.appendChild(im); fila.appendChild(d);
+      });
+      var resto = fotos.length - 1 - elegidas.length;
+      if (resto > 0) { var m = document.createElement('div'); m.className = 'mas'; m.textContent = '+' + resto; fila.appendChild(m); }
+      caja.hidden = false;
+    } catch (e) {}
+  }
 
   document.getElementById('backToProduct').addEventListener('click', () => showScreen('product'));
   document.getElementById('logoLink').addEventListener('click', (e) => {
@@ -5594,7 +5634,14 @@
     limpiarUrl();
     var llegoAlFinal = (d.estado === 'Portada elegida' || d.estado === 'En pago') && wiz.photos.length >= wiz.numPhotos;
     if (wiz.photos.length > 0) $('albumResumeNote').hidden = false;
-    wiz.goToStep(llegoAlFinal ? '3' : '1');
+    if (llegoAlFinal) {
+      // Vuelve directo a "Completa tu pedido" (el paso 3 queda detrás, por si retrocede).
+      wiz.goToStep('3');
+      var orig = wiz.photos[wiz.coverIndex], ov = wiz.coverOverrides.get(orig.id);
+      window.onAlbumWizardComplete((ov && ov.blobUrl) || orig.blobUrl);
+    } else {
+      wiz.goToStep('1');
+    }
   }
 
   var params = new URLSearchParams(location.search);
