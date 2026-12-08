@@ -4142,12 +4142,6 @@
       res.innerHTML = 'cuesta <strong>' + formatCLP(t.domicilio) + ' a domicilio</strong> y <strong>' + formatCLP(t.sucursal) + ' para retiro</strong> en punto Blue Express.' +
         (tier === 1 ? ' También puedes retirarlo <strong>gratis</strong> en Temuco, sector El Carmen.' : '');
       res.hidden = false;
-      // Deja la región ya elegida en el checkout si aún está vacía.
-      const regionCheckout = document.getElementById('region');
-      if (regionCheckout && !regionCheckout.value) {
-        regionCheckout.value = sel.value;
-        regionCheckout.dispatchEvent(new Event('change', { bubbles: true }));
-      }
     });
   })();
 
