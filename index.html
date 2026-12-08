@@ -3210,6 +3210,8 @@
       photo.status = 'ready';
       // Si ya se había subido antes (ej. un intento de compra fallido a mitad de camino),
       // esa URL quedó obsoleta: se volverá a subir en el próximo intento de compra.
+      // La anterior se recuerda para que el Worker la mande a descartadas/ al subir la nueva.
+      if (photo.url) photo.urlAnterior = photo.url;
       photo.url = null;
       this.updateThumb(photo);
       this.updateStatus();
@@ -3227,6 +3229,7 @@
       if (photo.blobUrl) URL.revokeObjectURL(photo.blobUrl);
       photo.blob = blob;
       photo.blobUrl = URL.createObjectURL(blob);
+      if (photo.url) photo.urlAnterior = photo.url; // la versión anterior se reemplaza en el servidor
       photo.url = null;
       photo.status = 'ready';
       this.queueUpload(photo);
@@ -3432,6 +3435,9 @@
       if (this.pendingDiscard && this.pendingDiscard.photo === photo) {
         this.pendingDiscard = null;
       }
+      // Si ya estaba subida, el Worker la mueve a descartadas/ (se borra sola en 1 día).
+      if (photo.url) { this.descartarEnServidor(photo.url); photo.url = null; }
+      if (photo.urlAnterior) { this.descartarEnServidor(photo.urlAnterior); photo.urlAnterior = null; }
       if (photo.blobUrl) URL.revokeObjectURL(photo.blobUrl);
       if (photo.previewUrl) URL.revokeObjectURL(photo.previewUrl);
       const cachedCover = this.coverOverrides.get(photo.id);
@@ -3440,6 +3446,18 @@
         if (cachedCover.previewUrl) URL.revokeObjectURL(cachedCover.previewUrl);
         this.coverOverrides.delete(photo.id);
       }
+    }
+
+    descartarEnServidor(url) {
+      try {
+        const token = window.mmCarrito && window.mmCarrito.token;
+        if (!url || !token) return;
+        fetch(this.imgbbProxyUrl.replace(/\/?$/, '/') + 'descartar', {
+          method: 'POST', keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token, url: url }),
+        }).catch(() => {});
+      } catch (e) {}
     }
 
     paintTile(tile, photo) {
@@ -3630,17 +3648,29 @@
         // Espera a que el carrito exista para que la foto quede en su carpeta.
         if (window.mmCarrito) await window.mmCarrito.ensure();
         const blob = await this.renderFinalBlob(photo);
-        const url = await this.uploadToImgbb(blob);
+        const url = await this.uploadToImgbb(blob, photo);
+        photo.urlAnterior = null; // el Worker ya mandó la versión anterior a descartadas/
         if (photo.rev !== rev) {
+          photo.urlAnterior = url; // esta subida quedó obsoleta: la próxima la reemplaza
           reintentar = true;
-        } else if (!photo.discarded) {
+        } else if (photo.discarded) {
+          this.descartarEnServidor(url);
+        } else {
           photo.url = url;
           photo.status = 'done';
           photo.uploadTries = 0;
         }
       } catch (err) {
         photo.uploadTries = (photo.uploadTries || 0) + 1;
-        if (photo.uploadTries > MAX_RETRIES) {
+        const msg = err && err.message ? err.message : '';
+        if (/demasiadas fotos/i.test(msg)) {
+          // Límite de fotos por carrito del Worker: no se reintenta y se avisa una sola vez.
+          photo.uploadFailed = true;
+          if (!this.avisoLimiteMostrado) {
+            this.avisoLimiteMostrado = true;
+            try { this.showToast(msg, { duration: 7000 }); } catch (e) {}
+          }
+        } else if (photo.uploadTries > MAX_RETRIES) {
           photo.uploadFailed = true;
         } else {
           setTimeout(() => this.queueUpload(photo), 1200 * photo.uploadTries);
@@ -3847,9 +3877,12 @@
       return blob;
     }
 
-    uploadToImgbb(blob) {
+    uploadToImgbb(blob, photo) {
       const formData = new FormData();
       formData.append('image', blob);
+      // Álbum dentro del carrito (carritos/TOKEN/album-1/) y foto que esta subida reemplaza.
+      formData.append('album', '1');
+      if (photo && photo.urlAnterior) formData.append('reemplaza', photo.urlAnterior);
       // Con el Worker, "expiration" va como campo del FormData (el Worker lo
       // acota entre 60 y 15552000 segundos y se lo pasa a imgbb).
       formData.append('expiration', String(Math.min(15552000, Math.max(60, this.expirationSeconds))));
@@ -4827,6 +4860,9 @@
     const fd = new FormData();
     fd.append('image', blob);
     fd.append('expiration', String(COMPROBANTE_EXPIRATION_SEGUNDOS));
+    // El comprobante va a la carpeta del carrito; al confirmar la compra el Apps Script lo copia a ventas/.
+    if (window.mmCarrito && window.mmCarrito.token) fd.append('token', window.mmCarrito.token);
+    fd.append('tipo', 'comprobante');
     const res = await fetch(IMGBB_PROXY_URL, {
       method: 'POST',
       body: fd,
@@ -5009,6 +5045,7 @@
       try {
         const comprobanteComprimido = state.comprobanteBlob || (await comprimirComprobante(state.comprobanteFile));
         comprobanteUrl = await subirBlobAImgbb(comprobanteComprimido);
+        window.mmComprobanteSubido = comprobanteUrl; // por si la compra falla después: va en el aviso
       } catch (err) {
         throw new Error('Al subir el comprobante de pago: ' + (err && err.message ? err.message : err));
       }
@@ -5116,6 +5153,7 @@
             cantidad: state.qty,
             fotosSubidas: subidas + ' de ' + (window.albumWizardInstance.photos.length || 40),
             error: msgErr,
+            comprobanteUrl: window.mmComprobanteSubido || '',
             dispositivo: navigator.userAgent,
           }),
         }).catch(() => {});
