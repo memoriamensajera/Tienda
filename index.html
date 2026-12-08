@@ -4139,7 +4139,7 @@
       const tier = tierDeRegion(sel.value);
       if (!tier) { res.hidden = true; return; }
       const t = TARIFAS_ENVIO[tier];
-      res.innerHTML = 'cuesta <strong>' + formatCLP(t.domicilio) + ' a domicilio</strong> y <strong>' + formatCLP(t.sucursal) + ' para retiro en punto Blue Express</strong>.' +
+      res.innerHTML = 'cuesta <strong>' + formatCLP(t.domicilio) + ' a domicilio</strong> y <strong>' + formatCLP(t.sucursal) + ' para retiro</strong> en punto Blue Express.' +
         (tier === 1 ? ' También puedes retirarlo <strong>gratis</strong> en Temuco, sector El Carmen.' : '');
       res.hidden = false;
       // Deja la región ya elegida en el checkout si aún está vacía.
