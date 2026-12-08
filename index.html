@@ -434,8 +434,8 @@
   .album-wizard .album-stamp-nav svg{width:18px;height:18px;}
 
   /* paso 3: listo para comprar */
-  .album-wizard .album-eyebrow{margin:14px 0 6px;font-size:14px;text-align:center;color:#fff;}
-  .album-wizard .album-final-title{margin:0 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,9vw,56px);line-height:90%;text-align:center;color:var(--blue-bg);}
+  .album-wizard .album-eyebrow{margin:0 0 8px;font-size:14px;text-align:center;color:#fff;}
+  .album-wizard .album-final-title{margin:14px 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,9vw,56px);line-height:90%;text-align:center;color:var(--blue-bg);}
   .album-wizard .album-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
   .album-wizard .album-group{position:relative;width:auto;height:min(100%,270px);aspect-ratio:285/400;}
   .album-wizard .album-bg{position:absolute;inset:0;z-index:2;width:100%;height:100%;border-radius:2px;box-shadow:0 5px 17px rgba(0,0,0,.25);}
@@ -1167,8 +1167,8 @@
 
         <!-- PASO 3: listo para comprar -->
         <section class="album-panel" data-panel="3">
-          <p class="album-eyebrow">Tus recuerdos están más cerca</p>
-          <p class="album-final-title" id="albumFinalTitle">Tu Álbum<br>Está Casi Listo</p>
+          <p class="album-final-title" id="albumFinalTitle">Tu Álbum<br>Está Listo</p>
+          <p class="album-eyebrow">Ahora solo te falta completar tus datos y pagar</p>
           <div class="album-stage">
             <div class="album-group">
               <img class="album-decor-stamps" data-decor-top src="" alt="">
@@ -4026,7 +4026,7 @@
     $('albumChip').hidden = !g.length;
     $('albumChip').textContent = 'Álbum ' + a.num;
     const numerado = g.length > 0 || a.num > 1;
-    $('albumFinalTitle').innerHTML = (numerado ? 'Tu Álbum ' + a.num : 'Tu Álbum') + '<br>Está Casi Listo';
+    $('albumFinalTitle').innerHTML = (numerado ? 'Tu Álbum ' + a.num : 'Tu Álbum') + '<br>Está Listo';
     const puedeOtro = g.length + 1 < PRODUCTO.maxAlbumes;
     $('albumOtro').hidden = !puedeOtro;
     $('albumMax').hidden = puedeOtro;
@@ -4723,6 +4723,29 @@
     }
   }
 
+  /* ---------- barra de progreso estimada ----------
+     El servidor no avisa su avance (copia las fotos a ventas/, escribe el Sheet y manda
+     los correos), así que la barra avanza según el tiempo esperado y frena antes del final:
+     llega al 100% recién cuando responde. */
+  function progresoEstimado(segundos, etapas) {
+    const fila = $('checkoutProgressRow'), barra = $('checkoutProgressFill'), texto = $('checkoutProgressLabel');
+    const t0 = Date.now();
+    fila.hidden = false;
+    const tick = () => {
+      const k = (Date.now() - t0) / 1000 / segundos;
+      const pct = Math.min(95, Math.round(95 * (1 - Math.exp(-2.2 * k)))); // rápido al principio, lento al final
+      barra.style.width = pct + '%';
+      const etapa = etapas.filter((e) => pct >= e[0]).pop();
+      if (etapa) texto.textContent = etapa[1];
+    };
+    tick();
+    const id = setInterval(tick, 250);
+    return (ok) => {
+      clearInterval(id);
+      if (ok) { barra.style.width = '100%'; texto.textContent = '¡Pedido registrado!'; } else fila.hidden = true;
+    };
+  }
+
   /* ---------- enviar el pedido ----------
      1) Revalida el cupón. 2) Asegura las fotos de cada álbum en el servidor.
      3) Sube el comprobante. 4) Manda el pedido al Apps Script (fila del Sheet y correos). */
@@ -4822,10 +4845,21 @@
         token: MM.carrito.token || '', // para marcar el carrito como comprado
       };
 
-      btnTexto.textContent = 'Enviando pedido...';
+      btnTexto.textContent = 'Registrando tu pedido...';
+      const terminarProgreso = progresoEstimado(8 + 6 * lista.length, [
+        [0, 'Guardando las fotos de tu pedido...'],
+        [55, 'Registrando tu pedido...'],
+        [80, 'Enviándote el correo de confirmación...'],
+      ]);
       let resultado;
-      try { resultado = await MM.api(payload, 90000); } catch (err) { throw new Error('Al registrar el pedido: ' + (err && err.message ? err.message : err)); }
-      if (!resultado || !resultado.ok) throw new Error('Al registrar el pedido: ' + ((resultado && resultado.error) || 'error desconocido'));
+      try {
+        resultado = await MM.api(payload, 90000);
+      } catch (err) {
+        terminarProgreso(false);
+        throw new Error('Al registrar el pedido: ' + (err && err.message ? err.message : err));
+      }
+      if (!resultado || !resultado.ok) { terminarProgreso(false); throw new Error('Al registrar el pedido: ' + ((resultado && resultado.error) || 'error desconocido')); }
+      terminarProgreso(true);
 
       // Listo: los datos van a /gracias por sessionStorage (en la URL solo el N.º de pedido).
       try {
