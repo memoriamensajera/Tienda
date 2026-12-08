@@ -1016,7 +1016,7 @@
               <option>Los Ríos</option><option>Los Lagos</option><option>Aysén</option>
               <option value="Magallanes y de la Antártica Chilena">Magallanes</option>
             </select></span>
-              <span class="calc-envio-result" id="calcEnvioResult" aria-live="polite" hidden></span>
+              <span class="calc-envio-result" id="calcEnvioResult" aria-live="polite">cuesta:</span>
             </p>
           </div>
         </div>
@@ -4003,7 +4003,7 @@
     sel.addEventListener('change', () => {
       ajustarAncho();
       const tier = tierDeRegion(sel.value);
-      if (!tier) { res.hidden = true; return; }
+      if (!tier) { res.textContent = 'cuesta:'; return; }
       const t = TARIFAS_ENVIO[tier];
       res.innerHTML = 'cuesta <strong>' + formatCLP(t.domicilio) + ' a domicilio</strong> y <strong>' + formatCLP(t.sucursal) + ' para retiro</strong> en punto Blue Express.' +
         (tier === 1 ? ' También puedes retirarlo <strong>gratis</strong> en Temuco, sector El Carmen.' : '');
