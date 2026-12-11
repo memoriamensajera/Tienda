@@ -49,6 +49,9 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   .logo img{height:55px;width:auto;}
   main{max-width:520px;margin:0 auto;padding:44px 20px 70px;}
   h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.1;margin:0 0 12px;text-align:center;}
+  .premio{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:14px 16px;border:1.5px dashed var(--blue-deep);border-radius:14px;background:#F4F8FD;}
+  .premio-pct{flex:none;font-family:'Instrument Serif',serif;font-size:34px;line-height:1;color:var(--blue-deep);}
+  .premio p{margin:0;font-size:14px;line-height:1.45;color:var(--ink);}
   .lead{font-size:15px;line-height:1.6;color:#4A4A4A;text-align:center;margin:0 0 30px;}
   .field{margin-bottom:24px;}
   .field>label,.field>.lbl{display:block;font-size:13px;font-weight:700;margin-bottom:9px;}
@@ -107,8 +110,12 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
 <main>
   <!-- Formulario -->
   <section id="vistaForm" hidden>
+    <div class="premio">
+      <span class="premio-pct">10%</span>
+      <p><b>Deja tu reseña y gana 10% de descuento</b> en tu próximo álbum. Te damos el cupón al instante.</p>
+    </div>
     <h1>¿Cómo te fue con tu álbum?</h1>
-    <p class="lead">Tu opinión y tu foto nos ayudan muchísimo a seguir creciendo y a que más personas se animen a guardar sus recuerdos. <b>Como agradecimiento, te regalamos un cupón de descuento</b> para tu próxima compra.</p>
+    <p class="lead">Tu opinión y tu foto nos ayudan muchísimo a seguir creciendo y a que más personas se animen a guardar sus recuerdos.</p>
 
     <form id="resenaForm" novalidate>
       <div class="field">
@@ -149,7 +156,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
 
       <div class="hp" aria-hidden="true"><label>No llenar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
       <div class="error" id="error" hidden></div>
-      <button type="submit" class="btn" id="enviar">Enviar reseña</button>
+      <button type="submit" class="btn" id="enviar">Enviar y recibir mi 10%</button>
       <p class="legal">Al enviar, autorizas a Memoria Mensajera a usar y publicar tu reseña y tu foto (en nuestro sitio y redes sociales) para dar a conocer nuestro trabajo.</p>
     </form>
   </section>
@@ -313,7 +320,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
         mostrarGracias();
       })
       .catch(function (err) {
-        enviando = false; $('enviar').disabled = false; $('enviar').textContent = 'Enviar reseña';
+        enviando = false; $('enviar').disabled = false; $('enviar').textContent = 'Enviar y recibir mi 10%';
         if (err && err.message === 'FOTO') mostrarError('No pudimos subir la foto. Intenta de nuevo o prueba con otra foto.');
         else mostrarError('No pudimos enviar tu reseña. Revisa tu conexión e intenta de nuevo.');
       });
