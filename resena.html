@@ -265,7 +265,11 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
         var ctx = c.getContext('2d');
         ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
         ctx.drawImage(img, 0, 0, c.width, c.height);
-        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('compresion')); }, 'image/jpeg', CALIDAD);
+        // webp pesa menos; si el navegador no sabe hacer webp, queda en jpg.
+        c.toBlob(function (b) {
+          if (b && b.type === 'image/webp') return resolve(b);
+          c.toBlob(function (j) { j ? resolve(j) : reject(new Error('compresion')); }, 'image/jpeg', CALIDAD);
+        }, 'image/webp', CALIDAD);
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('lectura')); };
       img.src = url;
@@ -276,6 +280,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   function subirFoto(blob) {
     var fd = new FormData();
     fd.append('image', blob);
+    fd.append('tipo', 'resena'); // el Worker la guarda en fijo/resenas/ (permanente)
     return fetch(IMGBB_PROXY_URL, { method: 'POST', body: fd })
       .then(function (r) { return r.text(); })
       .then(function (t) {
