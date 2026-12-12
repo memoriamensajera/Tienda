@@ -131,14 +131,14 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
       </div>
 
       <div class="field">
-        <label for="comentario">Cuéntanos tu experiencia <span class="opt">(opcional)</span></label>
-        <textarea id="comentario" maxlength="600" placeholder="¿Cómo reaccionó quien lo recibió? ¿Qué fue lo que más te gustó?"></textarea>
+        <label for="comentario">Cuéntanos tu experiencia</label>
+        <textarea id="comentario" maxlength="600" required placeholder="¿Cómo reaccionó quien lo recibió? ¿Qué fue lo que más te gustó?"></textarea>
         <div class="count"><span id="cuenta">0</span>/600</div>
       </div>
 
       <div class="field">
         <label for="nombre">Tu nombre <span class="opt">(como quieres que aparezca)</span></label>
-        <input type="text" id="nombre" maxlength="40" placeholder="Ej: Camila" autocomplete="given-name">
+        <input type="text" id="nombre" maxlength="40" required placeholder="Ej: Camila" autocomplete="given-name">
       </div>
 
       <div class="field">
@@ -298,6 +298,8 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
     if (enviando) return;
     var sel = document.querySelector('input[name=estrellas]:checked');
     if (!sel) { mostrarError('Elige cómo te fue con tu álbum.'); return; }
+    if ($('comentario').value.trim().length < 5) { mostrarError('Cuéntanos tu experiencia con el álbum.'); $('comentario').focus(); return; }
+    if (!$('nombre').value.trim()) { mostrarError('Escribe tu nombre.'); $('nombre').focus(); return; }
     if (!fotoFile) { mostrarError('Sube una foto de tu álbum: es lo que más nos ayuda.'); return; }
     if ($('web').value) { mostrarGracias(); return; } // trampa anti-spam: se simula éxito
 
