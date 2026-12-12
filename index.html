@@ -3660,8 +3660,11 @@
     regalo: { 1: 1500, 3: 3000, 5: 5000 },  // papel de regalo según las copias del álbum
     carta: 1500,                            // una carta por álbum (solo álbumes de 1 copia)
     colores: [
-      { nombre: 'Celeste', hex: '#AEE0F9' },
-      { nombre: 'Rosado', hex: '#F4C0D1', agotado: true },
+      // imagen: foto de esa tapa; aparece primera en la galería solo cuando eligen ese color
+      { nombre: 'Celeste cielo', hex: '#AEE0F9' },
+      // fondo: tapa que se ve en el último paso del armado (sin fondo = la celeste de siempre)
+      { nombre: 'Rosado pastel', hex: '#F4C0D1', imagen: 'assets/img/album-rosado.webp', fondo: 'assets/img/album-decor-rosado.png' },
+      { nombre: 'Menta primavera', hex: '#A8DDB9', imagen: 'assets/img/album-menta.webp', fondo: 'assets/img/album-decor-menta.png' },
     ],
     maxAlbumes: 3,
     maxCarpetas: 9, // carpetas album-N por carrito en el servidor (igual que el Worker)
@@ -3806,13 +3809,15 @@
      ===================================================================== */
 
   /* ---------- galería ---------- */
+  // Fotos de la galería: las del producto y, si la tapa elegida tiene foto propia, esa primero.
+  let galeriaColor = () => {};
   (function () {
     const principal = $('galleryMainImg'), miniaturas = $('galleryThumbs'), marco = miniaturas.parentElement;
-    let actual = 0;
+    let actual = 0, lista = PRODUCTO.imagenes.slice(), extraActual = null;
     function mostrar(i) {
-      const n = PRODUCTO.imagenes.length;
+      const n = lista.length;
       actual = (i + n) % n;
-      principal.src = PRODUCTO.imagenes[actual];
+      principal.src = lista[actual];
       const bs = miniaturas.querySelectorAll('button');
       bs.forEach((b, k) => b.classList.toggle('is-active', k === actual));
       const b = bs[actual];
@@ -3820,15 +3825,29 @@
         miniaturas.scrollTo({ left: b.offsetLeft - (miniaturas.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
       }
     }
-    PRODUCTO.imagenes.forEach((src, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = i === 0 ? 'is-active' : '';
-      btn.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' del álbum');
-      btn.innerHTML = '<img src="' + src + '" alt="Álbum de 40 fotos personalizado, vista ' + (i + 1) + '" loading="lazy">';
-      btn.addEventListener('click', () => mostrar(i));
-      miniaturas.appendChild(btn);
-    });
+    function armar() {
+      miniaturas.innerHTML = '';
+      lista.forEach((src, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = i === actual ? 'is-active' : '';
+        btn.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' del álbum');
+        btn.innerHTML = '<img src="' + src + '" alt="Álbum de 40 fotos personalizado, vista ' + (i + 1) + '" loading="lazy">';
+        btn.addEventListener('click', () => mostrar(i));
+        miniaturas.appendChild(btn);
+      });
+    }
+    armar();
+    galeriaColor = (c) => {
+      const extra = (PRODUCTO.colores[c] && PRODUCTO.colores[c].imagen) || null;
+      if (extra === extraActual) return;
+      extraActual = extra;
+      lista = extra ? [extra].concat(PRODUCTO.imagenes) : PRODUCTO.imagenes.slice();
+      actual = 0;
+      armar();
+      mostrar(0);
+      miniaturas.scrollTo({ left: 0 });
+    };
     // degradado a los lados cuando hay miniaturas fuera de la vista
     const bordes = () => {
       marco.classList.toggle('fade-left', miniaturas.scrollLeft > 4);
@@ -3909,6 +3928,14 @@
   });
 
   /* ---------- color de tapa ---------- */
+  // La tapa del último paso del armado cambia según el color elegido.
+  const fondoBase = wiz.albumSrc;
+  function tapaArmado(c) {
+    const src = (PRODUCTO.colores[c] && PRODUCTO.colores[c].fondo) || fondoBase;
+    if (wiz.albumSrc === src) return;
+    wiz.albumSrc = src;
+    if (wiz.albumBgEl) wiz.albumBgEl.src = src;
+  }
   let avisoAgotado = null;
   function renderColores() {
     const a = pedido.actual;
@@ -3916,6 +3943,8 @@
       ? '<button type="button" class="swatch is-agotado" data-agotado="' + i + '" style="background:' + c.hex + '" aria-disabled="true" aria-label="Tapa ' + c.nombre + ', agotado" title="' + c.nombre + ': agotado"></button>'
       : '<button type="button" class="swatch' + (i === a.color ? ' is-on' : '') + '" data-color="' + i + '" style="background:' + c.hex + '" aria-pressed="' + (i === a.color) + '" aria-label="Tapa ' + c.nombre + '"></button>'
     ).join('');
+    galeriaColor(a.color);
+    tapaArmado(a.color);
     $('colorName').innerHTML = esc(PRODUCTO.colores[a.color].nombre) +
       (avisoAgotado !== null ? '<span class="option-note">' + esc(PRODUCTO.colores[avisoAgotado].nombre) + ' agotado por ahora</span>' : '');
   }
