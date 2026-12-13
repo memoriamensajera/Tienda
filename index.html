@@ -103,7 +103,7 @@
   .screen.is-active{display:block;}
 
   /* =====================================================================
-     Banda de oferta (se muestra sola mientras dure la fecha de data-fin)
+     Banda de plazo de entrega (región del visitante + cuenta regresiva a Navidad)
      ===================================================================== */
   .promo{display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 12px;background:var(--blue-deep);color:#fff;font-size:14px;font-weight:700;line-height:1.3;}
   .promo-texto{min-width:0;overflow:hidden;white-space:nowrap;}
@@ -115,6 +115,7 @@
   .promo.is-movil .promo-pista span{padding-right:48px;}
   .promo.is-movil .promo-pista span + span{display:inline-block;}
   @keyframes promoMueve{to{transform:translateX(-50%);}}
+  .promo-plazo{background:#006052;}
   .promo-reloj{flex:none;display:flex;gap:5px;}
   .promo-reloj div{min-width:40px;padding:3px 5px;border-radius:7px;background:#fff;color:var(--blue-deep);text-align:center;line-height:1.05;}
   .promo-reloj b{display:block;font-size:15px;font-variant-numeric:tabular-nums;}
@@ -774,6 +775,8 @@
   .delivery-option-desc{font-size:12.5px;color:#6b6b6b;}
   .delivery-option-price{margin-top:1px;font-size:13px;font-weight:500;color:#8f8f8f;white-space:nowrap;}
   /* precio que SE SUMA a la transferencia (el "por pagar" queda en gris) */
+  .entrega-estimado{display:flex;align-items:center;gap:7px;margin:-12px 2px 22px;font-size:12.5px;color:#6b6b6b;}
+  .entrega-estimado b{font-weight:600;color:var(--ink);}
   .delivery-option-price.is-added{font-size:14px;font-weight:700;color:var(--blue-deep);}
 
   /* pago: transferencia y comprobante */
@@ -896,38 +899,137 @@
 </head>
 <body>
 
-<!-- Banda de oferta: se oculta sola al terminar el plazo (fecha en data-fin). -->
-<div class="promo" id="promo" data-fin="2026-12-07T23:59:59-03:00" hidden>
-  <div class="promo-texto"><div class="promo-pista"><span>🎉 Aprovecha nuestro 30% de descuento de inauguración hasta el 7 de diciembre</span><span aria-hidden="true">🎉 Aprovecha nuestro 30% de descuento de inauguración hasta el 7 de diciembre</span></div></div>
-  <div class="promo-reloj" role="timer" aria-label="Tiempo restante de la oferta">
-    <div><b id="promoH">00</b><small>hrs</small></div>
-    <div><b id="promoM">00</b><small>min</small></div>
-    <div><b id="promoS">00</b><small>seg</small></div>
-  </div>
+<!-- Banda de plazo de entrega: detecta la región del visitante (Worker /geo) y calcula hasta cuándo comprar
+     para recibir antes de Navidad; pasado ese plazo muestra la fecha estimada de llegada.
+     Si el visitante elige una región en "El envío a…" o en el checkout, la banda usa esa región.
+     Días de tránsito: los mismos que DIAS_TRANSITO_REGION en Codigo.gs (mantener iguales). -->
+<div class="promo promo-plazo" id="promo" hidden>
+  <div class="promo-texto"><div class="promo-pista"><span></span><span aria-hidden="true"></span></div></div>
 </div>
 <script>
-/* Banda de oferta: cuenta regresiva; el texto se desplaza solo si no cabe. */
 (function () {
+  var GEO_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/geo';
+  var PRODUCCION = 2; // días hábiles (caso más largo)
+  var REGIONES = { // código ISO de Cloudflare → [nombre en el sitio, nombre a mostrar, días hábiles de tránsito]
+    AP: ['Arica y Parinacota', 'Arica y Parinacota', 7], TA: ['Tarapacá', 'Tarapacá', 7],
+    AN: ['Antofagasta', 'Antofagasta', 6], AT: ['Atacama', 'Atacama', 5], CO: ['Coquimbo', 'Coquimbo', 5],
+    VS: ['Valparaíso', 'Valparaíso', 4], RM: ['Metropolitana de Santiago', 'Santiago', 4],
+    LI: ["Libertador General Bernardo O'Higgins", "O'Higgins", 4], ML: ['Maule', 'el Maule', 4],
+    NB: ['Ñuble', 'Ñuble', 3], BI: ['Biobío', 'el Biobío', 3], AR: ['La Araucanía', 'La Araucanía', 3],
+    LR: ['Los Ríos', 'Los Ríos', 3], LL: ['Los Lagos', 'Los Lagos', 3], AI: ['Aysén', 'Aysén', 7],
+    MA: ['Magallanes y de la Antártica Chilena', 'Magallanes', 7]
+  };
+  var FERIADOS = ['01-01', '05-01', '05-21', '06-20', '07-16', '08-15', '09-18', '09-19', '10-12', '10-31', '11-01', '12-08', '12-25'];
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
   var banda = document.getElementById('promo');
-  var fin = new Date(banda.dataset.fin).getTime();
   var texto = banda.querySelector('.promo-texto');
-  var frase = banda.querySelector('.promo-pista span');
-  var dos = function (n) { return (n < 10 ? '0' : '') + n; };
-  function reloj() {
-    var falta = fin - Date.now();
-    if (falta <= 0) { banda.hidden = true; return; }
-    var seg = Math.ceil(falta / 1000);
-    document.getElementById('promoH').textContent = dos(Math.floor(seg / 3600));
-    document.getElementById('promoM').textContent = dos(Math.floor(seg / 60) % 60);
-    document.getElementById('promoS').textContent = dos(seg % 60);
-    banda.hidden = false;
+  var spans = banda.querySelectorAll('.promo-pista span');
+
+  // Fechas como días de calendario de Chile (a mediodía UTC para no cruzar de día).
+  function hoyChile() {
+    return new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago' }).format(new Date()) + 'T12:00:00Z');
   }
+  function esHabil(d) {
+    var w = d.getUTCDay();
+    return w !== 0 && w !== 6 && FERIADOS.indexOf(d.toISOString().slice(5, 10)) === -1;
+  }
+  function sumarHabiles(d, n) {
+    d = new Date(d.getTime());
+    while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (esHabil(d)) n--; }
+    return d;
+  }
+  function fechaLarga(d) { return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()]; }
+
+  var lugar, dias, timer;
+
+  function mostrar() {
+    var hoy = hoyChile();
+    var n = PRODUCCION + dias;
+    var navidad = new Date(hoy.getUTCFullYear() + '-12-24T12:00:00Z');
+    var desdeNov = new Date(hoy.getUTCFullYear() + '-11-15T12:00:00Z');
+    var ultimo = null; // último día en que aún llega antes de Navidad
+    if (hoy >= desdeNov) {
+      for (var d = new Date(hoy.getTime()); d <= navidad; d.setUTCDate(d.getUTCDate() + 1)) {
+        if (sumarHabiles(d, n) <= navidad) ultimo = new Date(d.getTime()); else break;
+      }
+    }
+    var frase = ultimo
+      ? '🎄 Compra antes del ' + fechaLarga(ultimo) + ' para que tu álbum llegue a ' + lugar + ' antes de Navidad'
+      : '📦 Si compras hoy, tu álbum llega a ' + lugar + ' alrededor del ' + fechaLarga(sumarHabiles(hoy, n));
+    spans[0].textContent = spans[1].textContent = frase;
+    banda.hidden = false;
+    ajustar();
+    // Al cambiar el día (medianoche de Chile) se recalcula.
+    clearTimeout(timer);
+    timer = setTimeout(mostrar, 10 * 60 * 1000);
+  }
+
   function ajustar() {
     banda.classList.remove('is-movil');
-    if (frase.offsetWidth > texto.clientWidth + 1) banda.classList.add('is-movil');
+    if (spans[0].offsetWidth > texto.clientWidth + 1) banda.classList.add('is-movil');
   }
-  reloj(); ajustar();
-  setInterval(reloj, 1000);
+
+  function codigoDeNombre(nombre) {
+    for (var c in REGIONES) if (REGIONES[c][0] === nombre) return c;
+    return null;
+  }
+
+  // Fecha estimada de llegada para el checkout (región con el nombre del sitio; retiro = solo producción).
+  window.mmEstimadoEntrega = function (nombre, retiro) {
+    var c = codigoDeNombre(nombre);
+    if (!c && !retiro) return null;
+    var hoy = hoyChile();
+    var tr = retiro ? 0 : REGIONES[c][2];
+    var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, PRODUCCION + tr); // producción 1 a 2 días hábiles
+    var mismoMes = desde.getUTCMonth() === hasta.getUTCMonth();
+    return {
+      rango: 'entre el <b>' + DIAS[desde.getUTCDay()] + ' ' + desde.getUTCDate() + (mismoMes ? '' : ' de ' + MESES[desde.getUTCMonth()]) +
+        '</b> y el <b>' + fechaLarga(hasta) + '</b>'
+    };
+  };
+
+  // La llaman "El envío a…" y el checkout al elegir región: la banda pasa a esa región.
+  var elegida = false;
+  window.mmPlazoRegion = function (nombre) {
+    var c = codigoDeNombre(nombre);
+    if (!c || banda.dataset.fuera) return;
+    elegida = true;
+    dias = REGIONES[c][2];
+    lugar = REGIONES[c][1];
+    mostrar();
+  };
+
+  function iniciar(geo) {
+    if (geo && geo.pais && geo.pais !== 'CL') { banda.dataset.fuera = '1'; return; } // fuera de Chile: no se muestra
+    if (elegida) return; // ya eligió región a mano
+    var c = geo && REGIONES[geo.region] ? geo.region : 'RM'; // sin región detectada: Santiago
+    dias = REGIONES[c][2];
+    lugar = c !== 'RM' && geo.ciudad && geo.ciudad.length <= 22 ? geo.ciudad : REGIONES[c][1];
+    if (c === 'RM') lugar = 'Santiago';
+    window.mmRegionDetectada = REGIONES[c][0];
+    document.dispatchEvent(new CustomEvent('mm-region-detectada', { detail: REGIONES[c][0] }));
+    mostrar();
+  }
+
+  // Para probar: ?geo=AR,Temuco
+  var prueba = /[?&]geo=([A-Z]{2})(?:,([^&]+))?/.exec(location.search);
+  if (prueba) { iniciar({ pais: 'CL', region: prueba[1], ciudad: prueba[2] ? decodeURIComponent(prueba[2]) : '' }); }
+  else {
+    var guardado = null;
+    try { guardado = JSON.parse(sessionStorage.getItem('mmGeo') || 'null'); } catch (e) {}
+    if (guardado) iniciar(guardado);
+    else {
+      var listo = false;
+      var plan = setTimeout(function () { if (!listo) { listo = true; iniciar(null); } }, 2500);
+      fetch(GEO_URL).then(function (r) { return r.json(); }).then(function (g) {
+        try { sessionStorage.setItem('mmGeo', JSON.stringify(g)); } catch (e) {}
+        if (!listo) { listo = true; clearTimeout(plan); iniciar(g); }
+      }).catch(function () { if (!listo) { listo = true; clearTimeout(plan); iniciar(null); } });
+    }
+  }
+
   window.addEventListener('resize', ajustar);
   window.addEventListener('load', ajustar);
   if (document.fonts) document.fonts.ready.then(ajustar);
@@ -1623,6 +1725,10 @@
             <span class="delivery-option-price">Gratis</span>
           </label>
         </div>
+        <p class="entrega-estimado" id="entregaEstimado" hidden>
+          <span aria-hidden="true">🚚</span>
+          <span id="entregaEstimadoTxt"></span>
+        </p>
         </div></div>
 
         <h2 class="checkout-stage-title">Pago</h2>
@@ -4043,8 +4149,10 @@
       m.remove();
     }
     ajustarAncho();
+    let auto = false;
     sel.addEventListener('change', () => {
       ajustarAncho();
+      if (!auto && window.mmPlazoRegion) window.mmPlazoRegion(sel.value); // la banda de plazo usa la región elegida
       const tier = tierDeRegion(sel.value);
       if (!tier) { res.textContent = 'cuesta:'; return; }
       const t = TARIFAS_ENVIO[tier];
@@ -4052,6 +4160,14 @@
         (tier === 1 ? ' También puedes retirarlo <strong>gratis</strong> en Temuco, sector El Carmen.' : '');
       res.hidden = false;
     });
+    // Preselecciona la región detectada (banda de plazo), si la persona aún no eligió.
+    const preseleccionar = (nombre) => {
+      if (sel.value || !nombre) return;
+      sel.value = nombre;
+      auto = true; sel.dispatchEvent(new Event('change')); auto = false;
+    };
+    preseleccionar(window.mmRegionDetectada);
+    document.addEventListener('mm-region-detectada', (e) => preseleccionar(e.detail));
   })();
 
   /* =====================================================================
@@ -4572,7 +4688,19 @@
     pago.tipoEntrega = v === 'retiro' ? 'Retiro' : (v === 'sucursal' ? 'Envío a sucursal' : 'Envío a domicilio');
     // Blue Express solo admite el punto de retiro pagado por adelantado.
     pago.envioPagado = v === 'sucursal' || v === 'domicilio_pagado';
+    renderEstimadoEntrega();
     cambio();
+  }
+  /* Fecha estimada bajo las opciones de despacho (misma regla que el correo "Preparando"). */
+  function renderEstimadoEntrega() {
+    const marcado = document.querySelector('input[name="tipoEntregaOpcion"]:checked');
+    const caja = $('entregaEstimado');
+    const v = marcado ? marcado.value : '';
+    const est = v && window.mmEstimadoEntrega ? window.mmEstimadoEntrega($('region').value, v === 'retiro') : null;
+    if (!est) { caja.hidden = true; return; }
+    const pre = v === 'retiro' ? 'Listo para retirar ' : (v === 'sucursal' ? 'Llega al punto Blue Express ' : 'Llega ');
+    $('entregaEstimadoTxt').innerHTML = pre + est.rango;
+    caja.hidden = false;
   }
   document.querySelectorAll('input[name="tipoEntregaOpcion"]').forEach((r) => r.addEventListener('change', actualizarOpcionEntrega));
 
@@ -4588,7 +4716,7 @@
       actualizarOpcionEntrega();
     }
   }
-  $('region').addEventListener('change', () => { clearFieldError('group-region'); revisarRegion(); cambio(); });
+  $('region').addEventListener('change', () => { if (window.mmPlazoRegion) window.mmPlazoRegion($('region').value); clearFieldError('group-region'); revisarRegion(); renderEstimadoEntrega(); cambio(); });
   revisarRegion();
   setTimeout(revisarRegion, 800); // por si el navegador autocompletó la región
 
