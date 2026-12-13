@@ -910,8 +910,9 @@
 <script>
 (function () {
   var GEO_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/geo';
-  var PRODUCCION = 1;     // días hábiles de producción para la banda (caso rápido)
-  var PRODUCCION_MAX = 2; // para el rango del pago (1 a 2 días)
+  // Producción en días hábiles: 1 en temporada de Navidad (15 nov al 24 dic), 2 el resto del año (como el correo).
+  function enNavidad(d) { var md = d.toISOString().slice(5, 10); return md >= '11-15' && md <= '12-24'; }
+  function produccion(d) { return enNavidad(d) ? 1 : 2; }
   var REGIONES = { // código ISO de Cloudflare → [nombre en el sitio, nombre a mostrar, días hábiles de tránsito]
     AP: ['Arica y Parinacota', 'Arica y Parinacota', 7], TA: ['Tarapacá', 'Tarapacá', 7],
     AN: ['Antofagasta', 'Antofagasta', 6], AT: ['Atacama', 'Atacama', 5], CO: ['Coquimbo', 'Coquimbo', 5],
@@ -949,14 +950,14 @@
 
   function mostrar() {
     var hoy = hoyChile();
+    var PRODUCCION = produccion(hoy);
     var n = PRODUCCION + dias;
     var navidad = new Date(hoy.getUTCFullYear() + '-12-24T12:00:00Z');
-    var desdeNov = new Date(hoy.getUTCFullYear() + '-11-15T12:00:00Z');
     // Temuco: retiro en persona hasta el 23 (solo producción). Resto: despacho hasta el 24.
     var nPlazo = retiroTemuco ? PRODUCCION : n;
     var limite = new Date(hoy.getUTCFullYear() + (retiroTemuco ? '-12-23' : '-12-24') + 'T12:00:00Z');
     var ultimo = null; // último día en que aún llega antes de Navidad
-    if (hoy >= desdeNov) {
+    if (enNavidad(hoy)) {
       for (var d = new Date(hoy.getTime()); d <= limite; d.setUTCDate(d.getUTCDate() + 1)) {
         if (sumarHabiles(d, nPlazo) <= limite) ultimo = new Date(d.getTime()); else break;
       }
@@ -991,12 +992,10 @@
     if (!c && !retiro) return null;
     var hoy = hoyChile();
     var tr = retiro ? 0 : REGIONES[c][2];
-    var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, PRODUCCION_MAX + tr); // producción 1 a 2 días hábiles
-    var mismoMes = desde.getUTCMonth() === hasta.getUTCMonth();
-    return {
-      rango: 'entre el <b>' + DIAS[desde.getUTCDay()] + ' ' + desde.getUTCDate() + (mismoMes ? '' : ' de ' + MESES[desde.getUTCMonth()]) +
-        '</b> y el <b>' + fechaLarga(hasta) + '</b>'
-    };
+    if (enNavidad(hoy)) return { texto: 'aprox. el <b>' + fechaLarga(sumarHabiles(hoy, 1 + tr)) + '</b>' }; // misma regla que la banda
+    var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, 2 + tr); // resto del año: rango de 1 a 2 días de producción
+    return { texto: 'entre el <b>' + DIAS[desde.getUTCDay()] + ' ' + desde.getUTCDate() + (desde.getUTCMonth() === hasta.getUTCMonth() ? '' : ' de ' + MESES[desde.getUTCMonth()]) +
+      '</b> y el <b>' + fechaLarga(hasta) + '</b>' };
   };
 
   // La llaman "El envío a…" y el checkout al elegir región: la banda pasa a esa región.
@@ -4710,7 +4709,7 @@
     const est = v && window.mmEstimadoEntrega ? window.mmEstimadoEntrega($('region').value, v === 'retiro') : null;
     if (!est) { caja.hidden = true; return; }
     const pre = v === 'retiro' ? 'Listo para retirar ' : (v === 'sucursal' ? 'Llega al punto Blue Express ' : 'Llega ');
-    $('entregaEstimadoTxt').innerHTML = pre + est.rango;
+    $('entregaEstimadoTxt').innerHTML = pre + est.texto;
     caja.hidden = false;
   }
   document.querySelectorAll('input[name="tipoEntregaOpcion"]').forEach((r) => r.addEventListener('change', actualizarOpcionEntrega));
