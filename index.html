@@ -727,6 +727,13 @@
   .cupon-btn.is-loading{color:transparent;pointer-events:none;}
   .cupon-btn.is-loading::after{content:"";position:absolute;inset:0;width:15px;height:15px;margin:auto;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
   .cupon-msg{margin:8px 0 0;font-size:13px;color:#B3261E;}
+  .cupon-aviso{position:fixed;left:50%;top:14px;z-index:9999;display:flex;align-items:center;gap:12px;width:min(92vw,400px);box-sizing:border-box;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #006052;color:#1f2a2a;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.15);transform:translate(-50%,-140%);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s;}
+  .cupon-aviso.is-on{transform:translate(-50%,0);opacity:1;}
+  .cupon-aviso b{color:#006052;}
+  .cupon-aviso-ico{font-size:26px;animation:cuponSalta 1s ease .5s 2;}
+  .cupon-aviso button{flex:none;border:0;background:none;font-size:20px;line-height:1;color:#888;cursor:pointer;padding:0 2px;}
+  @keyframes cuponSalta{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-10deg)}60%{transform:translateY(0) rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){.cupon-aviso{transition:none}.cupon-aviso-ico{animation:none}}
   .cupon-oks{margin-bottom:6px;}
   .cupon-oks + .cupon-msg{margin-top:0;}
   #cuponBody:not([hidden]) ~ .cupon-oks, #cuponBodyB:not([hidden]) ~ .cupon-oks{margin-top:8px;}
@@ -4727,13 +4734,32 @@
       if (!lista.includes(pre.slice(0, 40))) lista.push(pre.slice(0, 40));
       sessionStorage.setItem('mm_cupon', lista.slice(-MAX_CUPONES).join(','));
     }
-    if (cuponesGuardados().length) setTimeout(aplicarGuardados, 0);
+    if (cuponesGuardados().length) {
+      setTimeout(async () => {
+        await aplicarGuardados();
+        // Llegó desde un link con cupón (anuncio): aviso de que quedó aplicado.
+        const c = pre && pago.cupones.find((x) => x.codigo === String(pre).trim().toUpperCase());
+        if (c) avisoCupon(c);
+      }, 0);
+    }
   } catch (e) {}
   // Si algún cupón no alcanzó a validarse (mala conexión), se reintenta al entrar al pago.
   document.addEventListener('mm:pantalla', (e) => {
     if (e.detail.pantalla !== 'checkout' || pago.cuponCargando) return;
     if (cuponesGuardados().length > pago.cupones.length) aplicarGuardados();
   });
+
+  function avisoCupon(c) {
+    const el = document.createElement('div');
+    el.className = 'cupon-aviso';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<span class="cupon-aviso-ico" aria-hidden="true">🎁</span><span><b>Cupón ' + esc(c.codigo) + ' aplicado</b><br>' + esc(c.descripcion) + '. Se descuenta al pagar.</span><button type="button" aria-label="Cerrar">×</button>';
+    document.body.appendChild(el);
+    const cerrar = () => { el.classList.remove('is-on'); setTimeout(() => el.remove(), 400); };
+    el.querySelector('button').addEventListener('click', cerrar);
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')));
+    setTimeout(cerrar, 7000);
+  }
 
   /* ---------- entrega ---------- */
   function actualizarOpcionEntrega() {
@@ -5388,7 +5414,8 @@
   var compraHecha = false;
   try { compraHecha = !!(sessionStorage.getItem('mm_compra_enviada')); } catch (e) {}
   var cuponYaPuesto = false;
-  try { cuponYaPuesto = !!sessionStorage.getItem('mm_cupon'); } catch (e) {}
+  // Solo se salta el pop-up si ya tiene el código de bienvenida (un cupón de anuncio no cuenta).
+  try { cuponYaPuesto = String(sessionStorage.getItem('mm_cupon') || '').toUpperCase().split(',').indexOf(CODIGO) !== -1; } catch (e) {}
 
   function enProducto() { var prod = $('screen-product'); return !!(prod && prod.classList.contains('is-active')); }
   function actualizarChip() {
@@ -5481,7 +5508,11 @@
   function listo(nombre, correo) {
     est.suscrito = true;
     guardar(CLAVE, est);
-    try { sessionStorage.setItem('mm_cupon', CODIGO); } catch (e) {}
+    try {
+      var previos = String(sessionStorage.getItem('mm_cupon') || '').split(',').filter(Boolean);
+      if (previos.indexOf(CODIGO) === -1) previos.push(CODIGO);
+      sessionStorage.setItem('mm_cupon', previos.slice(-2).join(','));
+    } catch (e) {}
     $('mmPopCodigo').textContent = CODIGO;
     mostrarVista(true);
     // Deja listos sus datos para el pago y el cupón aplicado.
