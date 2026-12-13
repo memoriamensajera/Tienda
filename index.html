@@ -910,7 +910,8 @@
 <script>
 (function () {
   var GEO_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/geo';
-  var PRODUCCION = 2; // días hábiles (caso más largo)
+  var PRODUCCION = 1;     // días hábiles de producción para la banda (caso rápido)
+  var PRODUCCION_MAX = 2; // para el rango del pago (1 a 2 días)
   var REGIONES = { // código ISO de Cloudflare → [nombre en el sitio, nombre a mostrar, días hábiles de tránsito]
     AP: ['Arica y Parinacota', 'Arica y Parinacota', 7], TA: ['Tarapacá', 'Tarapacá', 7],
     AN: ['Antofagasta', 'Antofagasta', 6], AT: ['Atacama', 'Atacama', 5], CO: ['Coquimbo', 'Coquimbo', 5],
@@ -944,21 +945,27 @@
   function fechaLarga(d) { return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()]; }
 
   var lugar, dias, timer;
+  var retiroTemuco = false; // en Temuco pueden retirar en persona hasta el 23 de diciembre
 
   function mostrar() {
     var hoy = hoyChile();
     var n = PRODUCCION + dias;
     var navidad = new Date(hoy.getUTCFullYear() + '-12-24T12:00:00Z');
     var desdeNov = new Date(hoy.getUTCFullYear() + '-11-15T12:00:00Z');
+    // Temuco: retiro en persona hasta el 23 (solo producción). Resto: despacho hasta el 24.
+    var nPlazo = retiroTemuco ? PRODUCCION : n;
+    var limite = new Date(hoy.getUTCFullYear() + (retiroTemuco ? '-12-23' : '-12-24') + 'T12:00:00Z');
     var ultimo = null; // último día en que aún llega antes de Navidad
     if (hoy >= desdeNov) {
-      for (var d = new Date(hoy.getTime()); d <= navidad; d.setUTCDate(d.getUTCDate() + 1)) {
-        if (sumarHabiles(d, n) <= navidad) ultimo = new Date(d.getTime()); else break;
+      for (var d = new Date(hoy.getTime()); d <= limite; d.setUTCDate(d.getUTCDate() + 1)) {
+        if (sumarHabiles(d, nPlazo) <= limite) ultimo = new Date(d.getTime()); else break;
       }
     }
     var l = '<b>' + lugar.replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }) + '</b>';
     var frase = ultimo
-      ? '🎄 Compra antes del <b>' + fechaLarga(ultimo) + '</b> para que tu álbum llegue a ' + l + ' antes de Navidad'
+      ? (retiroTemuco
+        ? '🎄 Compra hasta el <b>' + fechaLarga(ultimo) + '</b> y retíralo en ' + l + ' antes de Navidad'
+        : '🎄 Compra hasta el <b>' + fechaLarga(ultimo) + '</b> para que tu álbum llegue a ' + l + ' antes de Navidad')
       : '📦 Si compras hoy, tu álbum llega a ' + l + ' alrededor del <b>' + fechaLarga(sumarHabiles(hoy, n)) + '</b>';
     spans[0].innerHTML = spans[1].innerHTML = frase;
     banda.hidden = false;
@@ -984,7 +991,7 @@
     if (!c && !retiro) return null;
     var hoy = hoyChile();
     var tr = retiro ? 0 : REGIONES[c][2];
-    var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, PRODUCCION + tr); // producción 1 a 2 días hábiles
+    var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, PRODUCCION_MAX + tr); // producción 1 a 2 días hábiles
     var mismoMes = desde.getUTCMonth() === hasta.getUTCMonth();
     return {
       rango: 'entre el <b>' + DIAS[desde.getUTCDay()] + ' ' + desde.getUTCDate() + (mismoMes ? '' : ' de ' + MESES[desde.getUTCMonth()]) +
@@ -998,6 +1005,7 @@
     var c = codigoDeNombre(nombre);
     if (!c || banda.dataset.fuera) return;
     elegida = true;
+    retiroTemuco = false;
     dias = REGIONES[c][2];
     lugar = REGIONES[c][1];
     mostrar();
@@ -1010,6 +1018,7 @@
     dias = REGIONES[c][2];
     lugar = c !== 'RM' && geo.ciudad && geo.ciudad.length <= 22 ? geo.ciudad : REGIONES[c][1];
     if (c === 'RM') lugar = 'Santiago';
+    retiroTemuco = c === 'AR' && /^temuco$/i.test(String(geo && geo.ciudad || '').trim());
     window.mmRegionDetectada = REGIONES[c][0];
     document.dispatchEvent(new CustomEvent('mm-region-detectada', { detail: REGIONES[c][0] }));
     mostrar();
