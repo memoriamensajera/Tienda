@@ -115,7 +115,8 @@
   .promo.is-movil .promo-pista span{padding-right:48px;}
   .promo.is-movil .promo-pista span + span{display:inline-block;}
   @keyframes promoMueve{to{transform:translateX(-50%);}}
-  .promo-plazo{background:#006052;}
+  .promo-plazo{background:#006052;font-weight:400;}
+  .promo-plazo b{font-weight:700;}
   .promo-reloj{flex:none;display:flex;gap:5px;}
   .promo-reloj div{min-width:40px;padding:3px 5px;border-radius:7px;background:#fff;color:var(--blue-deep);text-align:center;line-height:1.05;}
   .promo-reloj b{display:block;font-size:15px;font-variant-numeric:tabular-nums;}
@@ -955,10 +956,11 @@
         if (sumarHabiles(d, n) <= navidad) ultimo = new Date(d.getTime()); else break;
       }
     }
+    var l = '<b>' + lugar.replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }) + '</b>';
     var frase = ultimo
-      ? '🎄 Compra antes del ' + fechaLarga(ultimo) + ' para que tu álbum llegue a ' + lugar + ' antes de Navidad'
-      : '📦 Si compras hoy, tu álbum llega a ' + lugar + ' alrededor del ' + fechaLarga(sumarHabiles(hoy, n));
-    spans[0].textContent = spans[1].textContent = frase;
+      ? '🎄 Compra antes del <b>' + fechaLarga(ultimo) + '</b> para que tu álbum llegue a ' + l + ' antes de Navidad'
+      : '📦 Si compras hoy, tu álbum llega a ' + l + ' alrededor del <b>' + fechaLarga(sumarHabiles(hoy, n)) + '</b>';
+    spans[0].innerHTML = spans[1].innerHTML = frase;
     banda.hidden = false;
     ajustar();
     // Al cambiar el día (medianoche de Chile) se recalcula.
