@@ -54,7 +54,7 @@
   "@type": "Product",
   "name": "Álbum de 40 Fotos + Portada Personalizada",
   "description": "Álbum de fotos personalizado de 40 fotos con portada a tu gusto. Convierte las fotos de tu celular en un álbum impreso, ideal como regalo personalizado con fotos.",
-  "image": "https://memoriamensajera.cl/assets/img/album-1.webp",
+  "image": "https://memoriamensajera.cl/assets/img/album-1.webp?v=2",
   "brand": {
     "@type": "Brand",
     "name": "Memoria Mensajera"
@@ -947,7 +947,7 @@
       <div class="gallery">
         <div class="gallery-main">
           <span class="stock-pill"><span class="stock-dot" aria-hidden="true"></span>En stock</span>
-          <img id="galleryMainImg" src="assets/img/album-1.webp" alt="Álbum de fotos personalizado de 40 fotos con portada personalizada" fetchpriority="high">
+          <img id="galleryMainImg" src="assets/img/album-1.webp?v=2" alt="Álbum de fotos personalizado de 40 fotos con portada personalizada" fetchpriority="high">
         </div>
         <div class="gallery-thumbs-wrap"><div class="gallery-thumbs" id="galleryThumbs"></div></div>
       </div>
@@ -1415,7 +1415,7 @@
       <div class="resumen" id="resumenBox">
         <button type="button" class="resumen-bar" id="resumenToggle" aria-expanded="false" aria-controls="resumenPanel">
           <span class="resumen-thumb">
-            <img id="orderSummaryImg" src="assets/img/mini/album-1.webp" alt="" loading="lazy" width="48" height="48">
+            <img id="orderSummaryImg" src="assets/img/mini/album-1.webp?v=2" alt="" loading="lazy" width="48" height="48">
             <span class="resumen-badge" id="orderQtyBadge" aria-label="1 copia">1</span>
           </span>
           <span class="resumen-info">
@@ -1662,7 +1662,7 @@
         <div class="resumen resumen-b" id="resumenBoxB">
           <button type="button" class="resumen-bar" id="resumenToggleB" aria-expanded="false" aria-controls="resumenPanelB">
             <span class="resumen-thumb">
-              <img id="orderSummaryImgB" src="assets/img/mini/album-1.webp" alt="" loading="lazy" width="48" height="48">
+              <img id="orderSummaryImgB" src="assets/img/mini/album-1.webp?v=2" alt="" loading="lazy" width="48" height="48">
               <span class="resumen-badge" id="orderQtyBadgeB" aria-label="1 copia">1</span>
             </span>
             <span class="resumen-info">
@@ -1727,7 +1727,7 @@
     <button type="button" class="mm-pop-x" id="mmPopX" aria-label="Cerrar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="mm-pop-img" style="background-image:url('assets/img/album-1.webp')"></div>
+    <div class="mm-pop-img" style="background-image:url('assets/img/album-1.webp?v=2')"></div>
     <div class="mm-pop-badge" aria-hidden="true">
       <svg class="mm-pop-star" viewBox="0 0 100 100"><polygon points="50.0,1.0 58.0,9.8 68.8,4.7 72.8,15.9 84.6,15.4 84.1,27.2 95.3,31.2 90.2,42.0 99.0,50.0 90.2,58.0 95.3,68.8 84.1,72.8 84.6,84.6 72.8,84.1 68.8,95.3 58.0,90.2 50.0,99.0 42.0,90.2 31.2,95.3 27.2,84.1 15.4,84.6 15.9,72.8 4.7,68.8 9.8,58.0 1.0,50.0 9.8,42.0 4.7,31.2 15.9,27.2 15.4,15.4 27.2,15.9 31.2,4.7 42.0,9.8"/></svg>
       <span class="mm-pop-badge-txt"><b>10%</b><i>DESCUENTO</i></span>
@@ -3675,11 +3675,11 @@
     maxAlbumes: 3,
     maxCarpetas: 9, // carpetas album-N por carrito en el servidor (igual que el Worker)
     imagenes: [
-      'assets/img/album-1.webp',
+      'assets/img/album-1.webp?v=2',
       'assets/img/album-2.webp',
       'assets/img/album-3.webp',
       'assets/img/mensaje-personalizado.webp',
-      'assets/img/album-4.webp',
+      'assets/img/album-4.webp?v=2',
     ],
   };
   const precioPack = (copias) => PRODUCTO.precios[copias] || PRODUCTO.precios[1] * copias;
