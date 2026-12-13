@@ -1415,7 +1415,7 @@
       <div class="resumen" id="resumenBox">
         <button type="button" class="resumen-bar" id="resumenToggle" aria-expanded="false" aria-controls="resumenPanel">
           <span class="resumen-thumb">
-            <img id="orderSummaryImg" src="assets/img/album-1.webp" alt="" loading="lazy" width="48" height="48">
+            <img id="orderSummaryImg" src="assets/img/mini/album-1.webp" alt="" loading="lazy" width="48" height="48">
             <span class="resumen-badge" id="orderQtyBadge" aria-label="1 copia">1</span>
           </span>
           <span class="resumen-info">
@@ -1662,7 +1662,7 @@
         <div class="resumen resumen-b" id="resumenBoxB">
           <button type="button" class="resumen-bar" id="resumenToggleB" aria-expanded="false" aria-controls="resumenPanelB">
             <span class="resumen-thumb">
-              <img id="orderSummaryImgB" src="assets/img/album-1.webp" alt="" loading="lazy" width="48" height="48">
+              <img id="orderSummaryImgB" src="assets/img/mini/album-1.webp" alt="" loading="lazy" width="48" height="48">
               <span class="resumen-badge" id="orderQtyBadgeB" aria-label="1 copia">1</span>
             </span>
             <span class="resumen-info">
@@ -3657,6 +3657,8 @@
   const $ = (id) => document.getElementById(id);
 
   /* ---------------------- catálogo ---------------------- */
+  // Miniatura liviana (160×160) de una foto del producto: assets/img/mini/<mismo nombre>.
+  const mini = (src) => String(src).replace('assets/img/', 'assets/img/mini/');
   const PRODUCTO = {
     precios: { 1: 11890, 2: 23780, 3: 29990, 4: 36990, 5: 42990 }, // precio del álbum según sus copias
     precioAntes: 13990,                     // precio normal de 1 copia (tachado)
@@ -3731,7 +3733,7 @@
   const montoRegalos = () => albumesEnPedido().reduce((s, a) => s + montoRegaloAlbum(a), 0);
   const montoCartas = () => albumesEnPedido().reduce((s, a) => s + montoCartaAlbum(a), 0);
   const numCartas = () => albumesEnPedido().filter((a) => montoCartaAlbum(a)).length;
-  const portadaDe = (a) => (a === pedido.actual ? wiz.portadaVista() : a.portada) || PRODUCTO.imagenes[0];
+  const portadaDe = (a) => (a === pedido.actual ? wiz.portadaVista() : a.portada) || mini(PRODUCTO.imagenes[0]);
   const nombreColor = (a) => PRODUCTO.colores[a.color].nombre.toLowerCase();
 
   /* Número visible del álbum (1 a 3): el álbum nuevo toma el más bajo libre. */
@@ -3836,7 +3838,7 @@
         btn.type = 'button';
         btn.className = i === actual ? 'is-active' : '';
         btn.setAttribute('aria-label', 'Ver foto ' + (i + 1) + ' del álbum');
-        btn.innerHTML = '<img src="' + src + '" alt="Álbum de 40 fotos personalizado, vista ' + (i + 1) + '" loading="lazy">';
+        btn.innerHTML = '<img src="' + mini(src) + '" alt="Álbum de 40 fotos personalizado, vista ' + (i + 1) + '" loading="lazy">';
         btn.addEventListener('click', () => mostrar(i));
         miniaturas.appendChild(btn);
       });
@@ -4436,7 +4438,7 @@
       (envioListo && t.sumaEnvio ? ' + envío' : '');
     const badge = multi ? lista.length : (a1 ? a1.copias : 1);
     const etiquetaTotal = envioListo ? 'Debes transferir' : 'Total sin envío';
-    const portada = lista.length ? portadaDe(lista[lista.length - 1]) : PRODUCTO.imagenes[0];
+    const portada = lista.length ? portadaDe(lista[lista.length - 1]) : mini(PRODUCTO.imagenes[0]);
 
     let envioTxt;
     if (!envioListo) envioTxt = $('opcionesDespacho').classList.contains('is-open') ? 'Elige un método de envío' : 'Completa tus datos de envío';
