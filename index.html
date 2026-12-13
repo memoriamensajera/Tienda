@@ -727,6 +727,9 @@
   .cupon-btn.is-loading{color:transparent;pointer-events:none;}
   .cupon-btn.is-loading::after{content:"";position:absolute;inset:0;width:15px;height:15px;margin:auto;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
   .cupon-msg{margin:8px 0 0;font-size:13px;color:#B3261E;}
+  .cupon-oks{margin-bottom:6px;}
+  .cupon-oks + .cupon-msg{margin-top:0;}
+  #cuponBody:not([hidden]) ~ .cupon-oks, #cuponBodyB:not([hidden]) ~ .cupon-oks{margin-top:8px;}
   .cupon-ok{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:13.5px;font-weight:600;color:var(--success);}
   .cupon-ok svg{flex:none;}
   .cupon-ok span{min-width:0;}
@@ -1550,11 +1553,7 @@
                 </div>
               </div>
               <p class="cupon-msg" id="cuponMsg" role="alert" hidden></p>
-              <div class="cupon-ok" id="cuponOk" hidden>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-                <span id="cuponOkTxt"></span>
-                <button type="button" id="cuponQuitar">Quitar</button>
-              </div>
+              <div class="cupon-oks" id="cuponOk" hidden></div>
             </div>
             <dl class="order-breakdown" id="orderBreakdown"></dl>
             <p class="order-breakdown-note" id="bdNota" hidden></p>
@@ -1801,11 +1800,7 @@
                   </div>
                 </div>
                 <p class="cupon-msg" id="cuponMsgB" role="alert" hidden></p>
-                <div class="cupon-ok" id="cuponOkB" hidden>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-                  <span id="cuponOkTxtB"></span>
-                  <button type="button" id="cuponQuitarB">Quitar</button>
-                </div>
+                <div class="cupon-oks" id="cuponOkB" hidden></div>
               </div>
               <dl class="order-breakdown" id="orderBreakdownB"></dl>
               <p class="order-breakdown-note" id="bdNotaB" hidden></p>
@@ -3831,7 +3826,7 @@
     envioElegido: false,  // false = aún no eligió método de despacho (total "sin envío")
     envioPagado: false,   // true = el envío se suma a la transferencia
     costoEnvio: 0,
-    cupon: null,          // { codigo, tipo, valor, descripcion } validado por el servidor
+    cupones: [],          // [{ codigo, tipo, valor, descripcion }] validados por el servidor (máx. 2, uno por clase)
     cuponMsg: '',
     cuponCargando: false,
     enviando: false,
@@ -3879,17 +3874,27 @@
     pedido.guardados.concat([pedido.actual]).forEach((a) => { if (a.carta && !a.carta.mensaje.trim()) a.carta = null; });
   }
 
-  /* ---------------------- descuento del cupón ----------------------
-     Se aplica a UNA copia del primer álbum (el de "Envío gratis" cubre el envío).
+  /* ---------------------- descuento de los cupones ----------------------
+     Hasta 2 cupones por compra, uno de cada clase:
+       álbum (Porcentaje / Monto): sobre UNA copia del primer álbum
+       envío (Envío gratis): cubre el envío (no aplica a retiro)
+       regalo (Papel de regalo): deja gratis todo el papel de regalo del pedido
      El servidor lo vuelve a calcular al guardar el pedido. */
+  const MAX_CUPONES = 2;
+  const claseCupon = (tipo) => (tipo === 'Envío gratis' ? 'envio' : (tipo === 'Papel de regalo' ? 'regalo' : 'album'));
   function descuentoCupon(costoEnvio, esRetiro) {
-    const c = pago.cupon;
     const base = albumesEnPedido().length ? precioPack(1) : 0;
-    if (!c) return { album: 0, envio: 0, gratis: false };
-    if (c.tipo === 'Porcentaje') return { album: Math.floor(base * c.valor / 100), envio: 0, gratis: false };
-    if (c.tipo === 'Monto') return { album: Math.min(Math.floor(c.valor), base), envio: 0, gratis: false };
-    if (c.tipo === 'Envío gratis' && !esRetiro) return { album: 0, envio: costoEnvio, gratis: true };
-    return { album: 0, envio: 0, gratis: false };
+    const r = { album: 0, envio: 0, regalo: 0, gratis: false, filas: [] };
+    pago.cupones.forEach((c) => {
+      let monto = 0;
+      if (c.tipo === 'Porcentaje') { monto = Math.floor(base * c.valor / 100); r.album += monto; }
+      else if (c.tipo === 'Monto') { monto = Math.min(Math.floor(c.valor), base); r.album += monto; }
+      else if (c.tipo === 'Papel de regalo') { monto = montoRegalos(); r.regalo += monto; }
+      else if (c.tipo === 'Envío gratis' && !esRetiro) { r.envio = costoEnvio; r.gratis = true; }
+      if (monto) r.filas.push([c.codigo, monto]);
+    });
+    r.album = Math.min(r.album, base);
+    return r;
   }
 
   /* ---------------------- tarifas de envío (Blue Express, desde Temuco) ----------------------
@@ -3923,7 +3928,7 @@
     const desc = descuentoCupon(costo, esRetiro);
     const sumaEnvio = (pago.envioPagado || desc.gratis) && !esRetiro;
     const envioCobrado = sumaEnvio && !desc.gratis ? costo : 0;
-    return { subtotal, extras, desc, costo, esRetiro, sumaEnvio, envioCobrado, total: subtotal + extras - desc.album + envioCobrado };
+    return { subtotal, extras, desc, costo, esRetiro, sumaEnvio, envioCobrado, total: subtotal + extras - desc.album - desc.regalo + envioCobrado };
   }
 
   /* =====================================================================
@@ -4578,7 +4583,7 @@
       ['Subtotal (' + (multi ? plural(lista.length, 'álbum', 'álbumes') : plural(a1 ? a1.copias : 1, 'copia', 'copias')) + ')', formatCLP(t.subtotal)],
       nc ? [nc > 1 ? 'Cartas personalizadas (' + nc + ')' : 'Carta personalizada', formatCLP(montoCartas())] : null,
       copiasEnvueltas ? ['Papel de regalo' + (copiasEnvueltas > 1 ? ' (×' + copiasEnvueltas + ')' : ''), formatCLP(montoRegalos())] : null,
-      t.desc.album ? ['Cupón ' + pago.cupon.codigo, '−' + formatCLP(t.desc.album), 'bd-desc'] : null,
+      ...t.desc.filas.map((f) => ['Cupón ' + f[0], '−' + formatCLP(f[1]), 'bd-desc']),
       ['Envío', envioTxt],
       [etiquetaTotal, formatCLP(t.total), 'bd-total'],
     ].filter(Boolean);
@@ -4619,23 +4624,38 @@
   const CUPON_UI = ['', 'B'].map((s) => ({
     resumen: $('resumenBox' + s), toggle: $('resumenToggle' + s),
     body: $('cuponBody' + s), input: $('cuponInput' + s), btn: $('cuponAplicar' + s),
-    msg: $('cuponMsg' + s), ok: $('cuponOk' + s), okTxt: $('cuponOkTxt' + s), quitar: $('cuponQuitar' + s),
+    msg: $('cuponMsg' + s), ok: $('cuponOk' + s),
   }));
+  const ICONO_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+  const codigosCupones = () => pago.cupones.map((c) => c.codigo);
+  function guardarCupones() {
+    try {
+      if (pago.cupones.length) sessionStorage.setItem('mm_cupon', codigosCupones().join(','));
+      else sessionStorage.removeItem('mm_cupon');
+    } catch (e) {}
+  }
   function renderCupon(t) {
-    const c = pago.cupon;
-    const txt = c ? 'Cupón ' + c.codigo + ': ' + c.descripcion + (c.tipo === 'Envío gratis' && t.esRetiro ? ' (aplica solo a envíos, no a retiro)' : '') : '';
+    const filas = pago.cupones.map((c) => {
+      let nota = '';
+      if (c.tipo === 'Envío gratis' && t.esRetiro) nota = ' (aplica solo a envíos, no a retiro)';
+      if (c.tipo === 'Papel de regalo' && !montoRegalos()) nota = ' (activa el papel de regalo para usarlo)';
+      return '<div class="cupon-ok">' + ICONO_OK + '<span>' + esc('Cupón ' + c.codigo + ': ' + c.descripcion + nota) + '</span>' +
+        '<button type="button" data-quitar="' + esc(c.codigo) + '">Quitar</button></div>';
+    }).join('');
+    const lleno = pago.cupones.length >= MAX_CUPONES;
     CUPON_UI.forEach((u) => {
-      u.ok.hidden = !c;
-      u.body.hidden = !!c;
-      u.okTxt.textContent = txt;
+      u.ok.innerHTML = filas;
+      u.ok.hidden = !pago.cupones.length;
+      u.body.hidden = lleno;
+      u.input.placeholder = pago.cupones.length ? 'Agregar otro cupón' : 'Código de descuento';
       u.msg.textContent = pago.cuponMsg;
       u.msg.hidden = !pago.cuponMsg;
       u.btn.disabled = pago.cuponCargando;
       u.btn.classList.toggle('is-loading', pago.cuponCargando);
       u.btn.classList.toggle('is-ready', !!u.input.value.trim());
     });
-    // "Agregar cupón" solo aparece con el resumen de arriba cerrado y sin cupón.
-    $('cuponToggle').hidden = !!c || CUPON_UI[0].resumen.classList.contains('is-open');
+    // "Agregar cupón" solo aparece con el resumen de arriba cerrado y sin cupones.
+    $('cuponToggle').hidden = pago.cupones.length > 0 || CUPON_UI[0].resumen.classList.contains('is-open');
   }
   function abrirResumen(u, abrir) {
     u.resumen.classList.toggle('is-open', abrir);
@@ -4646,21 +4666,34 @@
   async function aplicarCupon(codigo) {
     codigo = String(codigo || '').trim();
     if (!codigo) return;
-    pago.cuponMsg = ''; pago.cuponCargando = true; renderResumen();
+    pago.cuponMsg = '';
+    if (pago.cupones.length >= MAX_CUPONES) { pago.cuponMsg = 'Puedes usar hasta ' + MAX_CUPONES + ' cupones por compra.'; renderResumen(); return; }
+    pago.cuponCargando = true; renderResumen();
     try {
       const d = await consultarCupon(codigo);
-      if (d && d.ok) pago.cupon = { codigo: d.codigo, tipo: d.tipo, valor: Number(d.valor) || 0, descripcion: d.descripcion };
-      else pago.cuponMsg = (d && d.error) || 'No pudimos validar el cupón.';
+      if (d && d.ok) {
+        const nuevo = { codigo: d.codigo, tipo: d.tipo, valor: Number(d.valor) || 0, descripcion: d.descripcion };
+        if (pago.cupones.some((c) => c.codigo === nuevo.codigo)) pago.cuponMsg = 'Ese cupón ya está aplicado.';
+        else if (pago.cupones.length >= MAX_CUPONES) pago.cuponMsg = 'Puedes usar hasta ' + MAX_CUPONES + ' cupones por compra.';
+        else if (pago.cupones.some((c) => claseCupon(c.tipo) === claseCupon(nuevo.tipo))) pago.cuponMsg = 'Ya tienes un cupón de este tipo y no se pueden combinar.';
+        else {
+          pago.cupones.push(nuevo);
+          CUPON_UI.forEach((u) => { u.input.value = ''; });
+          guardarCupones();
+        }
+      } else pago.cuponMsg = (d && d.error) || 'No pudimos validar el cupón.';
     } catch (e) {
       pago.cuponMsg = 'No pudimos verificar el cupón. Revisa tu conexión e intenta de nuevo.';
     }
     pago.cuponCargando = false;
     cambio();
   }
-  function quitarCupon() {
-    pago.cupon = null; pago.cuponMsg = '';
+  // Sin código: quita todos.
+  function quitarCupon(codigo) {
+    pago.cupones = codigo ? pago.cupones.filter((c) => c.codigo !== codigo) : [];
+    pago.cuponMsg = '';
     CUPON_UI.forEach((u) => { u.input.value = ''; });
-    try { sessionStorage.removeItem('mm_cupon'); } catch (e) {}
+    guardarCupones();
     cambio();
   }
   CUPON_UI.forEach((u, k) => {
@@ -4669,25 +4702,37 @@
     u.input.addEventListener('input', () => { otro.input.value = u.input.value; renderCupon(calcularTotales()); });
     u.input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupon(u.input.value); } });
     u.btn.addEventListener('click', () => aplicarCupon(u.input.value));
-    u.quitar.addEventListener('click', quitarCupon);
+    u.ok.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-quitar]');
+      if (b) quitarCupon(b.dataset.quitar);
+    });
   });
   $('cuponToggle').addEventListener('click', () => {
     abrirResumen(CUPON_UI[0], true);
     setTimeout(() => CUPON_UI[0].input.focus({ preventScroll: true }), 320);
   });
-  // Cupón por enlace (?cupon=CODIGO) o guardado en esta pestaña.
+  // Cupones guardados en esta pestaña (separados por coma) y/o por enlace (?cupon=CODIGO).
+  const cuponesGuardados = () => {
+    try { return String(sessionStorage.getItem('mm_cupon') || '').split(',').map((x) => x.trim()).filter(Boolean).slice(0, MAX_CUPONES); } catch (e) { return []; }
+  };
+  async function aplicarGuardados() {
+    for (const c of cuponesGuardados()) {
+      if (!pago.cupones.some((x) => x.codigo === c.toUpperCase())) await aplicarCupon(c);
+    }
+  }
   try {
     const pre = new URLSearchParams(location.search).get('cupon');
-    if (pre) sessionStorage.setItem('mm_cupon', pre.slice(0, 40));
-    const guardado = sessionStorage.getItem('mm_cupon');
-    if (guardado) { CUPON_UI.forEach((u) => { u.input.value = guardado; }); setTimeout(() => aplicarCupon(guardado), 0); }
+    if (pre) {
+      const lista = cuponesGuardados();
+      if (!lista.includes(pre.slice(0, 40))) lista.push(pre.slice(0, 40));
+      sessionStorage.setItem('mm_cupon', lista.slice(-MAX_CUPONES).join(','));
+    }
+    if (cuponesGuardados().length) setTimeout(aplicarGuardados, 0);
   } catch (e) {}
-  // Si el cupón no alcanzó a validarse (mala conexión), se reintenta al entrar al pago.
+  // Si algún cupón no alcanzó a validarse (mala conexión), se reintenta al entrar al pago.
   document.addEventListener('mm:pantalla', (e) => {
-    if (e.detail.pantalla !== 'checkout' || pago.cupon || pago.cuponCargando) return;
-    let guardado = null;
-    try { guardado = sessionStorage.getItem('mm_cupon'); } catch (err) {}
-    if (guardado) aplicarCupon(guardado);
+    if (e.detail.pantalla !== 'checkout' || pago.cuponCargando) return;
+    if (cuponesGuardados().length > pago.cupones.length) aplicarGuardados();
   });
 
   /* ---------- entrega ---------- */
@@ -4946,16 +4991,15 @@
     $('submitBtn').classList.add('is-loading');
 
     try {
-      // 1) Si hay cupón, se confirma que siga disponible ANTES de subir nada.
-      if (pago.cupon) {
+      // 1) Si hay cupones, se confirma que sigan disponibles ANTES de subir nada.
+      for (const c of pago.cupones.slice()) {
         let vigente = true, motivo = '';
-        try { const d = await consultarCupon(pago.cupon.codigo); if (d && !d.ok) { vigente = false; motivo = d.error || ''; } } catch (err) { /* el servidor lo revalida al guardar */ }
+        try { const d = await consultarCupon(c.codigo); if (d && !d.ok) { vigente = false; motivo = d.error || ''; } } catch (err) { /* el servidor lo revalida al guardar */ }
         if (!vigente) {
-          const codigo = pago.cupon.codigo;
-          quitarCupon();
-          pago.cuponMsg = 'El cupón ' + codigo + ' ya no está disponible. ' + motivo;
+          quitarCupon(c.codigo);
+          pago.cuponMsg = 'El cupón ' + c.codigo + ' ya no está disponible. ' + motivo;
           CUPON_UI.forEach((u) => abrirResumen(u, true));
-          throw new Error('El cupón ' + codigo + ' ya no está disponible, así que actualizamos tu total. Revisa el monto antes de transferir y vuelve a presionar el botón');
+          throw new Error('El cupón ' + c.codigo + ' ya no está disponible, así que actualizamos tu total. Revisa el monto antes de transferir y vuelve a presionar el botón');
         }
       }
 
@@ -5020,8 +5064,9 @@
         total: t.total, // lo que se transfiere: álbumes + extras − cupón + envío si se paga ahora
         costoEnvio: t.esRetiro ? 0 : pago.costoEnvio, // referencia (aprox.)
         envioPagado: t.envioCobrado > 0 || t.desc.gratis, // va pagado (en la transferencia, o por ti si es gratis por cupón)
-        cupon: pago.cupon ? pago.cupon.codigo : '',
-        descuento: t.desc.album + t.desc.envio,
+        cupon: codigosCupones().join(', '), // sitio antiguo / referencia
+        cupones: codigosCupones(),
+        descuento: t.desc.album + t.desc.envio + t.desc.regalo,
         comprobanteUrl,
         token: MM.carrito.token || '', // para marcar el carrito como comprado
       };
@@ -5044,7 +5089,7 @@
 
       // Listo: los datos van a /gracias por sessionStorage (en la URL solo el N.º de pedido).
       try {
-        sessionStorage.setItem('mm_pedido', JSON.stringify({ pedido: resultado.numPedido, correo, total: t.subtotal + t.extras - t.desc.album, cantidad: copiasTotales() }));
+        sessionStorage.setItem('mm_pedido', JSON.stringify({ pedido: resultado.numPedido, correo, total: t.subtotal + t.extras - t.desc.album - t.desc.regalo, cantidad: copiasTotales() }));
         sessionStorage.setItem('mm_compra_enviada', '1');
         sessionStorage.removeItem('mm_cupon');
         MM.carrito.clearToken(); // la próxima vez empieza un álbum nuevo
@@ -5119,7 +5164,7 @@
   }
   wiz.datosCarrito = () => {
     const a = pedido.actual;
-    return Object.assign({ copias: a.copias, color: a.color, num: a.num, carpeta: a.carpeta, regalo: a.regalo, cupon: pago.cupon ? pago.cupon.codigo : '' },
+    return Object.assign({ copias: a.copias, color: a.color, num: a.num, carpeta: a.carpeta, regalo: a.regalo, cupon: codigosCupones().join(', ') },
       datosCartaCarrito(a),
       {
         albumes: pedido.guardados.map((g) => Object.assign(
@@ -5162,7 +5207,7 @@
   MM.tienda = {
     restaurar,
     aplicarCupon,
-    tieneCupon: () => !!pago.cupon,
+    tieneCupon: () => pago.cupones.length > 0,
     irAlPago: () => { actualDeVuelta(); irAlPago(); },
   };
   render(false);
