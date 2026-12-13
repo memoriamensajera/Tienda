@@ -85,6 +85,10 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   .done-icon{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
   .done p{font-size:15px;line-height:1.65;color:#4A4A4A;margin:0 0 10px;}
   .done .btn{margin-top:26px;}
+  .nw{white-space:nowrap;}
+  .form-pedido{margin-top:22px;text-align:left;}
+  .form-pedido .btn{margin-top:12px;}
+  .form-pedido .error{margin:8px 0 0;}
   .cupon-card{margin:22px 0 4px;padding:18px 16px;border:1.5px dashed var(--blue-deep);border-radius:14px;background:#F4F8FD;}
   .cupon-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px;}
   .cupon-code{font-family:'Instrument Serif',serif;font-size:34px;letter-spacing:1px;color:var(--blue-deep);line-height:1.1;word-break:break-all;}
@@ -186,8 +190,13 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
 
   <!-- Sin pedido -->
   <section id="vistaSin" class="done" hidden>
-    <h1>Este enlace no es válido</h1>
-    <p>Para dejar tu reseña, usa el botón que te enviamos en el correo de entrega de tu álbum.</p>
+    <h1>Deja tu reseña</h1>
+    <p>Escribe tu número de pedido. Lo encuentras en el correo de confirmación de tu compra (ej: <span class="nw">261207-2120-2</span>).</p>
+    <form id="formPedido" class="form-pedido" novalidate>
+      <input type="text" id="codigoPedido" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="Ej: 261207-2120-2" aria-label="Número de pedido">
+      <p class="error" id="errorPedido" hidden>Revisa el número: tiene la forma <span class="nw">261207-2120-2</span>.</p>
+      <button type="submit" class="btn">Continuar</button>
+    </form>
     <a class="btn btn-sec" href="/">Ir al inicio</a>
   </section>
 
@@ -206,7 +215,17 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
   var pedido = new URLSearchParams(location.search).get('pedido') || '';
   var CLAVE = 'mm_resena_' + pedido;
 
-  if (!FORMATO_PEDIDO.test(pedido)) { $('vistaSin').hidden = false; return; }
+  if (!FORMATO_PEDIDO.test(pedido)) {
+    $('vistaSin').hidden = false;
+    $('formPedido').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var d = $('codigoPedido').value.replace(/\D/g, ''); // acepta con o sin guiones/espacios
+      var cod = d.length === 11 ? d.slice(0, 6) + '-' + d.slice(6, 10) + '-' + d.slice(10) : '';
+      if (!FORMATO_PEDIDO.test(cod)) { $('errorPedido').hidden = false; $('codigoPedido').focus(); return; }
+      location.href = 'resena.html?pedido=' + encodeURIComponent(cod);
+    });
+    return;
+  }
   var yaEnviada = false;
   try { yaEnviada = localStorage.getItem(CLAVE) === '1'; } catch (e) {}
   var CLAVE_CUPON = 'mm_resena_cupon_' + pedido;
