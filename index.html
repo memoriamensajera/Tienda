@@ -3856,6 +3856,9 @@
   const montoRegaloAlbum = (a) => (a.regalo ? precioRegalo(a.copias) : 0);
   const montoCartaAlbum = (a) => (a.carta && a.copias === 1 ? PRODUCTO.carta : 0);
   const totalAlbum = (a) => precioPack(a.copias) + montoRegaloAlbum(a) + montoCartaAlbum(a);
+  // Lo que se muestra: con cupón de papel de regalo, el papel no suma.
+  const regaloVisible = (a) => (regaloGratisPorCupon() ? 0 : montoRegaloAlbum(a));
+  const totalAlbumVisible = (a) => precioPack(a.copias) + regaloVisible(a) + montoCartaAlbum(a);
   const subtotalPedido = () => albumesEnPedido().reduce((s, a) => s + precioPack(a.copias), 0);
   const montoRegalos = () => albumesEnPedido().reduce((s, a) => s + montoRegaloAlbum(a), 0);
   const montoCartas = () => albumesEnPedido().reduce((s, a) => s + montoCartaAlbum(a), 0);
@@ -3905,7 +3908,7 @@
       let monto = 0;
       if (c.tipo === 'Porcentaje') { monto = Math.floor(base * c.valor / 100); r.album += monto; }
       else if (c.tipo === 'Monto') { monto = Math.min(Math.floor(c.valor), base); r.album += monto; }
-      else if (c.tipo === 'Papel de regalo') { monto = montoRegalos(); r.regalo += monto; }
+      else if (c.tipo === 'Papel de regalo') { r.regalo += montoRegalos(); } // se muestra como "Gratis (cupón)" en la fila del papel
       else if (c.tipo === 'Envío gratis' && !esRetiro) { r.envio = costoEnvio; r.gratis = true; }
       if (monto) r.filas.push([c.codigo, monto]);
     });
@@ -4045,7 +4048,7 @@
 
   function renderPrecio(animar) {
     const a = pedido.actual;
-    const extras = montoRegaloAlbum(a) + montoCartaAlbum(a);
+    const extras = regaloVisible(a) + montoCartaAlbum(a);
     animarMonto($('priceFinal'), precioPack(a.copias) + extras, animar);
     animarMonto($('pricePrev'), PRODUCTO.precioAntes * a.copias + extras, animar);
     const ahorro = a.copias > 1 ? ahorroPack(a.copias) : 0;
@@ -4481,7 +4484,7 @@
         '<span class="alb-thumb-ov">' + ICO.lapiz + '<span>Editar</span></span></button>' +
         '<div class="alb-info"><div class="alb-name">Álbum ' + a.num + '</div>' +
         '<div class="alb-desc">' + esc(descripcionAlbum(a)) + '</div>' +
-        '<div class="alb-price">' + formatCLP(totalAlbum(a)) + '</div></div>' +
+        '<div class="alb-price">' + formatCLP(totalAlbumVisible(a)) + '</div></div>' +
         '<button type="button" class="alb-del" data-accion="quitar" data-i="' + i + '" aria-label="Quitar álbum ' + a.num + '" title="Quitar álbum">' + ICO.trash + '</button></div>' + carta + '</div>';
     }).join('');
     const otro = lista.length < PRODUCTO.maxAlbumes
@@ -4598,7 +4601,7 @@
     const filas = [
       ['Subtotal (' + (multi ? plural(lista.length, 'álbum', 'álbumes') : plural(a1 ? a1.copias : 1, 'copia', 'copias')) + ')', formatCLP(t.subtotal)],
       nc ? [nc > 1 ? 'Cartas personalizadas (' + nc + ')' : 'Carta personalizada', formatCLP(montoCartas())] : null,
-      copiasEnvueltas ? ['Papel de regalo' + (copiasEnvueltas > 1 ? ' (×' + copiasEnvueltas + ')' : ''), formatCLP(montoRegalos())] : null,
+      copiasEnvueltas ? ['Papel de regalo' + (copiasEnvueltas > 1 ? ' (×' + copiasEnvueltas + ')' : ''), regaloGratisPorCupon() ? 'Gratis (cupón)' : formatCLP(montoRegalos())] : null,
       ...t.desc.filas.map((f) => ['Cupón ' + f[0], '−' + formatCLP(f[1]), 'bd-desc']),
       ['Envío', envioTxt],
       [etiquetaTotal, formatCLP(t.total), 'bd-total'],
@@ -4762,7 +4765,7 @@
     const el = document.createElement('div');
     el.className = 'cupon-aviso';
     el.setAttribute('role', 'status');
-    el.innerHTML = '<span class="cupon-aviso-ico" aria-hidden="true">🎁</span><span><b>Cupón ' + esc(c.codigo) + ' aplicado</b><br>' + esc(c.descripcion) + '. Se descuenta al pagar.</span><button type="button" aria-label="Cerrar">×</button>';
+    el.innerHTML = '<span class="cupon-aviso-ico" aria-hidden="true">🎁</span><span><b>Cupón ' + esc(c.codigo) + ' aplicado</b><br>' + esc(c.descripcion) + '</span><button type="button" aria-label="Cerrar">×</button>';
     document.body.appendChild(el);
     const cerrar = () => { el.classList.remove('is-on'); setTimeout(() => el.remove(), 400); };
     el.querySelector('button').addEventListener('click', cerrar);
