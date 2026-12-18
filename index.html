@@ -1178,7 +1178,7 @@
         <p class="product-sub"><span id="subFotos">Tus 40 fotos</span> · Portada personalizada · <span style="white-space:nowrap">Formato 10x15 cm</span></p>
 
         <div class="price-row">
-          <span class="price-final-wrap"><span class="price-final" id="priceFinal">$11.890</span><span class="price-estrella" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,0.0 58.9,11.0 71.7,5.0 74.9,18.7 89.1,18.8 86.0,32.6 98.7,38.9 90.0,50.0 98.7,61.1 86.0,67.4 89.1,81.2 74.9,81.3 71.7,95.0 58.9,89.0 50.0,100.0 41.1,89.0 28.3,95.0 25.1,81.3 10.9,81.2 14.0,67.4 1.3,61.1 10.0,50.0 1.3,38.9 14.0,32.6 10.9,18.8 25.1,18.7 28.3,5.0 41.1,11.0"/></svg><b>15%<br>OFF</b></span></span>
+          <span class="price-final-wrap"><span class="price-final" id="priceFinal">$11.890</span><span class="price-estrella" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,0.0 58.9,11.0 71.7,5.0 74.9,18.7 89.1,18.8 86.0,32.6 98.7,38.9 90.0,50.0 98.7,61.1 86.0,67.4 89.1,81.2 74.9,81.3 71.7,95.0 58.9,89.0 50.0,100.0 41.1,89.0 28.3,95.0 25.1,81.3 10.9,81.2 14.0,67.4 1.3,61.1 10.0,50.0 1.3,38.9 14.0,32.6 10.9,18.8 25.1,18.7 28.3,5.0 41.1,11.0"/></svg><b id="priceStarPct">15%<br>OFF</b></span></span>
           <span class="price-prev" id="pricePrev">$13.990</span>
           <span class="price-badges"><span class="price-badge" id="priceBadge">15% OFF</span><span class="price-badge-pack" id="pricePackBadge" hidden></span></span>
         </div>
@@ -3981,6 +3981,8 @@
   const ahorroPack = (copias) => Math.round((1 - precioPack(copias) / (precioPack(1) * copias)) * 100);
   const precioAlbumes = (n) => PRODUCTO.albumes[n] || PRODUCTO.albumes[1] * n;
   const ahorroAlbumes = (n) => Math.round((1 - precioAlbumes(n) / (precioAlbumes(1) * n)) * 100);
+  // Descuento total contra el precio normal (tachado): 15% / 29% / 36%
+  const descuentoTotal = (n) => Math.round((1 - precioAlbumes(n) / (PRODUCTO.precioAntes * n)) * 100);
   // Copias extra de un álbum: lo que suma pasar de 1 copia a "copias" (mismos precios de hoy).
   const extraCopias = (copias) => precioPack(copias) - precioPack(1);
   const copiasValidas = (c) => Math.max(1, Math.min(PRODUCTO.copiasMax, Math.round(Number(c)) || 1));
@@ -4237,6 +4239,7 @@
     $('subFotos').textContent = 'Tus ' + (40 * n) + ' fotos';
     $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos' : 'Álbum de 40 Fotos personalizadas';
     // Pastilla verde: cuánto se ahorra en pesos (precio tachado menos precio final).
+    $('priceStarPct').innerHTML = descuentoTotal(n) + '%<br>OFF';
     $('pricePackBadge').hidden = false;
     $('pricePackBadge').textContent = 'Ahorras ' + formatCLP(PRODUCTO.precioAntes * n - precioAlbumes(n));
   }
@@ -4265,7 +4268,7 @@
         '<span class="pack-cara"><span class="pack-ico">' + iconoAlbumes(n) + '</span>' +
         '<div class="pack-copias">' + plural(n, 'álbum', 'álbumes') + '</div>' +
         '<div class="pack-precio">' + formatCLP(precioAlbumes(n)) + '</div>' +
-        (n > 1 ? '<span class="pack-ahorro-in">Ahorras ' + ahorroAlbumes(n) + '%</span>' : '<span class="pack-ahorro-in is-vacio">Precio normal</span>') +
+        (n > 1 ? '<span class="pack-ahorro-in">' + formatCLP(Math.round(precioAlbumes(n) / n)) + ' c/u</span>' : '<span class="pack-ahorro-in is-vacio">Precio normal</span>') +
         '</span></button>';
     }).join('');
   }
