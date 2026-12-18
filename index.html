@@ -47,7 +47,7 @@
 <meta name="twitter:image" content="https://memoriamensajera.cl/assets/img/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1001,6 +1001,7 @@
   .price-estrella svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--pink);}
   .price-estrella b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1;}
   .price-badge{display:none;}
+  .price-row,.price-row *{font-family:'Montserrat',sans-serif;}
 </style>
 </head>
 <body>
@@ -1164,7 +1165,7 @@
       <div class="gallery">
         <div class="gallery-main">
           <span class="stock-pill"><span class="stock-dot" aria-hidden="true"></span>Stock limitado</span>
-          <img id="galleryMainImg" src="assets/img/album-1.webp?v=2" alt="Álbum de fotos personalizado de 40 fotos con portada personalizada" fetchpriority="high">
+          <img id="galleryMainImg" src="assets/img/w/album-1-1080.webp" srcset="assets/img/w/album-1-480.webp 480w, assets/img/w/album-1-800.webp 800w, assets/img/w/album-1-1080.webp 1080w" sizes="(min-width:861px) 54vw, 100vw" width="1080" height="1350" alt="Álbum de fotos personalizado de 40 fotos con portada personalizada" fetchpriority="high">
         </div>
         <div class="gallery-thumbs-wrap"><div class="gallery-thumbs" id="galleryThumbs"></div></div>
       </div>
@@ -1235,10 +1236,10 @@
              data-num-photos="40"
            data-target-w="1102"
            data-target-h="1654"
-           data-stamp-frame-src="assets/img/estampilla.png"
-           data-album-src="assets/img/album-decor.png"
-           data-decor-top-src="assets/img/decor-estampillas.png"
-           data-decor-signature-src="assets/img/decor-firma.png">
+           data-stamp-frame-src="assets/img/estampilla.webp"
+           data-album-src="assets/img/album-decor.webp"
+           data-decor-top-src="assets/img/decor-estampillas.webp"
+           data-decor-signature-src="assets/img/decor-firma.webp">
 
         <div class="album-progress-bar">
           <span data-seg="1"></span><span data-seg="2"></span><span data-seg="3"></span>
@@ -1526,7 +1527,7 @@
       </div>
       <div class="reviews-grid">
         <figure class="review-card">
-          <img class="review-photo" src="https://memoria-fotos-r2.memoriamensajera.workers.dev/fijo/resenas/248a9f4f-2bc6-4393-b7ed-d8cff5d804b5.webp" alt="Álbum de fotos personalizado de Gabriela" width="900" height="1600" loading="lazy">
+          <img class="review-photo" src="assets/img/w/Gabriela-800.webp" srcset="assets/img/w/Gabriela-480.webp 480w, assets/img/w/Gabriela-800.webp 800w, assets/img/w/Gabriela-1080.webp 900w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Gabriela" width="900" height="1600" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Gabriela <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">17/12/2026</p>
@@ -1535,7 +1536,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/Paulina.webp" alt="Álbum de fotos personalizado de Paulina" width="900" height="1600" loading="lazy">
+          <img class="review-photo" src="assets/img/w/Paulina-800.webp" srcset="assets/img/w/Paulina-480.webp 480w, assets/img/w/Paulina-800.webp 800w, assets/img/w/Paulina-1080.webp 900w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Paulina" width="900" height="1600" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Paulina <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">11/12/2026</p>
@@ -1544,7 +1545,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/Soledad.webp" alt="Álbum de fotos personalizado de Soledad" width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/Soledad-800.webp" srcset="assets/img/w/Soledad-480.webp 480w, assets/img/w/Soledad-800.webp 800w, assets/img/w/Soledad-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Soledad" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Soledad <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">05/12/2026</p>
@@ -1553,7 +1554,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/Katita.webp" alt="Álbum de fotos personalizado de Katita" width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/Katita-800.webp" srcset="assets/img/w/Katita-480.webp 480w, assets/img/w/Katita-800.webp 800w, assets/img/w/Katita-1080.webp 1056w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Katita" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Katita <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">04/12/2026</p>
@@ -1562,7 +1563,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/Lorena.webp" alt="Álbum de fotos personalizado de Lorena" width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/Lorena-800.webp" srcset="assets/img/w/Lorena-480.webp 480w, assets/img/w/Lorena-800.webp 800w, assets/img/w/Lorena-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Lorena" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Lorena <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">03/12/2026</p>
@@ -1571,7 +1572,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/review1.webp" alt="Álbum de fotos personalizado de Camila" width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/review1-800.webp" srcset="assets/img/w/review1-480.webp 480w, assets/img/w/review1-800.webp 800w, assets/img/w/review1-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Camila" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Camila <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">12/11/2026</p>
@@ -1580,7 +1581,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/review2.webp" alt="Álbum de fotos personalizado de Matías S." width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/review2-800.webp" srcset="assets/img/w/review2-480.webp 480w, assets/img/w/review2-800.webp 800w, assets/img/w/review2-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Matías S." width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Matías S. <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">03/11/2026</p>
@@ -1589,7 +1590,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/review3.webp" alt="Álbum de fotos personalizado de Felipe M." width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/review3-800.webp" srcset="assets/img/w/review3-480.webp 480w, assets/img/w/review3-800.webp 800w, assets/img/w/review3-1080.webp 982w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Felipe M." width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Felipe M. <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">28/10/2026</p>
@@ -1598,7 +1599,7 @@
           </figcaption>
         </figure>
         <figure class="review-card">
-          <img class="review-photo" src="assets/img/review4.webp" alt="Álbum de fotos personalizado de Javier" width="900" height="1125" loading="lazy">
+          <img class="review-photo" src="assets/img/w/review4-800.webp" srcset="assets/img/w/review4-480.webp 480w, assets/img/w/review4-800.webp 800w, assets/img/w/review4-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Javier" width="900" height="1125" loading="lazy">
           <figcaption class="review-body">
             <p class="review-name">Javier <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
             <p class="review-date">15/10/2026</p>
@@ -1965,7 +1966,7 @@
     <button type="button" class="mm-pop-x" id="mmPopX" aria-label="Cerrar">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="mm-pop-img" style="background-image:url('assets/img/album-1.webp?v=2')"></div>
+    <div class="mm-pop-img" style="background-image:url('assets/img/w/album-1-800.webp')"></div>
     <div class="mm-pop-badge" aria-hidden="true">
       <svg class="mm-pop-star" viewBox="0 0 100 100"><polygon points="50.0,1.0 58.0,9.8 68.8,4.7 72.8,15.9 84.6,15.4 84.1,27.2 95.3,31.2 90.2,42.0 99.0,50.0 90.2,58.0 95.3,68.8 84.1,72.8 84.6,84.6 72.8,84.1 68.8,95.3 58.0,90.2 50.0,99.0 42.0,90.2 31.2,95.3 27.2,84.1 15.4,84.6 15.9,72.8 4.7,68.8 9.8,58.0 1.0,50.0 9.8,42.0 4.7,31.2 15.9,27.2 15.4,15.4 27.2,15.9 31.2,4.7 42.0,9.8"/></svg>
       <span class="mm-pop-badge-txt"><b>10%</b><i>DESCUENTO</i></span>
@@ -3946,6 +3947,9 @@
   /* ---------------------- catálogo ---------------------- */
   // Miniatura liviana (160×160) de una foto del producto: assets/img/mini/<mismo nombre>.
   const mini = (src) => String(src).replace('assets/img/', 'assets/img/mini/');
+  // versiones livianas (480/800/1080 px en assets/img/w/): el navegador baja la que calza con la pantalla
+  const srcsetDe = (src) => { const m = /^assets\/img\/([A-Za-z0-9-]+)\.webp/.exec(String(src));
+    return m ? [480, 800, 1080].map((w) => 'assets/img/w/' + m[1] + '-' + w + '.webp ' + w + 'w').join(', ') : ''; };
   const PRODUCTO = {
     precios: { 1: 11890, 2: 23780, 3: 29990, 4: 36990, 5: 42990 }, // precio del álbum según sus copias
     precioAntes: 13990,                     // precio normal de 1 copia (tachado)
@@ -3959,8 +3963,8 @@
       // imagen: foto de esa tapa; aparece primera en la galería solo cuando eligen ese color
       { nombre: 'Celeste cielo', hex: '#AEE0F9' },
       // fondo: tapa que se ve en el último paso del armado (sin fondo = la celeste de siempre)
-      { nombre: 'Rosado pastel', hex: '#F4C0D1', imagen: 'assets/img/album-rosado.webp', fondo: 'assets/img/album-decor-rosado.png' },
-      { nombre: 'Menta primavera', hex: '#A8DDB9', imagen: 'assets/img/album-menta.webp', fondo: 'assets/img/album-decor-menta.png' },
+      { nombre: 'Rosado pastel', hex: '#F4C0D1', imagen: 'assets/img/album-rosado.webp', fondo: 'assets/img/album-decor-rosado.webp' },
+      { nombre: 'Menta primavera', hex: '#A8DDB9', imagen: 'assets/img/album-menta.webp', fondo: 'assets/img/album-decor-menta.webp' },
     ],
     maxAlbumes: 3,
     maxCarpetas: 9, // carpetas album-N por carrito en el servidor (igual que el Worker)
@@ -4140,6 +4144,7 @@
     function mostrar(i) {
       const n = lista.length;
       actual = (i + n) % n;
+      principal.srcset = srcsetDe(lista[actual]);
       principal.src = lista[actual];
       const bs = miniaturas.querySelectorAll('button');
       bs.forEach((b, k) => b.classList.toggle('is-active', k === actual));
