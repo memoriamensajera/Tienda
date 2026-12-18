@@ -914,22 +914,22 @@
   .packs-albumes{margin:0;}
   .packs-albumes .pack{display:flex;flex-direction:column;padding:0;background:#EAF4FC;border-color:transparent;}
   .packs-albumes .pack.is-on{background:#fff;border-color:var(--blue-deep);}
-  .packs-albumes .pack:not(.is-on) .pack-cara{opacity:.72;}
+  .packs-albumes .pack:not(.is-on) .pack-cara{opacity:.88;}
   .packs-albumes .pack:disabled{opacity:.45;cursor:not-allowed;}
   .pack-cara{flex:1;display:block;padding:18px 4px 12px;border-radius:10.5px;}
   .pack-ico{display:block;margin:0 auto 8px;}
   .pack-ico svg{display:block;width:64px;height:40px;margin:0 auto;}
   /* "Más vendido": rectángulo detrás de la tarjeta que sobresale por arriba */
-  .packs-albumes .pack.is-destacada{margin-top:-18px;border-radius:12px;background:#D6E8F7;background-clip:padding-box;}
+  .packs-albumes .pack.is-destacada{margin-top:-30px;border-radius:12px;background:#D6E8F7;background-clip:padding-box;}
   .packs-albumes .pack.is-destacada.is-on{background:var(--blue-deep);background-clip:border-box;}
-  .pack.is-destacada .pack-cara{background:#EAF4FC;}
+  .pack.is-destacada .pack-cara{background:#EAF4FC;padding-top:30px;} /* sube 12px más: así su contenido queda alineado con las otras */
   .pack.is-destacada.is-on .pack-cara{background:#fff;}
   .pack-top{display:block;height:18px;padding-top:2px;color:#5A7BA8;font-size:11.5px;font-weight:500;line-height:15px;text-align:center;white-space:nowrap;}
   .pack.is-destacada.is-on .pack-top{color:#fff;}
   .pack-ahorro-in{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-size:11px;font-weight:700;}
   .pack-ahorro-in.is-vacio{background:transparent;color:#9a9a9a;font-weight:500;}
-  .sel-panel{margin:34px 0 10px;padding:30px 12px 14px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;}
-  .packs-nota{margin:12px 0 0;color:var(--blue-deep);font-size:12.5px;font-weight:600;line-height:1.4;text-align:center;}
+  .sel-panel{margin:52px 0 10px;padding:12px 10px 12px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;}
+  .packs-nota{margin:10px 0 0;color:#26407f;font-size:13.5px;font-weight:600;line-height:1.4;text-align:center;}
   .album-wizard .album-btn-otro.is-principal{height:50px;margin:16px auto 0;background:#fff;color:var(--blue-text);font:700 16px/50px 'Inter',sans-serif;}
   .album-wizard .album-btn-otro.is-principal:hover{background:#f1f6ff;}
   .album-wizard .album-btn-otro.is-principal + .album-final-actions{margin-top:10px;}
@@ -975,25 +975,32 @@
   .product-stars-simple b{letter-spacing:0;color:#F2B01E;font-size:15px;}
   .product-stars-simple strong{font-weight:700;color:var(--ink);}
   .product-stars-simple span{font-weight:600;color:#a3a3a3;}
-  .product-info .product-title{margin-bottom:10px;font-size:clamp(34px,3.6vw,46px);line-height:1;text-wrap:balance;}
+  .product-info .product-title{margin-bottom:10px;font-size:clamp(38px,4vw,52px);line-height:1;text-wrap:balance;}
   .product-sub{margin:0 0 34px;font-size:12.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6a6a6a;}
   .price-final{font-size:30px;line-height:1;}
   .product-info .price-row{margin-bottom:6px;row-gap:10px;}
-  .price-nota{margin:2px 0 0;font-size:12.5px;font-weight:500;color:rgba(59,98,196,.6);}
   @media (max-width:860px){
-    .product-info .product-title{font-size:38px;line-height:1.02;margin-bottom:14px;}
+    .product-info .product-title{font-size:43px;line-height:1.02;margin-bottom:14px;}
     .product-top{margin-bottom:20px;}
     .product-sub{margin-bottom:38px;}
-    .price-nota{margin-top:6px;}
-    .sel-panel{margin-top:38px;}
+    .sel-panel{margin-top:56px;}
   }
   @media (max-width:520px){
     .product-top{gap:8px;}
+    .packs-nota{font-size:12.5px;}
     .product-top .product-stars{font-size:11.5px;gap:4px;}
     .product-top .product-stars b{font-size:13px;}
     .product-sub{font-size:11.5px;letter-spacing:.02em;}
   }
-  @media (max-width:375px){.product-info .product-title{font-size:34px;}}
+  @media (max-width:375px){.product-info .product-title{font-size:39px;}}
+  .albs-copias-tip{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:6px;padding:8px 12px;border-radius:9px;background:#F5FAFE;color:var(--blue-deep);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .albs-copias-tip:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  /* estrella "15% OFF" sobre la esquina del precio */
+  .price-final-wrap{position:relative;display:inline-block;margin-right:15px;}
+  .price-estrella{position:absolute;top:-14px;right:-29px;width:36px;height:36px;transform:rotate(12deg);pointer-events:none;}
+  .price-estrella svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--pink);}
+  .price-estrella b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1;}
+  .price-badge{display:none;}
 </style>
 </head>
 <body>
@@ -1170,11 +1177,10 @@
         <p class="product-sub"><span id="subFotos">Tus 40 fotos</span> · Portada personalizada · <span style="white-space:nowrap">Formato 10x15 cm</span></p>
 
         <div class="price-row">
-          <span class="price-final" id="priceFinal">$11.890</span>
+          <span class="price-final-wrap"><span class="price-final" id="priceFinal">$11.890</span><span class="price-estrella" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,0.0 58.9,11.0 71.7,5.0 74.9,18.7 89.1,18.8 86.0,32.6 98.7,38.9 90.0,50.0 98.7,61.1 86.0,67.4 89.1,81.2 74.9,81.3 71.7,95.0 58.9,89.0 50.0,100.0 41.1,89.0 28.3,95.0 25.1,81.3 10.9,81.2 14.0,67.4 1.3,61.1 10.0,50.0 1.3,38.9 14.0,32.6 10.9,18.8 25.1,18.7 28.3,5.0 41.1,11.0"/></svg><b>15%<br>OFF</b></span></span>
           <span class="price-prev" id="pricePrev">$13.990</span>
           <span class="price-badges"><span class="price-badge" id="priceBadge">15% OFF</span><span class="price-badge-pack" id="pricePackBadge" hidden></span></span>
         </div>
-        <p class="price-nota" id="precioNota">Precio por 1 álbum</p>
 
         <div class="sel-panel">
           <div class="packs packs-albumes" id="packs" role="group" aria-label="Cuántos álbumes distintos vas a armar"></div>
@@ -4224,10 +4230,10 @@
     animarMonto($('pricePrev'), PRODUCTO.precioAntes * n + extras, animar);
     const ahorro = n > 1 ? ahorroAlbumes(n) : 0;
     $('subFotos').textContent = 'Tus ' + (40 * n) + ' fotos';
-    $('precioNota').textContent = n > 1 ? 'Precio por ' + n + ' álbumes distintos, 1 copia de cada uno' : 'Precio por 1 álbum';
-    $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos personalizadas cada uno' : 'Álbum de 40 Fotos personalizadas';
-    $('pricePackBadge').hidden = !ahorro;
-    $('pricePackBadge').textContent = ahorro + '% OFF extra';
+    $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos' : 'Álbum de 40 Fotos personalizadas';
+    // Pastilla verde: cuánto se ahorra en pesos (precio tachado menos precio final).
+    $('pricePackBadge').hidden = false;
+    $('pricePackBadge').textContent = 'Ahorras ' + formatCLP(PRODUCTO.precioAntes * n - precioAlbumes(n));
   }
 
   /* ---------- cuántos álbumes distintos (1, 2 o 3) ----------
@@ -4875,7 +4881,9 @@
     box.innerHTML = undos +
       '<button type="button" class="albs-head" data-accion="abrir" aria-expanded="' + listaAbierta + '"><span class="albs-title">' + (lista.length === 1 ? 'Tu álbum' : 'Tus álbumes') + '</span>' +
       '<span class="albs-minis">' + (listaAbierta ? '' : minis) + '</span><span class="albs-chev">' + ICO.chev + '</span></button>' +
-      '<div class="albs-body"' + (listaAbierta ? '' : ' hidden') + '>' + filas + otro + '</div>';
+      '<div class="albs-body"' + (listaAbierta ? '' : ' hidden') + '>' + filas + otro + '</div>' +
+      (listaAbierta || copiasTotales() > lista.length ? '' :
+        '<button type="button" class="albs-copias-tip" data-accion="abrir">¿Copias para regalar? Desde 3, ' + ahorroPack(3) + '% extra <span aria-hidden="true">&rarr;</span></button>');
     box.classList.toggle('is-open', listaAbierta);
     box.hidden = false;
   }
