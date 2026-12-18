@@ -4268,7 +4268,7 @@
   function urlConMeta(n) {
     try {
       const u = new URL(location.href);
-      if (n > 1) u.searchParams.set('albumes', n); else u.searchParams.delete('albumes');
+      u.searchParams.set('albumes', n); // siempre: ?albumes=1, 2 o 3
       history.replaceState(history.state, '', u.pathname + u.search + u.hash);
     } catch (e) {}
   }
