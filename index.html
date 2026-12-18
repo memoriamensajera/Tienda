@@ -908,6 +908,92 @@
   .wsp-texto{position:absolute;left:48px;top:50%;padding:8px 13px;border:1px solid #BFE0CA;border-radius:99px;background:#E3F3E8;color:#276B43;font:600 13px 'Inter',sans-serif;white-space:nowrap;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .2s;}
   .wsp-chip:hover .wsp-texto,.wsp-chip:focus-visible .wsp-texto{opacity:1;}
   .mm-pop-chip:not([hidden]) ~ .wsp-chip{bottom:58px;}
+
+  /* ===== álbumes distintos (packs), copias en el pago ===== */
+  /* selector de cantidad: la elegida en blanco con borde azul; las otras celestes y sin borde */
+  .packs-albumes{margin:0;}
+  .packs-albumes .pack{display:flex;flex-direction:column;padding:0;background:#EAF4FC;border-color:transparent;}
+  .packs-albumes .pack.is-on{background:#fff;border-color:var(--blue-deep);}
+  .packs-albumes .pack:not(.is-on) .pack-cara{opacity:.72;}
+  .packs-albumes .pack:disabled{opacity:.45;cursor:not-allowed;}
+  .pack-cara{flex:1;display:block;padding:18px 4px 12px;border-radius:10.5px;}
+  .pack-ico{display:block;margin:0 auto 8px;}
+  .pack-ico svg{display:block;width:64px;height:40px;margin:0 auto;}
+  /* "Más vendido": rectángulo detrás de la tarjeta que sobresale por arriba */
+  .packs-albumes .pack.is-destacada{margin-top:-18px;border-radius:12px;background:#D6E8F7;background-clip:padding-box;}
+  .packs-albumes .pack.is-destacada.is-on{background:var(--blue-deep);background-clip:border-box;}
+  .pack.is-destacada .pack-cara{background:#EAF4FC;}
+  .pack.is-destacada.is-on .pack-cara{background:#fff;}
+  .pack-top{display:block;height:18px;padding-top:2px;color:#5A7BA8;font-size:11.5px;font-weight:500;line-height:15px;text-align:center;white-space:nowrap;}
+  .pack.is-destacada.is-on .pack-top{color:#fff;}
+  .pack-ahorro-in{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-size:11px;font-weight:700;}
+  .pack-ahorro-in.is-vacio{background:transparent;color:#9a9a9a;font-weight:500;}
+  .sel-panel{margin:34px 0 10px;padding:30px 12px 14px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;}
+  .packs-nota{margin:12px 0 0;color:var(--blue-deep);font-size:12.5px;font-weight:600;line-height:1.4;text-align:center;}
+  .album-wizard .album-btn-otro.is-principal{height:50px;margin:16px auto 0;background:#fff;color:var(--blue-text);font:700 16px/50px 'Inter',sans-serif;}
+  .album-wizard .album-btn-otro.is-principal:hover{background:#f1f6ff;}
+  .album-wizard .album-btn-otro.is-principal + .album-final-actions{margin-top:10px;}
+  .album-wizard .album-btn-buy.is-secundario{background:transparent;border:1px solid #fff;color:#fff;font-weight:600;font-size:15px;}
+  .alb-copias{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:#4a4a4a;}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .stepper button{all:unset;cursor:pointer;width:34px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--blue-deep);}
+  .stepper button:disabled{color:#c6cbd6;cursor:not-allowed;}
+  .stepper button:focus-visible{outline:2px solid var(--blue-deep);outline-offset:-2px;border-radius:8px;}
+  .stepper b{min-width:26px;text-align:center;font-size:14px;}
+  .alb-copias-nota{margin-top:6px;font-size:12px;color:#6b6b6b;}
+  .alb-copias-nota.is-ok{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-weight:700;}
+  .album-wizard [data-empty-state]{width:100%;}
+  .album-wizard .album-select-btn{margin:0 auto;}
+  .albs-ficha{margin:0 0 6px;}
+  @media (max-width:420px){#regaloMiniPill{display:none !important;}}
+  #regaloPill,#regaloMiniPill{background:rgb(218 239 255);color:#26407f;}
+  .albs-ficha .albs-head{cursor:default;}
+  .albs-ficha-cuenta{flex:1;text-align:right;font-size:12.5px;font-weight:600;color:var(--success);}
+  .alb-ok{margin-left:6px;font-size:12px;font-weight:700;color:var(--success);}
+  .alb-thumb-vacio{flex:none;width:46px;height:62px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #c7d8e6;border-radius:4px;background:#F5FAFE;color:#9fb4c6;font:700 15px 'Inter',sans-serif;}
+  .alb-row.is-pendiente .alb-name,.alb-row.is-pendiente .alb-desc{color:#9a9a9a;}
+  .album-wizard .album-title.album-tapa-titulo{margin:0 0 26px;font-size:clamp(34px,10vw,50px);}
+  .album-tapa-opciones{display:flex;justify-content:center;gap:12px;}
+  .album-tapa-op{all:unset;box-sizing:border-box;cursor:pointer;width:92px;padding:12px 6px 10px;border:1.5px solid #DDE9F5;border-radius:12px;background:#fff;text-align:center;font:600 12.5px/1.25 'Inter',sans-serif;color:var(--blue-text);}
+  .album-tapa-op:hover{border-color:var(--blue-text);}
+  .album-tapa-op:focus-visible{outline:2px solid var(--blue-text);outline-offset:2px;}
+  .album-tapa-op svg{display:block;width:46px;height:64px;margin:0 auto 8px;}
+  .album-tapa-cambiar{all:unset;display:block;margin:10px auto 0;font-size:12.5px;color:#6b6b6b;cursor:pointer;text-align:center;}
+  .album-tapa-cambiar u{color:var(--blue-text);}
+  .album-tapa-cambiar i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .alb-dot{display:inline-block;width:10px;height:10px;margin:0 5px 0 1px;border-radius:50%;vertical-align:-1px;box-shadow:0 0 0 1px rgba(36,36,36,.18);}
+  .alb-acciones{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .alb-link{all:unset;max-width:96px;font-size:11.5px;line-height:1.3;text-align:right;color:var(--blue-deep);text-decoration:underline;cursor:pointer;}
+  .alb-link:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:3px;}
+  .album-volver{all:unset;display:block;margin:18px auto 0;font-size:13px;font-weight:600;color:var(--blue-text);cursor:pointer;text-align:center;}
+  .album-volver:focus-visible{outline:2px solid var(--blue-text);outline-offset:3px;border-radius:4px;}
+  .albs-undo-ficha{margin:8px 0 2px;}
+  /* encabezado del producto: reseñas, título, detalle y precio */
+  .product-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;row-gap:4px;margin:-6px 0 24px;}
+  .product-top .product-stars{margin:0;white-space:nowrap;}
+  .product-stars-simple{gap:6px;color:#4a4a4a;}
+  .product-stars-simple b{letter-spacing:0;color:#F2B01E;font-size:15px;}
+  .product-stars-simple strong{font-weight:700;color:var(--ink);}
+  .product-stars-simple span{font-weight:600;color:#a3a3a3;}
+  .product-info .product-title{margin-bottom:10px;font-size:clamp(34px,3.6vw,46px);line-height:1;text-wrap:balance;}
+  .product-sub{margin:0 0 34px;font-size:12.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6a6a6a;}
+  .price-final{font-size:30px;line-height:1;}
+  .product-info .price-row{margin-bottom:6px;row-gap:10px;}
+  .price-nota{margin:2px 0 0;font-size:12.5px;font-weight:500;color:rgba(59,98,196,.6);}
+  @media (max-width:860px){
+    .product-info .product-title{font-size:38px;line-height:1.02;margin-bottom:14px;}
+    .product-top{margin-bottom:20px;}
+    .product-sub{margin-bottom:38px;}
+    .price-nota{margin-top:6px;}
+    .sel-panel{margin-top:38px;}
+  }
+  @media (max-width:520px){
+    .product-top{gap:8px;}
+    .product-top .product-stars{font-size:11.5px;gap:4px;}
+    .product-top .product-stars b{font-size:13px;}
+    .product-sub{font-size:11.5px;letter-spacing:.02em;}
+  }
+  @media (max-width:375px){.product-info .product-title{font-size:34px;}}
 </style>
 </head>
 <body>
@@ -1077,19 +1163,23 @@
       </div>
 
       <div class="product-info">
-        <p class="product-stars" id="productStars"><b aria-hidden="true">★★★★★</b><span id="productStarsTxt">4,9 · 38 reseñas</span></p>
-        <h1 class="product-title">Álbum de 40 Fotos + Portada Personalizada</h1>
+        <div class="product-top">
+          <p class="product-stars product-stars-simple" id="productStars"><b aria-hidden="true">★</b><strong>4,9</strong><span id="productStarsTxt">· 38 reseñas</span></p>
+        </div>
+        <h1 class="product-title"><span class="product-title-txt" id="productTitle">Álbum de 40 Fotos personalizadas</span></h1>
+        <p class="product-sub"><span id="subFotos">Tus 40 fotos</span> · Portada personalizada · <span style="white-space:nowrap">Formato 10x15 cm</span></p>
 
         <div class="price-row">
           <span class="price-final" id="priceFinal">$11.890</span>
           <span class="price-prev" id="pricePrev">$13.990</span>
           <span class="price-badges"><span class="price-badge" id="priceBadge">15% OFF</span><span class="price-badge-pack" id="pricePackBadge" hidden></span></span>
         </div>
+        <p class="price-nota" id="precioNota">Precio por 1 álbum</p>
 
-        <p class="option-label">Copias del mismo álbum</p>
-        <div class="packs" id="packs" role="group" aria-label="Copias del mismo álbum"></div>
-        <p class="option-label">Color de tapa: <span id="colorName">Celeste</span></p>
-        <div class="colors" id="colors" role="group" aria-label="Color de tapa"></div>
+        <div class="sel-panel">
+          <div class="packs packs-albumes" id="packs" role="group" aria-label="Cuántos álbumes distintos vas a armar"></div>
+          <p class="packs-nota">Cada álbum con sus propias 40 fotos y su portada.</p>
+        </div>
 
         <div class="extras">
           <div class="carta-box" id="regaloBox">
@@ -1125,39 +1215,9 @@
           </div>
         </div>
 
-        <div class="ship-note">
-          <span class="ship-note-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 6.5A1.5 1.5 0 0 1 3 5h10.5A1.5 1.5 0 0 1 15 6.5V9h3.7a1.5 1.5 0 0 1 1.2.6l2.5 3.3c.2.27.1.4.1.8V17a1 1 0 0 1-1 1H1.5z"/><circle cx="7" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg></span>
-          <div class="ship-note-text calc-envio" id="calcEnvio">
-            <p>Tu álbum estará listo de <strong>1 a 2 días hábiles</strong>.</p>
-            <p class="calc-envio-frase">
-              <label for="calcEnvioRegion">El envío a</label>
-              <span class="calc-envio-select"><select id="calcEnvioRegion">
-              <option value="" selected disabled>elige tu región</option>
-              <option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option>
-              <option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option>
-              <option>Metropolitana de Santiago</option><option value="Libertador General Bernardo O'Higgins">O'Higgins</option>
-              <option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option>
-              <option>Los Ríos</option><option>Los Lagos</option><option>Aysén</option>
-              <option value="Magallanes y de la Antártica Chilena">Magallanes</option>
-            </select></span>
-              <span class="calc-envio-result" id="calcEnvioResult" aria-live="polite">cuesta:</span>
-            </p>
-          </div>
-        </div>
-
-        <details class="spec">
-          <summary>Ficha técnica</summary>
-          <div class="spec-body">
-            <ul>
-              <li>Dimensiones: 10 × 15 cm</li>
-              <li>Papel fotográfico glossy de alta resolución de 115g/m²</li>
-              <li>40 fotos + portada personalizada</li>
-              <li>Páginas de polipropileno de encuadernación térmica</li>
-              <li>Portada troquelada de opalina texturada de 220 g/m²</li>
-              <li>Envío a todo Chile</li>
-            </ul>
-          </div>
-        </details>
+        <div class="albs albs-ficha" id="albsFicha" hidden></div>
+        <p class="option-label"><b id="colorPrefijo" style="font-weight:inherit">Color de tapa</b>: <span id="colorName">Celeste</span></p>
+        <div class="colors" id="colors" role="group" aria-label="Color de tapa"></div>
 
         <div class="album-wizard-heading">
           <p class="album-wizard-kicker">Arma tu álbum</p>
@@ -1218,9 +1278,17 @@
           <div class="album-upload-card album-is-empty">
             <div data-empty-state>
               <span class="album-chip" id="albumChip" hidden></span>
+              <div class="album-tapa" id="albumTapa" hidden>
+                <p class="album-title album-tapa-titulo" id="albumTapaTitulo">Elige La Tapa</p>
+                <div class="album-tapa-opciones" id="albumTapaOpciones" role="group" aria-label="Color de la tapa"></div>
+              </div>
+              <div id="albumSubir">
               <p class="album-title">Sube Tus<br>40 Fotos</p>
               <p class="album-hint" style="margin-bottom:14px;">Arrastra o selecciona tus fotos</p>
               <label class="album-select-btn">Seleccionar fotos<input type="file" data-file-input accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple></label>
+              <button type="button" class="album-tapa-cambiar" id="albumTapaCambiar" hidden></button>
+              </div>
+              <button type="button" class="album-volver" id="albumVolver" hidden></button>
             </div>
 
             <div data-filled-state class="album-filled-state" style="display:none;">
@@ -1292,7 +1360,7 @@
         <!-- PASO 3: listo para comprar -->
         <section class="album-panel" data-panel="3">
           <p class="album-final-title" id="albumFinalTitle">Tu Álbum<br>Está Listo</p>
-          <p class="album-eyebrow">Ahora solo te falta completar tus datos y pagar</p>
+          <p class="album-eyebrow" id="albumFinalEyebrow">Ahora solo te falta completar tus datos y pagar</p>
           <div class="album-stage">
             <div class="album-group">
               <img class="album-decor-stamps" data-decor-top src="" alt="">
@@ -1311,7 +1379,7 @@
                 <circle cx="20" cy="21" r="1"></circle>
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
               </svg>
-              Comprar ahora
+              <span id="albumBuyTxt">Comprar ahora</span>
             </button>
           </div>
           <button type="button" class="album-btn-otro" id="albumOtro"><span class="t-largo">Agregar al carrito y hacer otro álbum</span><span class="t-corto">Hacer otro álbum</span></button>
@@ -1336,6 +1404,41 @@
           </div>
         </div>
         </div>
+
+        <div class="ship-note">
+          <span class="ship-note-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.5 6.5A1.5 1.5 0 0 1 3 5h10.5A1.5 1.5 0 0 1 15 6.5V9h3.7a1.5 1.5 0 0 1 1.2.6l2.5 3.3c.2.27.1.4.1.8V17a1 1 0 0 1-1 1H1.5z"/><circle cx="7" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg></span>
+          <div class="ship-note-text calc-envio" id="calcEnvio">
+            <p>Tu álbum estará listo de <strong>1 a 2 días hábiles</strong>.</p>
+            <p class="calc-envio-frase">
+              <label for="calcEnvioRegion">El envío a</label>
+              <span class="calc-envio-select"><select id="calcEnvioRegion">
+              <option value="" selected disabled>elige tu región</option>
+              <option>Arica y Parinacota</option><option>Tarapacá</option><option>Antofagasta</option>
+              <option>Atacama</option><option>Coquimbo</option><option>Valparaíso</option>
+              <option>Metropolitana de Santiago</option><option value="Libertador General Bernardo O'Higgins">O'Higgins</option>
+              <option>Maule</option><option>Ñuble</option><option>Biobío</option><option>La Araucanía</option>
+              <option>Los Ríos</option><option>Los Lagos</option><option>Aysén</option>
+              <option value="Magallanes y de la Antártica Chilena">Magallanes</option>
+            </select></span>
+              <span class="calc-envio-result" id="calcEnvioResult" aria-live="polite">cuesta:</span>
+            </p>
+          </div>
+        </div>
+
+        <details class="spec">
+          <summary>Ficha técnica</summary>
+          <div class="spec-body">
+            <ul>
+              <li>Dimensiones: 10 × 15 cm</li>
+              <li>Papel fotográfico glossy de alta resolución de 115g/m²</li>
+              <li>40 fotos + portada personalizada</li>
+              <li>Páginas de polipropileno de encuadernación térmica</li>
+              <li>Portada troquelada de opalina texturada de 220 g/m²</li>
+              <li>Envío a todo Chile</li>
+            </ul>
+          </div>
+        </details>
+
       </div>
     </div>
 
@@ -3840,8 +3943,11 @@
   const PRODUCTO = {
     precios: { 1: 11890, 2: 23780, 3: 29990, 4: 36990, 5: 42990 }, // precio del álbum según sus copias
     precioAntes: 13990,                     // precio normal de 1 copia (tachado)
+    albumes: { 1: 11890, 2: 19900, 3: 26800 }, // precio según cuántos álbumes DISTINTOS (1 copia cada uno)
+    masPedido: 2,                           // opción marcada como "Más pedido"
+    copiasMax: 5,                           // copias del mismo álbum (se eligen en el pago)
+    regaloPedido: 1500,                     // papel de regalo: uno para todo el pedido
     packs: [1, 3, 5],                       // copias que se pueden elegir
-    regalo: { 1: 1500, 3: 3000, 5: 5000 },  // papel de regalo según las copias del álbum
     carta: 1500,                            // una carta por álbum (solo álbumes de 1 copia)
     colores: [
       // imagen: foto de esa tapa; aparece primera en la galería solo cuando eligen ese color
@@ -3862,8 +3968,12 @@
     ],
   };
   const precioPack = (copias) => PRODUCTO.precios[copias] || PRODUCTO.precios[1] * copias;
-  const precioRegalo = (copias) => PRODUCTO.regalo[copias] || 1000 * copias;
   const ahorroPack = (copias) => Math.round((1 - precioPack(copias) / (precioPack(1) * copias)) * 100);
+  const precioAlbumes = (n) => PRODUCTO.albumes[n] || PRODUCTO.albumes[1] * n;
+  const ahorroAlbumes = (n) => Math.round((1 - precioAlbumes(n) / (precioAlbumes(1) * n)) * 100);
+  // Copias extra de un álbum: lo que suma pasar de 1 copia a "copias" (mismos precios de hoy).
+  const extraCopias = (copias) => precioPack(copias) - precioPack(1);
+  const copiasValidas = (c) => Math.max(1, Math.min(PRODUCTO.copiasMax, Math.round(Number(c)) || 1));
 
   const formatCLP = (n) => '$' + Math.round(n).toLocaleString('es-CL');
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3883,9 +3993,13 @@
 
   const pedido = {
     guardados: [],          // álbumes ya agregados al carrito
-    actual: nuevoAlbum(1, 1), // el que se arma en la página
+    actual: Object.assign(nuevoAlbum(1, 1), { pedirColor: true }), // el que se arma en la página
     actualEnPedido: true,   // false = se está pagando solo con los guardados
     papelera: [],           // álbumes quitados que se pueden recuperar (máx. 3)
+    meta: 2,                // cuántos álbumes distintos eligió arriba (1 a 3); parte en 2
+    enEspera: null,         // álbum a medio armar que queda en pausa mientras se edita otro
+    regalo: false,          // papel de regalo: uno para todo el pedido
+    carta: null,            // carta: una para todo el pedido
   };
   const pago = {
     comprobanteFile: null,
@@ -3907,21 +4021,21 @@
   const copiasTotales = () => albumesEnPedido().reduce((s, a) => s + a.copias, 0);
   // Precio del papel de regalo en los selectores: tachado y GRATIS si hay cupón de papel de regalo.
   const regaloGratisPorCupon = () => pago.cupones.some((c) => c.tipo === 'Papel de regalo');
-  function pintarPrecioRegalo(el, copias) {
-    const precio = '+ ' + formatCLP(precioRegalo(copias));
+  function pintarPrecioRegalo(el) {
+    const precio = '+ ' + formatCLP(PRODUCTO.regaloPedido);
     if (regaloGratisPorCupon()) el.innerHTML = '<s class="precio-tachado">' + precio + '</s> <span class="gratis-tag">GRATIS</span>';
     else el.textContent = precio;
   }
-  const montoRegaloAlbum = (a) => (a.regalo ? precioRegalo(a.copias) : 0);
-  const montoCartaAlbum = (a) => (a.carta && a.copias === 1 ? PRODUCTO.carta : 0);
-  const totalAlbum = (a) => precioPack(a.copias) + montoRegaloAlbum(a) + montoCartaAlbum(a);
+  // Papel de regalo y carta: uno para todo el pedido (todos los álbumes juntos).
+  const hayAlbumes = () => albumesEnPedido().length > 0;
+  const montoRegalos = () => (pedido.regalo && hayAlbumes() ? PRODUCTO.regaloPedido : 0);
+  const montoCartas = () => (pedido.carta && hayAlbumes() ? PRODUCTO.carta : 0);
+  const numCartas = () => (montoCartas() ? 1 : 0);
   // Lo que se muestra: con cupón de papel de regalo, el papel no suma.
-  const regaloVisible = (a) => (regaloGratisPorCupon() ? 0 : montoRegaloAlbum(a));
-  const totalAlbumVisible = (a) => precioPack(a.copias) + regaloVisible(a) + montoCartaAlbum(a);
-  const subtotalPedido = () => albumesEnPedido().reduce((s, a) => s + precioPack(a.copias), 0);
-  const montoRegalos = () => albumesEnPedido().reduce((s, a) => s + montoRegaloAlbum(a), 0);
-  const montoCartas = () => albumesEnPedido().reduce((s, a) => s + montoCartaAlbum(a), 0);
-  const numCartas = () => albumesEnPedido().filter((a) => montoCartaAlbum(a)).length;
+  const extrasVisibles = () => (regaloGratisPorCupon() ? 0 : montoRegalos()) + montoCartas();
+  // Álbumes: precio del pack según cuántos álbumes distintos hay, más las copias extra de cada uno.
+  const montoCopiasExtra = () => albumesEnPedido().reduce((s, a) => s + extraCopias(a.copias), 0);
+  const subtotalPedido = () => { const n = albumesEnPedido().length; return n ? precioAlbumes(n) + montoCopiasExtra() : 0; };
   const portadaDe = (a) => (a === pedido.actual ? wiz.portadaVista() : a.portada) || mini(PRODUCTO.imagenes[0]);
   const nombreColor = (a) => PRODUCTO.colores[a.color].nombre.toLowerCase();
 
@@ -3945,11 +4059,9 @@
     for (let c = 1; c <= PRODUCTO.maxCarpetas; c++) if (usadas.indexOf(c) === -1) return c;
     return 1;
   }
-  /* Un álbum de varias copias no lleva carta. */
-  function ajustarCarta(a) { if (a.copias > 1) a.carta = null; }
   /* Una carta activada pero sin mensaje no sirve: se quita (y no se cobra). */
   function quitarCartasVacias() {
-    pedido.guardados.concat([pedido.actual]).forEach((a) => { if (a.carta && !a.carta.mensaje.trim()) a.carta = null; });
+    if (pedido.carta && !pedido.carta.mensaje.trim()) pedido.carta = null;
   }
 
   /* ---------------------- descuento de los cupones ----------------------
@@ -4106,31 +4218,72 @@
   $('priceBadge').textContent = Math.round((1 - precioPack(1) / PRODUCTO.precioAntes) * 100) + '% OFF';
 
   function renderPrecio(animar) {
-    const a = pedido.actual;
-    const extras = regaloVisible(a) + montoCartaAlbum(a);
-    animarMonto($('priceFinal'), precioPack(a.copias) + extras, animar);
-    animarMonto($('pricePrev'), PRODUCTO.precioAntes * a.copias + extras, animar);
-    const ahorro = a.copias > 1 ? ahorroPack(a.copias) : 0;
+    const n = pedido.meta;
+    const extras = extrasVisibles();
+    animarMonto($('priceFinal'), precioAlbumes(n) + extras, animar);
+    animarMonto($('pricePrev'), PRODUCTO.precioAntes * n + extras, animar);
+    const ahorro = n > 1 ? ahorroAlbumes(n) : 0;
+    $('subFotos').textContent = 'Tus ' + (40 * n) + ' fotos';
+    $('precioNota').textContent = n > 1 ? 'Precio por ' + n + ' álbumes distintos, 1 copia de cada uno' : 'Precio por 1 álbum';
+    $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos personalizadas cada uno' : 'Álbum de 40 Fotos personalizadas';
     $('pricePackBadge').hidden = !ahorro;
     $('pricePackBadge').textContent = ahorro + '% OFF extra';
   }
 
-  /* ---------- copias (packs) ---------- */
+  /* ---------- cuántos álbumes distintos (1, 2 o 3) ----------
+     Se elige arriba y guía el armado ("Álbum 1 de 2"). El link lo recuerda: ?albumes=2 */
+  // No se puede elegir menos de los que ya están en el pedido.
+  const minimoMeta = () => Math.max(1, pedido.guardados.length + (paso === '3' || wiz.photos.length ? 1 : 0) + (pedido.enEspera ? 1 : 0));
+  // Ícono: tantos álbumes como la opción, con los colores de las tapas.
+  function iconoAlbumes(n) {
+    const xs = { 1: [21], 2: [11, 31], 3: [3, 21, 39] }[n] || [21];
+    const giro = { 1: [0], 2: [-6, 6], 3: [-8, 0, 8] }[n] || [0];
+    return '<svg viewBox="0 0 64 40" aria-hidden="true">' + xs.map((x, i) =>
+      '<g transform="rotate(' + giro[i] + ' ' + (x + 11) + ' 20)">' +
+      '<rect x="' + x + '" y="4" width="22" height="32" rx="2.5" fill="' + PRODUCTO.colores[i % PRODUCTO.colores.length].hex + '" stroke="#3B62C4" stroke-opacity=".35"/>' +
+      '<rect x="' + (x + 6) + '" y="12" width="10" height="13" rx="1" fill="#fff"/></g>'
+    ).join('') + '</svg>';
+  }
   function renderPacks() {
-    $('packs').innerHTML = PRODUCTO.packs.map((n) =>
-      '<button type="button" class="pack' + (pedido.actual.copias === n ? ' is-on' : '') + '" data-copias="' + n + '" aria-pressed="' + (pedido.actual.copias === n) + '">' +
-      (n > 1 ? '<span class="pack-ahorro">−' + ahorroPack(n) + '%</span>' : '') +
-      '<div class="pack-copias">' + plural(n, 'copia', 'copias') + '</div>' +
-      '<div class="pack-precio">' + formatCLP(precioPack(n)) + '</div></button>'
-    ).join('');
+    const min = minimoMeta();
+    $('packs').innerHTML = Object.keys(PRODUCTO.albumes).map(Number).map((n) => {
+      const on = pedido.meta === n, bloqueado = n < min;
+      return '<button type="button" class="pack' + (on ? ' is-on' : '') + (n === PRODUCTO.masPedido ? ' is-destacada' : '') + '" data-albumes="' + n + '" aria-pressed="' + on + '"' +
+        (bloqueado ? ' disabled title="Ya tienes ' + plural(min, 'álbum', 'álbumes') + ' en tu pedido"' : '') + '>' +
+        (n === PRODUCTO.masPedido ? '<span class="pack-top">Más vendido</span>' : '') +
+        '<span class="pack-cara"><span class="pack-ico">' + iconoAlbumes(n) + '</span>' +
+        '<div class="pack-copias">' + plural(n, 'álbum', 'álbumes') + '</div>' +
+        '<div class="pack-precio">' + formatCLP(precioAlbumes(n)) + '</div>' +
+        (n > 1 ? '<span class="pack-ahorro-in">Ahorras ' + ahorroAlbumes(n) + '%</span>' : '<span class="pack-ahorro-in is-vacio">Precio normal</span>') +
+        '</span></button>';
+    }).join('');
+  }
+  // La dirección cambia con la opción, para poder mandar el link directo (?albumes=2).
+  function urlConMeta(n) {
+    try {
+      const u = new URL(location.href);
+      if (n > 1) u.searchParams.set('albumes', n); else u.searchParams.delete('albumes');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function elegirMeta(n) {
+    if (actualVacio() && n <= pedido.guardados.length) volverAlAnterior();
+    pedido.meta = Math.max(minimoMeta(), Math.min(PRODUCTO.maxAlbumes, n));
+    urlConMeta(pedido.meta);
+    cambio();
   }
   $('packs').addEventListener('click', (e) => {
     const b = e.target.closest('.pack');
-    if (!b) return;
-    pedido.actual.copias = Number(b.dataset.copias);
-    ajustarCarta(pedido.actual);
-    cambio();
+    if (!b || b.disabled) return;
+    elegirMeta(Number(b.dataset.albumes));
   });
+  // Llega por link: ?albumes=2 (o #albumes-2).
+  (function () {
+    let n = 0;
+    try { n = Number(new URLSearchParams(location.search).get('albumes')) || 0; } catch (e) {}
+    if (!n) { const m = /albumes-(\d)/.exec(location.hash); if (m) n = Number(m[1]); }
+    if (n >= 1 && n <= PRODUCTO.maxAlbumes) pedido.meta = n;
+  })();
 
   /* ---------- color de tapa ---------- */
   // La tapa del último paso del armado cambia según el color elegido.
@@ -4150,6 +4303,11 @@
     ).join('');
     galeriaColor(a.color);
     tapaArmado(a.color);
+    // Con 2 o 3 álbumes el color de cada tapa se elige dentro del armador.
+    const varios = Math.max(pedido.meta, pedido.guardados.length + 1 + (pedido.enEspera ? 1 : 0)) > 1;
+    $('colors').hidden = varios;
+    $('colorPrefijo').parentNode.hidden = varios;
+    $('colorPrefijo').textContent = 'Color de tapa';
     $('colorName').innerHTML = esc(PRODUCTO.colores[a.color].nombre) +
       (avisoAgotado !== null ? '<span class="option-note">' + esc(PRODUCTO.colores[avisoAgotado].nombre) + ' agotado por ahora</span>' : '');
   }
@@ -4165,24 +4323,24 @@
     const b = e.target.closest('[data-color]');
     if (!b) return;
     pedido.actual.color = Number(b.dataset.color);
+    pedido.actual.pedirColor = false;
     cambio();
   });
 
   /* ---------- papel de regalo y carta del álbum que se arma ---------- */
   function renderExtras() {
-    const a = pedido.actual;
-    $('regaloBox').classList.toggle('is-on', a.regalo);
-    $('regaloToggle').checked = a.regalo;
-    $('regaloPill').hidden = a.copias === 1;
-    $('regaloPill').textContent = '×' + a.copias;
-    pintarPrecioRegalo($('regaloPrecio'), a.copias);
+    const n = Math.max(pedido.meta, albumesEnPedido().length);
+    $('regaloBox').classList.toggle('is-on', pedido.regalo);
+    $('regaloToggle').checked = pedido.regalo;
+    $('regaloPill').hidden = n === 1;
+    $('regaloPill').textContent = 'los ' + n + ' juntos';
+    pintarPrecioRegalo($('regaloPrecio'));
 
-    $('cartaBox').hidden = a.copias > 1;
-    $('cartaBox').classList.toggle('is-on', !!a.carta);
-    $('cartaToggle').checked = !!a.carta;
-    $('cartaToggle').setAttribute('aria-expanded', String(!!a.carta));
+    $('cartaBox').classList.toggle('is-on', !!pedido.carta);
+    $('cartaToggle').checked = !!pedido.carta;
+    $('cartaToggle').setAttribute('aria-expanded', String(!!pedido.carta));
     $('cartaPrecio').textContent = '+ ' + formatCLP(PRODUCTO.carta);
-    const ct = a.carta;
+    const ct = pedido.carta;
     const lista = !!(ct && ct.guardada && !ct.editando);
     $('cartaEditor').hidden = lista;
     $('cartaLista').hidden = !lista;
@@ -4197,33 +4355,33 @@
   /* Escribe un valor en un campo sin mover el cursor de quien está escribiendo. */
   function ponerValor(el, v) { if (el.value !== v && document.activeElement !== el) el.value = v; }
 
-  $('regaloToggle').addEventListener('change', () => { pedido.actual.regalo = $('regaloToggle').checked; cambio(); });
+  $('regaloToggle').addEventListener('change', () => { pedido.regalo = $('regaloToggle').checked; cambio(); });
   $('cartaToggle').addEventListener('change', () => {
-    pedido.actual.carta = $('cartaToggle').checked ? nuevaCarta() : null;
+    pedido.carta = $('cartaToggle').checked ? nuevaCarta() : null;
     cambio();
-    if (pedido.actual.carta) setTimeout(() => $('cartaMensaje').focus({ preventScroll: true }), 300);
+    if (pedido.carta) setTimeout(() => $('cartaMensaje').focus({ preventScroll: true }), 300);
   });
   $('cartaMensaje').addEventListener('input', () => {
-    const ct = pedido.actual.carta; if (!ct) return;
+    const ct = pedido.carta; if (!ct) return;
     ct.mensaje = $('cartaMensaje').value;
     $('cartaMensajeCount').textContent = ct.mensaje.length + '/400';
     if (ct.mensaje.trim()) $('cartaErr').hidden = true;
     wiz.scheduleSync();
   });
   $('cartaFirma').addEventListener('input', () => {
-    const ct = pedido.actual.carta; if (!ct) return;
+    const ct = pedido.carta; if (!ct) return;
     ct.firma = $('cartaFirma').value;
     $('cartaFirmaCount').textContent = ct.firma.length + '/25';
     wiz.scheduleSync();
   });
   $('cartaGuardar').addEventListener('click', () => {
-    const ct = pedido.actual.carta; if (!ct) return;
+    const ct = pedido.carta; if (!ct) return;
     if (!ct.mensaje.trim()) { $('cartaErr').hidden = false; $('cartaMensaje').focus(); return; }
     ct.guardada = true; ct.editando = false;
     cambio();
   });
   $('cartaLista').addEventListener('click', () => {
-    const ct = pedido.actual.carta; if (!ct) return;
+    const ct = pedido.carta; if (!ct) return;
     ct.editando = true;
     cambio();
     setTimeout(() => $('cartaMensaje').focus({ preventScroll: true }), 50);
@@ -4268,21 +4426,69 @@
      ===================================================================== */
   function renderArmador() {
     const g = pedido.guardados, a = pedido.actual;
-    const saved = $('albumSaved');
-    if (g.length) {
-      saved.innerHTML = g.map((x) => '<img src="' + esc(portadaDe(x)) + '" alt="">').join('') +
-        '<span class="album-saved-txt"><b>' + (g.length === 1 ? 'Álbum ' + g[0].num + ' en tu carrito' : g.length + ' álbumes en tu carrito') + '</b> · ahora arma el álbum ' + a.num + '</span>' +
-        '<span class="album-saved-ok" aria-hidden="true">✓</span>';
+    $('albumSaved').hidden = true; // el resumen "Tus álbumes" está en la ficha
+    // k: cuántos álbumes tendría el pedido con el que se arma; meta: cuántos eligió arriba.
+    const espera = pedido.enEspera;
+    const k = g.length + 1;
+    const meta = Math.max(pedido.meta, k + (espera ? 1 : 0));
+    $('albumChip').hidden = meta < 2;
+    // Álbum 2 y 3: antes de subir fotos se elige el color de la tapa.
+    const pedir = !!a.pedirColor && meta > 1 && !wiz.photos.length;
+    $('albumTapa').hidden = !pedir;
+    $('albumSubir').hidden = pedir;
+    if (pedir) {
+      $('albumTapaTitulo').innerHTML = 'Elige La Tapa<br>Del Álbum ' + a.num;
+      $('albumTapaOpciones').innerHTML = PRODUCTO.colores.map((c, i) => c.agotado ? '' :
+        '<button type="button" class="album-tapa-op" data-tapa="' + i + '">' +
+        '<svg viewBox="0 0 46 64" aria-hidden="true"><rect x="1" y="1" width="44" height="62" rx="4" fill="' + c.hex + '" stroke="#3B62C4" stroke-opacity=".35"/><rect x="13" y="18" width="20" height="24" rx="1.5" fill="#fff"/></svg>' +
+        esc(c.nombre) + '</button>').join('');
     }
-    saved.hidden = !g.length;
-    $('albumChip').hidden = !g.length;
-    $('albumChip').textContent = 'Álbum ' + a.num;
-    const numerado = g.length > 0 || a.num > 1;
+    const volver = actualVacio();
+    $('albumVolver').hidden = !volver;
+    if (volver) $('albumVolver').innerHTML = '&larr; Volver al álbum ' + g[g.length - 1].num;
+    const elegido = meta > 1 && !a.pedirColor;
+    $('albumTapaCambiar').hidden = !elegido;
+    if (elegido) $('albumTapaCambiar').innerHTML = '<i style="background:' + PRODUCTO.colores[a.color].hex + '"></i>Tapa ' + esc(nombreColor(a)) + ' · <u>cambiar</u>';
+    $('albumChip').textContent = 'Álbum ' + a.num + ' de ' + meta;
+    const numerado = meta > 1 || g.length > 0;
     $('albumFinalTitle').innerHTML = (numerado ? 'Tu Álbum ' + a.num : 'Tu Álbum') + '<br>Está Listo';
-    const puedeOtro = g.length + 1 < PRODUCTO.maxAlbumes;
-    $('albumOtro').hidden = !puedeOtro;
+
+    // Paso 3: si falta armar álbumes de los elegidos, lo principal es "Armar el álbum 2".
+    const puedeOtro = k < PRODUCTO.maxAlbumes || !!espera;
+    const sigue = k < meta || !!espera;
+    const sig = espera ? espera.num : k + 1; // número del álbum que sigue
+    const otro = $('albumOtro'), comprar = wiz.root.querySelector('.album-btn-buy'), acciones = wiz.root.querySelector('.album-final-actions');
+    otro.hidden = !puedeOtro;
     $('albumMax').hidden = puedeOtro;
+    otro.classList.toggle('is-principal', sigue);
+    comprar.classList.toggle('is-secundario', sigue);
+    $('albumBuyTxt').textContent = sigue ? (k === 1 ? 'Comprar solo este álbum' : 'Comprar solo estos ' + k) : 'Comprar ahora';
+    $('albumFinalEyebrow').textContent = sigue
+      ? (espera ? 'Guarda los cambios y sigue con el álbum ' + sig : 'Elegiste ' + meta + ' álbumes: ahora arma el álbum ' + sig)
+      : 'Ahora solo te falta completar tus datos y pagar';
+    const largo = espera ? 'Guardar y seguir con el álbum ' + sig + ' &rarr;'
+      : sigue ? 'Armar el álbum ' + sig + ' de ' + meta + ' &rarr;' : 'Agregar otro álbum por ' + formatCLP(precioAlbumes(k + 1) - precioAlbumes(k));
+    const corto = espera ? 'Seguir con el álbum ' + sig + ' &rarr;'
+      : sigue ? 'Armar el álbum ' + sig + ' &rarr;' : 'Otro álbum por ' + formatCLP(precioAlbumes(k + 1) - precioAlbumes(k));
+    otro.innerHTML = '<span class="t-largo">' + largo + '</span><span class="t-corto">' + corto + '</span>';
+    if (sigue && otro.nextElementSibling !== acciones) acciones.parentNode.insertBefore(otro, acciones);
+    if (!sigue && acciones.nextElementSibling !== otro) acciones.parentNode.insertBefore(otro, acciones.nextSibling);
   }
+  $('albumTapaOpciones').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tapa]'); if (!b) return;
+    pedido.actual.color = Number(b.dataset.tapa);
+    pedido.actual.pedirColor = false;
+    cambio();
+  });
+  $('albumTapaCambiar').addEventListener('click', () => { pedido.actual.pedirColor = true; cambio(); });
+  $('albumVolver').addEventListener('click', () => {
+    if (!actualVacio()) return;
+    volverAlAnterior();
+    pedido.meta = pedido.guardados.length + 1;
+    urlConMeta(pedido.meta);
+    cambio();
+  });
+
   /* Si el botón queda angosto, dice solo "Hacer otro álbum". */
   (function () {
     const btn = $('albumOtro');
@@ -4297,41 +4503,106 @@
 
   /* Agregar al carrito y armar otro: el álbum se guarda y la página vuelve arriba. */
   function guardarActualYArmarOtro() {
-    quitarCartasVacias();
+    seguirArmando.top = wiz.root.getBoundingClientRect().top; // para que la página no salte
+    const k = pedido.guardados.length + 1;
+    const espera = pedido.enEspera;
+    if (!espera && k >= pedido.meta) { pedido.meta = Math.min(PRODUCTO.maxAlbumes, k + 1); urlConMeta(pedido.meta); }
     const a = pedido.actual;
     a.portada = wiz.portadaVista();
     a.snap = wiz.snapshot();
     pedido.guardados.push(a);
+    pedido.guardados.sort((x, y) => x.num - y.num);
+    if (espera) {
+      // Vuelve al álbum que quedó a medio armar, tal como estaba.
+      pedido.enEspera = null;
+      pedido.actual = espera;
+      pedido.actualEnPedido = true;
+      pedido.papelera = pedido.papelera.filter((q) => q.tipo !== 'actual');
+      if (espera.snap) wiz.loadSnapshot(espera.snap); else wiz.resetAlbum(espera.carpeta);
+      wiz.goToStep(espera.pasoPausa === '2' && wiz.photos.length >= wiz.numPhotos ? '2' : '1');
+      cambio();
+      wiz.syncCartNow();
+      return;
+    }
     pedido.actual = nuevoAlbum(numLibre(), carpetaLibre());
+    pedido.actual.color = a.color;          // parte con el color del anterior, pero se pregunta
+    pedido.actual.pedirColor = true;
     pedido.actualEnPedido = true;
     pedido.papelera = pedido.papelera.filter((q) => q.tipo !== 'actual');
     wiz.resetAlbum(pedido.actual.carpeta);
     cambio();
     wiz.syncCartNow();
   }
-  $('albumOtro').addEventListener('click', () => { guardarActualYArmarOtro(); subirConAnimacion(); });
+  $('albumOtro').addEventListener('click', () => { guardarActualYArmarOtro(); seguirArmando(); });
 
-  /* Sube suave hasta arriba mientras el carrito tiembla; al llegar, el número aparece con un "pop". */
-  function subirConAnimacion() {
+  /* Sigue en el armador: la página no se mueve aunque aparezca el resumen de álbumes más arriba.
+     Desde el pago, vuelve a la ficha y lleva al armador. */
+  function seguirArmando() {
     const enProducto = $('screen-product').classList.contains('is-active');
-    if (!enProducto) mostrarPantalla('product');
-    const btn = $('cartBtn'), contador = $('cartCount');
-    btn.classList.add('is-shaking');
-    contador.style.visibility = 'hidden';
-    const terminar = () => { btn.classList.remove('is-shaking'); contador.style.visibility = ''; renderCarrito(true); };
-    const desde = window.scrollY;
-    if (desde < 8 || reduceMotion()) { window.scrollTo(0, 0); setTimeout(terminar, enProducto ? 0 : 450); return; }
-    const dur = Math.min(1100, Math.max(600, desde * 0.5));
-    let t0 = null;
-    const paso = (t) => {
-      if (t0 === null) t0 = t;
-      const k = Math.min(1, (t - t0) / dur);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      window.scrollTo(0, Math.round(desde * (1 - e)));
-      if (k < 1) requestAnimationFrame(paso); else terminar();
-    };
-    requestAnimationFrame(paso);
+    if (!enProducto) {
+      mostrarPantalla('product');
+      setTimeout(() => wiz.root.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }), 60);
+    } else {
+      const antes = seguirArmando.top;
+      const ahora = wiz.root.getBoundingClientRect().top;
+      if (typeof antes === 'number') window.scrollBy(0, ahora - antes);
+    }
+    renderCarrito(true);
   }
+
+  /* ---------- resumen de álbumes en la ficha (arriba de los colores) ----------
+     Aparece desde que hay un álbum terminado: los listos, el que se arma y los que faltan. */
+  function renderAlbsFicha() {
+    const box = $('albsFicha'), g = pedido.guardados, a = pedido.actual, espera = pedido.enEspera;
+    const quitados = pedido.papelera.filter((q) => q.tipo === 'guardado' || q.tipo === 'armando');
+    if (!g.length && !espera && !quitados.length) { box.hidden = true; box.innerHTML = ''; return; }
+    const meta = Math.max(pedido.meta, g.length + 1 + (espera ? 1 : 0));
+    const listos = g.length + (paso === '3' ? 1 : 0);
+    const basurero = (accion, num, extra) => '<button type="button" class="alb-del" data-accion="' + accion + '"' + (extra || '') + ' aria-label="Quitar álbum ' + num + '" title="Quitar álbum">' + ICO.trash + '</button>';
+    const filas = [];
+    g.forEach((album, i) => filas.push([album.num, '<div class="alb"><div class="alb-row">' +
+      '<button type="button" class="alb-thumb" data-accion="editar" data-i="' + i + '" aria-label="Editar álbum ' + album.num + '"><img src="' + esc(portadaDe(album)) + '" alt="">' +
+      '<span class="alb-thumb-ov">' + ICO.lapiz + '<span>Editar</span></span></button>' +
+      '<div class="alb-info"><div class="alb-name">Álbum ' + album.num + '<span class="alb-ok">✓ Listo</span></div>' +
+      '<div class="alb-desc">' + descripcionAlbumHtml(album) + '</div></div>' +
+      '<div class="alb-acciones">' + basurero('quitar', album.num, ' data-i="' + i + '"') +
+      '<button type="button" class="alb-link" data-accion="modificar" data-i="' + i + '">Modificar</button></div></div></div>']));
+    const listo = paso === '3';
+    filas.push([a.num, '<div class="alb"><div class="alb-row">' +
+      (listo ? '<span class="alb-thumb"><img src="' + esc(portadaDe(a)) + '" alt=""></span>' : '<span class="alb-thumb-vacio">' + a.num + '</span>') +
+      '<div class="alb-info"><div class="alb-name">Álbum ' + a.num + (listo ? '<span class="alb-ok">✓ Listo</span>' : '') + '</div>' +
+      '<div class="alb-desc">' + (listo ? descripcionAlbumHtml(a) : (espera || g.some((x) => x.num > a.num) ? 'Editándolo aquí abajo' : 'Armándolo aquí abajo') + ' · ' + puntoColor(a) + 'Tapa ' + esc(nombreColor(a))) + '</div></div>' +
+      (g.length ? '<div class="alb-acciones">' + basurero('quitar-actual', a.num) + '</div>' : '') + '</div></div>']);
+    if (espera) {
+      filas.push([espera.num, '<div class="alb"><div class="alb-row is-pendiente"><span class="alb-thumb-vacio">' + espera.num + '</span>' +
+        '<div class="alb-info"><div class="alb-name">Álbum ' + espera.num + '</div><div class="alb-desc">En pausa · lo retomas al terminar de editar</div></div>' +
+        '<div class="alb-acciones">' + basurero('quitar-espera', espera.num) + '</div></div></div>']);
+    }
+    const usados = filas.map((f) => f[0]);
+    for (let n = 1, extra = meta - filas.length; extra > 0 && n <= PRODUCTO.maxAlbumes; n++) {
+      if (usados.indexOf(n) !== -1) continue;
+      filas.push([n, '<div class="alb"><div class="alb-row is-pendiente"><span class="alb-thumb-vacio">' + n + '</span>' +
+        '<div class="alb-info"><div class="alb-name">Álbum ' + n + '</div><div class="alb-desc">Por armar</div></div></div></div>']);
+      extra--;
+    }
+    filas.sort((x, y) => x[0] - y[0]);
+    const avisos = quitados.map((q) => '<div class="albs-undo albs-undo-ficha"><span>Quitaste el álbum ' + q.album.num + '.</span>' +
+      '<button type="button" data-accion="deshacer" data-id="' + q.id + '">Deshacer</button></div>').join('');
+    box.innerHTML = '<div class="albs-head"><span class="albs-title">Tus álbumes</span><span class="albs-ficha-cuenta">' + listos + ' de ' + meta + ' listos</span></div>' +
+      '<div class="albs-body">' + filas.map((f) => f[1]).join('') + avisos + '</div>';
+    box.classList.add('is-open');
+    box.hidden = false;
+  }
+  $('albsFicha').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-accion]'); if (!b) return;
+    const acc = b.dataset.accion;
+    if (acc === 'quitar-actual') { descartarSinTerminar('actual'); return; }
+    if (acc === 'quitar-espera') { descartarSinTerminar('espera'); return; }
+    if (acc === 'deshacer') { const q = pedido.papelera.find((x) => String(x.id) === b.dataset.id); if (q) deshacerFicha(q); return; }
+    const album = pedido.guardados[Number(b.dataset.i)]; if (!album) return;
+    if (acc === 'editar' || acc === 'modificar') editarAlbum(album, '1');
+    if (acc === 'quitar') quitarAlbum(album);
+  });
 
   /* ---------- carrito del encabezado ---------- */
   const enCarrito = () => pedido.guardados.length + (paso === '3' && pedido.actualEnPedido ? 1 : 0);
@@ -4362,43 +4633,18 @@
     wiz.showToast('Tu carrito está vacío. Arma tu álbum aquí abajo.');
   });
 
-  /* ---------- álbumes quitados: píldoras para recuperarlos ---------- */
+  /* El aviso "Quitaste el álbum N · Deshacer" vive en "Tus álbumes"; la esquina del armador queda vacía. */
   function renderPapelera() {
-    const cont = $('albumRecover');
-    const quitados = pedido.papelera.filter((q) => q.tipo === 'guardado');
-    const hayLugar = pedido.guardados.length + (paso === '3' ? 1 : 0) < PRODUCTO.maxAlbumes;
-    const enPago = $('screen-checkout').classList.contains('is-active');
-    if (!quitados.length || enPago || !hayLugar) { cont.hidden = true; cont.innerHTML = ''; return; }
-    // Va en la esquina de la tarjeta de "Sube tus 40 fotos" (o del armado, en los otros pasos).
-    const dentro = paso === '1' ? wiz.uploadCardEl : wiz.root;
-    if (cont.parentNode !== dentro) dentro.appendChild(cont);
-    cont.classList.toggle('is-wizard', dentro === wiz.root);
-    const mini = {};
-    cont.querySelectorAll('.album-recover-pill').forEach((p) => { mini[p.dataset.id] = p.classList.contains('is-mini'); });
-    cont.innerHTML = quitados.map((q) => {
-      const t = 'Recuperar álbum ' + q.album.num;
-      return '<span class="album-recover-pill' + (mini[q.id] ? ' is-mini' : '') + '" role="button" tabindex="0" data-id="' + q.id + '" title="' + t + '" aria-label="' + t + '">' +
-        ICO.undo + '<span>' + t + '</span><span class="x" data-descartar title="Descartar" aria-label="Descartar">✕</span></span>';
-    }).join('');
-    cont.hidden = false;
-    cont.querySelectorAll('.album-recover-pill:not(.is-mini)').forEach((p) => {
-      setTimeout(() => p.classList.add('is-mini'), 4000); // después de un rato queda solo el ícono
-    });
+    $('albumRecover').hidden = true;
+    $('albumRecover').innerHTML = '';
   }
-  function accionPapelera(e) {
-    const p = e.target.closest('.album-recover-pill'); if (!p) return;
-    const q = pedido.papelera.find((x) => String(x.id) === p.dataset.id); if (!q) return;
-    if (e.target.closest('[data-descartar]')) { pedido.papelera = pedido.papelera.filter((x) => x !== q); render(); return; }
-    // Recuperar desde la esquina: el álbum vuelve y se va directo al pago.
-    recuperarQuitado(q);
-    pedido.actualEnPedido = paso === '3';
-    listaAbierta = true;
-    irAlPago();
-    renderCarrito(true);
-  }
-  $('albumRecover').addEventListener('click', accionPapelera);
-  $('albumRecover').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); accionPapelera(e); } });
 
+  // Álbumes que cuentan para el pack: los del pedido y el que quedó en pausa.
+  const contarAlbumes = () => albumesEnPedido().length + (pedido.enEspera ? 1 : 0);
+  function ajustarMeta(n) {
+    pedido.meta = Math.max(1, Math.min(PRODUCTO.maxAlbumes, n));
+    urlConMeta(pedido.meta);
+  }
   function quitarAlbum(album) {
     const id = Date.now() + Math.random();
     if (album === pedido.actual) {
@@ -4413,6 +4659,7 @@
     while (pedido.papelera.filter((q) => q.tipo === 'guardado').length > PRODUCTO.maxAlbumes) {
       pedido.papelera.splice(pedido.papelera.findIndex((q) => q.tipo === 'guardado'), 1);
     }
+    ajustarMeta(Math.min(pedido.meta, contarAlbumes()));
     if (!albumesEnPedido().length) {
       // No queda nada en el pedido: vuelve al armado (el álbum actual sigue ahí).
       actualDeVuelta();
@@ -4427,33 +4674,98 @@
     else pedido.guardados.splice(Math.min(q.i, pedido.guardados.length), 0, q.album);
     pedido.papelera = pedido.papelera.filter((x) => x !== q);
     ordenarNumeros();
+    ajustarMeta(Math.max(pedido.meta, contarAlbumes()));
     cambio();
   }
   /* El álbum que se arma vuelve a contar (deja de estar quitado). */
   function actualDeVuelta() {
     pedido.actualEnPedido = true;
     pedido.papelera = pedido.papelera.filter((q) => q.tipo !== 'actual');
+    if (contarAlbumes() > pedido.meta) ajustarMeta(contarAlbumes());
   }
 
   /* Editar: el álbum vuelve a la página (fotos, copias, color, regalo y carta) para modificarlo. */
-  function editarAlbum(album) {
+  function editarAlbum(album, pasoDestino) {
     if (album !== pedido.actual) {
       pedido.guardados.splice(pedido.guardados.indexOf(album), 1);
+      const a = pedido.actual;
+      a.portada = wiz.portadaVista();
+      a.snap = wiz.snapshot();
       if (pedido.actualEnPedido && paso === '3') {
         // el que estaba listo en el armador pasa al carrito
-        const a = pedido.actual;
-        a.portada = wiz.portadaVista();
-        a.snap = wiz.snapshot();
         pedido.guardados.push(a);
+        pedido.guardados.sort((x, y) => x.num - y.num);
+      } else if (!pedido.enEspera) {
+        // el que estaba a medio armar queda en pausa y se retoma al terminar de editar
+        pedido.enEspera = a;
+        a.pasoPausa = paso; // para retomarlo en el mismo paso
       }
       pedido.actual = album;
       if (album.snap) wiz.loadSnapshot(album.snap);
-      wiz.goToStep(wiz.photos.length >= wiz.numPhotos ? '3' : '1');
+      wiz.goToStep(pasoDestino || (wiz.photos.length >= wiz.numPhotos ? '3' : '1'));
     }
     actualDeVuelta();
-    mostrarPantalla('product');
+    const enProducto = $('screen-product').classList.contains('is-active');
+    if (!enProducto) mostrarPantalla('product');
     cambio();
-    window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // Lleva al armador, no al principio de la página.
+    setTimeout(() => wiz.root.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }), enProducto ? 0 : 60);
+  }
+
+  /* El álbum que se arma no tiene fotos: se descarta sin dejar rastro (como si nunca hubiera
+     existido) y se vuelve al último álbum terminado, en su paso final. */
+  const actualVacio = () => !wiz.photos.length && paso !== '3' && pedido.guardados.length > 0 && !pedido.enEspera;
+  function volverAlAnterior() {
+    const prev = pedido.guardados.pop();
+    if (!prev) return false;
+    pedido.actual = prev;
+    pedido.actualEnPedido = true;
+    pedido.papelera = pedido.papelera.filter((q) => q.tipo !== 'actual');
+    if (prev.snap) wiz.loadSnapshot(prev.snap);
+    wiz.goToStep('3');
+    return true;
+  }
+  /* Quitar el álbum que se está armando (o el que está en pausa) y pagar con los terminados. */
+  function descartarSinTerminar(cual) {
+    if (cual === 'espera') {
+      pedido.enEspera = null;
+    } else if (pedido.guardados.length && !pedido.enEspera) {
+      // El que se arma se quita y el armador vuelve al último paso del anterior.
+      // Si tenía fotos se puede recuperar con "Deshacer"; si estaba vacío, nunca existió.
+      const quitado = pedido.actual;
+      if (wiz.photos.length) {
+        quitado.portada = wiz.portadaVista();
+        quitado.snap = wiz.snapshot();
+        quitado.pasoPausa = paso;
+        pedido.papelera.push({ id: Date.now() + Math.random(), tipo: 'armando', album: quitado });
+      }
+      volverAlAnterior();
+    } else {
+      return;
+    }
+    ajustarMeta(Math.min(pedido.meta, contarAlbumes()));
+    cambio();
+  }
+  /* Deshacer: el álbum quitado vuelve a la ficha. */
+  function deshacerFicha(q) {
+    pedido.papelera = pedido.papelera.filter((x) => x !== q);
+    if (q.tipo === 'armando') {
+      // Vuelve al armador tal como estaba; el que estaba listo pasa a "Tus álbumes".
+      const a = pedido.actual;
+      a.portada = wiz.portadaVista();
+      a.snap = wiz.snapshot();
+      if (paso === '3') { pedido.guardados.push(a); pedido.guardados.sort((x, y) => x.num - y.num); }
+      else if (!pedido.enEspera) { a.pasoPausa = paso; pedido.enEspera = a; }
+      pedido.actual = q.album;
+      pedido.actualEnPedido = true;
+      if (q.album.snap) wiz.loadSnapshot(q.album.snap);
+      wiz.goToStep(q.album.pasoPausa === '2' && wiz.photos.length >= wiz.numPhotos ? '2' : '1');
+    } else {
+      pedido.guardados.splice(Math.min(q.i, pedido.guardados.length), 0, q.album);
+      ordenarNumeros();
+    }
+    ajustarMeta(Math.max(pedido.meta, contarAlbumes()));
+    cambio();
   }
 
   function volverAlArmador() {
@@ -4474,6 +4786,7 @@
     document.dispatchEvent(new CustomEvent('mm:pantalla', { detail: { pantalla: nombre } }));
   }
   function irAlPago() {
+    listaAbierta = false; // "Tus álbumes" siempre parte cerrado en el pago
     quitarCartasVacias();
     mostrarPantalla('checkout');
     cambio();
@@ -4489,6 +4802,8 @@
   wiz.root.addEventListener('album:paso', (e) => {
     paso = e.detail.paso;
     renderArmador();
+    renderAlbsFicha();
+    renderColores();
     renderCarrito(false);
     renderPapelera();
   });
@@ -4501,7 +4816,7 @@
     const fila = $('misFotosFila'), caja = $('misFotos');
     const snap = a ? (a === pedido.actual ? wiz.snapshot() : a.snap) : null;
     const fotos = snap ? snap.photos.filter((p) => p.blobUrl) : [];
-    if (!fotos.length || !$('albs').hidden) { caja.hidden = true; return; }
+    if (!fotos.length) { caja.hidden = true; return; }
     const ci = Math.min(snap.coverIndex, fotos.length - 1);
     const otras = fotos.filter((_, i) => i !== ci);
     const n = Math.min(4, otras.length);
@@ -4515,18 +4830,27 @@
   }
 
   /* ---------- lista de álbumes (cuando hay más de uno) ---------- */
-  function descripcionAlbum(a) {
-    const partes = [plural(a.copias, 'copia', 'copias'), 'Tapa ' + nombreColor(a)];
-    if (a.regalo) partes.push('Envuelto' + (a.copias > 1 ? ' ×' + a.copias : ''));
-    if (montoCartaAlbum(a)) partes.push('Con carta');
-    return partes.join(' · ');
+  const puntoColor = (a) => '<i class="alb-dot" style="background:' + PRODUCTO.colores[a.color].hex + '"></i>';
+  // Igual, en HTML: el círculo del color va justo antes de "Tapa".
+  const descripcionAlbumHtml = (a) => '40 fotos · ' + puntoColor(a) + 'Tapa ' + esc(nombreColor(a));
+  // Copias del mismo álbum: se eligen aquí, en el pago (1 a 5). Desde 3 hay descuento extra.
+  function copiasAlbum(a, i) {
+    const c = a.copias;
+    const nota = c >= 3
+      ? '<span class="alb-copias-nota is-ok">¡' + ahorroPack(c) + '% de descuento extra en este álbum!</span>'
+      : '<div class="alb-copias-nota">Desde 3 copias: ' + ahorroPack(3) + '% de descuento extra</div>';
+    return '<div class="alb-copias"><span>Copias de este álbum</span><span class="stepper">' +
+      '<button type="button" data-accion="menos" data-i="' + i + '" aria-label="Una copia menos"' + (c <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<b aria-live="polite">' + c + '</b>' +
+      '<button type="button" data-accion="mas" data-i="' + i + '" aria-label="Una copia más"' + (c >= PRODUCTO.copiasMax ? ' disabled' : '') + '>+</button>' +
+      '</span></div>' + nota;
   }
   function renderAlbs() {
     const box = $('albs');
     const lista = albumesEnPedido();
     const hayLugar = lista.length < PRODUCTO.maxAlbumes;
-    const deshacer = hayLugar ? pedido.papelera : [];
-    if (!(lista.length > 1 || (deshacer.length && lista.length))) { box.hidden = true; box.innerHTML = ''; return; }
+    const deshacer = hayLugar ? pedido.papelera.filter((q) => q.tipo !== 'armando') : [];
+    if (!lista.length) { box.hidden = true; box.innerHTML = ''; return; }
     const minis = lista.map((a) => '<span class="albs-mini"><img src="' + esc(portadaDe(a)) + '" alt=""><b>' + a.copias + '</b></span>').join('');
     const undos = deshacer.map((q) => {
       if (!q.visto) {
@@ -4536,14 +4860,14 @@
       return '<div class="albs-undo' + (Date.now() - q.visto > 1800 ? ' is-dim' : '') + '" data-undo="' + q.id + '"><span>Quitaste el álbum ' + q.album.num + '.</span><button type="button" data-accion="deshacer" data-id="' + q.id + '">Deshacer</button></div>';
     }).join('');
     const filas = lista.map((a, i) => {
-      const carta = montoCartaAlbum(a) && a.carta.mensaje.trim()
-        ? '<div class="alb-carta">“' + esc(a.carta.mensaje) + '”' + (a.carta.firma ? '<i>' + esc(a.carta.firma) + '</i>' : '') + '</div>' : '';
+      const carta = '';
       return '<div class="alb"><div class="alb-row">' +
         '<button type="button" class="alb-thumb" data-accion="editar" data-i="' + i + '" aria-label="Editar álbum ' + a.num + '"><img src="' + esc(portadaDe(a)) + '" alt="">' +
         '<span class="alb-thumb-ov">' + ICO.lapiz + '<span>Editar</span></span></button>' +
         '<div class="alb-info"><div class="alb-name">Álbum ' + a.num + '</div>' +
-        '<div class="alb-desc">' + esc(descripcionAlbum(a)) + '</div>' +
-        '<div class="alb-price">' + formatCLP(totalAlbumVisible(a)) + '</div></div>' +
+        '<div class="alb-desc">' + descripcionAlbumHtml(a) + '</div>' +
+        (a.copias > 1 ? '<div class="alb-price">+ ' + formatCLP(extraCopias(a.copias)) + ' <small style="font-weight:500;color:#6b6b6b">por ' + plural(a.copias - 1, 'copia extra', 'copias extra') + '</small></div>' : '') +
+        copiasAlbum(a, i) + '</div>' +
         '<button type="button" class="alb-del" data-accion="quitar" data-i="' + i + '" aria-label="Quitar álbum ' + a.num + '" title="Quitar álbum">' + ICO.trash + '</button></div>' + carta + '</div>';
     }).join('');
     const otro = lista.length < PRODUCTO.maxAlbumes
@@ -4572,9 +4896,12 @@
         editarAlbum(album); return;
       }
       case 'quitar': quitarAlbum(album); return;
+      case 'menos': case 'mas':
+        album.copias = copiasValidas(album.copias + (b.dataset.accion === 'mas' ? 1 : -1));
+        cambio(); return;
       case 'deshacer': { const q = pedido.papelera.find((x) => String(x.id) === b.dataset.id); if (q) recuperarQuitado(q); return; }
       case 'otro':
-        if (pedido.actualEnPedido) { guardarActualYArmarOtro(); subirConAnimacion(); }
+        if (pedido.actualEnPedido) { guardarActualYArmarOtro(); seguirArmando(); }
         else { actualDeVuelta(); volverAlArmador(); }
         return;
     }
@@ -4582,20 +4909,21 @@
 
   /* ---------- papel de regalo y carta en el pago (un solo álbum) ---------- */
   function renderExtrasPago() {
-    const a = unico();
-    $('checkoutRegalo').hidden = !a;
-    $('checkoutCarta').hidden = !a || a.copias > 1;
-    if (!a) return;
+    const n = albumesEnPedido().length;
+    $('checkoutRegalo').hidden = !n;
+    $('checkoutCarta').hidden = !n;
+    if (!n) return;
+    const a = pedido; // papel y carta: uno para todo el pedido
     $('checkoutRegalo').classList.toggle('is-on', a.regalo);
     $('regaloToggleMini').checked = a.regalo;
-    $('regaloMiniPill').hidden = a.copias === 1;
-    $('regaloMiniPill').textContent = '×' + a.copias;
-    pintarPrecioRegalo($('regaloMiniPrecio'), a.copias);
+    $('regaloMiniPill').hidden = n === 1;
+    $('regaloMiniPill').textContent = 'los ' + n + ' juntos';
+    pintarPrecioRegalo($('regaloMiniPrecio'));
     const caja = $('checkoutCarta');
     caja.classList.toggle('is-on', !!a.carta);
     if (!a.carta) { caja.classList.remove('is-open'); $('cartaMiniMain').setAttribute('aria-expanded', 'false'); }
     $('cartaToggleMini').checked = !!a.carta;
-    $('checkoutCartaTitulo').textContent = a.carta ? 'Tu carta' : 'Agregar carta personalizada';
+    $('checkoutCartaTitulo').textContent = a.carta ? 'Tu carta' : 'Agregar carta';
     $('cartaMiniPrecio').textContent = '+ ' + formatCLP(PRODUCTO.carta);
     if (a.carta) {
       ponerValor($('cartaMensajePago'), a.carta.mensaje);
@@ -4609,25 +4937,25 @@
     $('cartaMiniMain').setAttribute('aria-expanded', String(abrir));
     if (abrir) setTimeout(() => $('cartaMensajePago').focus({ preventScroll: true }), 320);
   }
-  $('regaloToggleMini').addEventListener('change', () => { const a = unico(); if (a) { a.regalo = $('regaloToggleMini').checked; cambio(); } });
+  $('regaloToggleMini').addEventListener('change', () => { pedido.regalo = $('regaloToggleMini').checked; cambio(); });
   $('cartaToggleMini').addEventListener('change', () => {
-    const a = unico(); if (!a) return;
+    const a = pedido;
     a.carta = $('cartaToggleMini').checked ? (a.carta || nuevaCarta()) : null;
     cambio();
     if (a.carta) abrirCartaPago(true);
   });
   $('cartaMiniMain').addEventListener('click', () => {
-    const a = unico(); if (!a) return;
+    const a = pedido;
     if (!a.carta) { a.carta = nuevaCarta(); cambio(); abrirCartaPago(true); return; }
     abrirCartaPago(!$('checkoutCarta').classList.contains('is-open'));
   });
   [['cartaMensajePago', 'mensaje', 400], ['cartaFirmaPago', 'firma', 25]].forEach(([id, campo, max]) => {
     $(id).addEventListener('input', () => {
-      const a = unico(); if (!a || !a.carta) return;
+      const a = pedido; if (!a.carta) return;
       a.carta[campo] = $(id).value;
       a.carta.guardada = !!a.carta.mensaje.trim();
       $(id + 'Count').textContent = a.carta[campo].length + '/' + max;
-      if (a === pedido.actual) renderExtras();
+      renderExtras();
       const err = $('checkoutError');
       if (err.dataset.tipo === 'carta' && a.carta.mensaje.trim()) { err.hidden = true; delete err.dataset.tipo; }
       wiz.scheduleSync();
@@ -4640,7 +4968,8 @@
     const t = calcularTotales();
     const multi = lista.length > 1;
     const a1 = lista[0];
-    const textoAlbumes = multi ? plural(lista.length, 'álbum', 'álbumes distintos') : plural(a1 ? a1.copias : 1, 'álbum', 'álbumes');
+    const extraC = copiasTotales() - lista.length;
+    const textoAlbumes = (multi ? plural(lista.length, 'álbum', 'álbumes distintos') : '1 álbum') + (extraC ? ' (' + plural(copiasTotales(), 'copia', 'copias') + ')' : '');
     const envioListo = pago.envioElegido;
     const nc = numCartas();
     const linea = textoAlbumes + (nc ? (nc > 1 ? ' + cartas' : ' + carta') : '') + (montoRegalos() ? ' + papel de regalo' : '') +
@@ -4656,11 +4985,11 @@
     else if (t.sumaEnvio) envioTxt = t.costo ? formatCLP(t.costo) : 'Elige tu región';
     else envioTxt = 'Por pagar al recibir';
 
-    const copiasEnvueltas = lista.reduce((s, a) => s + (a.regalo ? a.copias : 0), 0);
     const filas = [
-      ['Subtotal (' + (multi ? plural(lista.length, 'álbum', 'álbumes') : plural(a1 ? a1.copias : 1, 'copia', 'copias')) + ')', formatCLP(t.subtotal)],
-      nc ? [nc > 1 ? 'Cartas personalizadas (' + nc + ')' : 'Carta personalizada', formatCLP(montoCartas())] : null,
-      copiasEnvueltas ? ['Papel de regalo' + (copiasEnvueltas > 1 ? ' (×' + copiasEnvueltas + ')' : ''), regaloGratisPorCupon() ? 'Gratis (cupón)' : formatCLP(montoRegalos())] : null,
+      [multi ? plural(lista.length, 'álbum distinto', 'álbumes distintos') : '1 álbum', formatCLP(lista.length ? precioAlbumes(lista.length) : 0)],
+      extraC ? ['Copias extra (' + extraC + ')', formatCLP(montoCopiasExtra())] : null,
+      nc ? ['Carta personalizada', formatCLP(montoCartas())] : null,
+      montoRegalos() ? ['Papel de regalo' + (multi ? ' (todo junto)' : ''), regaloGratisPorCupon() ? 'Gratis (cupón)' : formatCLP(montoRegalos())] : null,
       ...t.desc.filas.map((f) => ['Cupón ' + f[0], '−' + formatCLP(f[1]), 'bd-desc']),
       ['Envío', envioTxt],
       [etiquetaTotal, formatCLP(t.total), 'bd-total'],
@@ -5016,16 +5345,11 @@
 
   /* Álbum con carta activada pero sin mensaje: se avisa y se lleva a escribirla. */
   function cartaSinMensaje() {
-    const a = albumesEnPedido().find((x) => montoCartaAlbum(x) && !x.carta.mensaje.trim());
-    if (!a) return false;
-    if (unico()) {
+    if (!montoCartas() || pedido.carta.mensaje.trim()) return false;
+    {
       mostrarError('Agregaste una carta personalizada pero no escribiste el mensaje. Escríbelo en el recuadro de tu carta o quítala.', 'carta');
       abrirCartaPago(true);
       $('cartaMensajePago').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } else {
-      mostrarError('El álbum ' + a.num + ' tiene una carta sin mensaje. Tócalo en "Tus álbumes" para escribirla o quitarla.', 'carta');
-      listaAbierta = true; renderAlbs();
-      $('albs').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     return true;
   }
@@ -5134,16 +5458,18 @@
         num: a.num,
         copias: a.copias,
         color: PRODUCTO.colores[a.color].nombre,
-        regalo: a.regalo,
-        carta: !!montoCartaAlbum(a),
-        cartaMensaje: montoCartaAlbum(a) ? a.carta.mensaje.trim() : '',
-        cartaFirma: montoCartaAlbum(a) ? a.carta.firma.trim() : '',
-        precio: precioPack(a.copias),
-        precioRegalo: montoRegaloAlbum(a),
-        precioCarta: montoCartaAlbum(a),
+        // Papel y carta son del pedido: van en el primer álbum.
+        regalo: i === 0 && !!montoRegalos(),
+        carta: i === 0 && !!montoCartas(),
+        cartaMensaje: i === 0 && montoCartas() ? pedido.carta.mensaje.trim() : '',
+        cartaFirma: i === 0 && montoCartas() ? pedido.carta.firma.trim() : '',
+        precio: (i === 0 ? precioAlbumes(lista.length) : 0) + extraCopias(a.copias),
+        precioRegalo: i === 0 ? montoRegalos() : 0,
+        precioCarta: i === 0 ? montoCartas() : 0,
         fotos: fotosPorAlbum[i],
       }));
       const payload = {
+        modoPack: true, // el servidor cobra por pack (álbumes distintos + copias extra; papel y carta del pedido)
         nombre: $('nombre').value.trim(),
         apellido: $('apellido').value.trim(),
         correo,
@@ -5242,6 +5568,7 @@
     renderColores();
     renderExtras();
     renderArmador();
+    renderAlbsFicha();
     renderCarrito(false);
     renderPapelera();
     renderAlbs();
@@ -5261,12 +5588,12 @@
   }
   wiz.datosCarrito = () => {
     const a = pedido.actual;
-    return Object.assign({ copias: a.copias, color: a.color, num: a.num, carpeta: a.carpeta, regalo: a.regalo, cupon: codigosCupones().join(', ') },
-      datosCartaCarrito(a),
+    return Object.assign({ copias: a.copias, color: a.color, num: a.num, carpeta: a.carpeta, regalo: pedido.regalo, meta: pedido.meta, cupon: codigosCupones().join(', ') },
+      datosCartaCarrito(pedido),
       {
         albumes: pedido.guardados.map((g) => Object.assign(
-          { num: g.num, carpeta: g.carpeta, copias: g.copias, color: g.color, regalo: g.regalo },
-          datosCartaCarrito(g),
+          { num: g.num, carpeta: g.carpeta, copias: g.copias, color: g.color, regalo: false },
+          datosCartaCarrito({ carta: null }),
           g.snap ? wiz.datosSubidos(g.snap) : { fotos: [], portadaIndex: 0, portadaUrl: g.portada }
         )),
       });
@@ -5274,29 +5601,26 @@
 
   /* Retomar un carrito guardado: extras del álbum que se arma y álbumes ya agregados. */
   function restaurar(d) {
-    const copias = PRODUCTO.packs.indexOf(Number(d.copias)) !== -1 ? Number(d.copias) : 1;
+    const copias = copiasValidas(d.copias);
     const color = (c) => (PRODUCTO.colores[c] && !PRODUCTO.colores[c].agotado ? c : 0);
     const carta = (x) => (x.carta ? { mensaje: String(x.mensaje || ''), firma: String(x.firma || ''), guardada: !!String(x.mensaje || '').trim() } : null);
     const a = pedido.actual;
     a.copias = copias;
     a.color = color(Number(d.color) || 0);
-    a.regalo = !!d.regalo;
-    a.carta = carta(d);
+    pedido.regalo = !!d.regalo;
+    pedido.carta = carta(d);
     if (Number(d.carpeta) >= 1 && Number(d.carpeta) <= PRODUCTO.maxCarpetas) a.carpeta = Number(d.carpeta);
     if (Number(d.num) >= 1 && Number(d.num) <= PRODUCTO.maxAlbumes) a.num = Number(d.num);
-    ajustarCarta(a);
     pedido.guardados = (Array.isArray(d.albumes) ? d.albumes : []).slice(0, PRODUCTO.maxAlbumes - 1).map((g) => {
       const al = nuevoAlbum(Number(g.num) || 1, Number(g.carpeta) || 1);
-      al.copias = PRODUCTO.packs.indexOf(Number(g.copias)) !== -1 ? Number(g.copias) : 1;
+      al.copias = copiasValidas(g.copias);
       al.color = color(Number(g.color) || 0);
-      al.regalo = !!g.regalo;
-      al.carta = carta(g);
-      ajustarCarta(al);
       al.snap = wiz.snapshotFromUrls(g, al.carpeta);
       al.portada = wiz.portadaVista(al.snap);
       return al;
     }).filter((al) => al.snap.photos.length);
     ordenarNumeros();
+    pedido.meta = Math.max(pedido.guardados.length + 1, Math.min(PRODUCTO.maxAlbumes, Number(d.meta) || pedido.meta));
     wiz.carpeta = a.carpeta;
     render(false);
   }
