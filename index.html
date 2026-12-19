@@ -5528,7 +5528,8 @@
 
       // Listo: los datos van a /gracias por sessionStorage (en la URL solo el N.º de pedido).
       try {
-        sessionStorage.setItem('mm_pedido', JSON.stringify({ pedido: resultado.numPedido, correo, total: t.subtotal + t.extras - t.desc.album - t.desc.regalo, cantidad: copiasTotales() }));
+        // nombre/apellido/teléfono: solo para las coincidencias avanzadas del píxel en /gracias (Meta los cifra antes de enviarlos)
+        sessionStorage.setItem('mm_pedido', JSON.stringify({ pedido: resultado.numPedido, correo, nombre: payload.nombre, apellido: payload.apellido, telefono: payload.telefono, region: payload.region, comuna: payload.comuna, total: t.subtotal + t.extras - t.desc.album - t.desc.regalo, cantidad: copiasTotales(), albumes: lista.length }));
         sessionStorage.setItem('mm_compra_enviada', '1');
         sessionStorage.removeItem('mm_cupon');
         MM.carrito.clearToken(); // la próxima vez empieza un álbum nuevo

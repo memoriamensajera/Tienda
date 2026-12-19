@@ -27,7 +27,26 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1018330134644523');
+// Coincidencias avanzadas: con los datos del pedido de esta pestaña, Meta puede asociar la
+// compra a la persona que vio el anuncio. El píxel los cifra (SHA-256) antes de enviarlos.
+(function () {
+  var u = {};
+  try {
+    var ped = new URLSearchParams(location.search).get('pedido') || '';
+    var d = JSON.parse(sessionStorage.getItem('mm_pedido') || 'null');
+    if (d && d.pedido === ped) {
+      var limpio = function (s) { return String(s || '').trim().toLowerCase(); };
+      if (d.correo) u.em = limpio(d.correo);
+      var tel = String(d.telefono || '').replace(/\D/g, '');
+      if (tel.length >= 9) u.ph = (tel.indexOf('56') === 0 ? '' : '56') + tel;
+      if (d.nombre) u.fn = limpio(d.nombre);
+      if (d.apellido) u.ln = limpio(d.apellido);
+      if (d.comuna) u.ct = limpio(d.comuna).replace(/\s+/g, '');
+      u.country = 'cl';
+    }
+  } catch (e) {}
+  fbq('init', '1018330134644523', u);
+})();
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
@@ -187,6 +206,7 @@ src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"
     value: total,
     currency: 'CLP',
     num_items: Number(datos.cantidad) || 1,
+    content_ids: ['album-40-fotos'],
     content_type: 'product',
     content_name: 'Álbum de 40 Fotos + Portada Personalizada'
   }, { eventID: pedido });
