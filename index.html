@@ -4237,7 +4237,7 @@
     animarMonto($('pricePrev'), PRODUCTO.precioAntes * n + extras, animar);
     const ahorro = n > 1 ? ahorroAlbumes(n) : 0;
     $('subFotos').textContent = 'Tus ' + (40 * n) + ' fotos';
-    $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos' : 'Álbum de 40 Fotos personalizadas';
+    $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos personalizadas' : 'Álbum de 40 Fotos personalizadas';
     // Pastilla verde: cuánto se ahorra en pesos (precio tachado menos precio final).
     $('priceStarPct').innerHTML = descuentoTotal(n) + '%<br>OFF';
     $('pricePackBadge').hidden = false;
