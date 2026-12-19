@@ -26,6 +26,39 @@
   fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"></noscript>
+<script>
+// Origen de la visita (para la columna "Origen" del pedido). Se guarda 30 días en este navegador.
+// Un clic en un anuncio siempre reemplaza lo anterior; una visita sin anuncio solo se guarda si no había nada.
+(function () {
+  try {
+    var p = new URLSearchParams(location.search), CLAVE = 'mm_origen', DIAS30 = 30 * 864e5;
+    var previo = null;
+    try { previo = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
+    if (previo && !(Date.now() - previo.t < DIAS30)) previo = null;
+    var limpio = function (s) { return String(s || '').replace(/[_+]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80); };
+    var texto = '';
+    var src = (p.get('utm_source') || '').toLowerCase();
+    if (src) {
+      var red = { fb: 'Facebook', ig: 'Instagram', msg: 'Messenger', an: 'Audience Network' }[src] || limpio(src);
+      var ubic = limpio(p.get('utm_placement')).replace(/^(facebook|instagram|messenger)\s*/i, '');
+      texto = [red + (ubic ? ' ' + ubic : ''), limpio(p.get('utm_term')), limpio(p.get('utm_content'))].filter(Boolean).join(' · ');
+    } else if (p.get('fbclid')) {
+      texto = 'Facebook/Instagram (sin datos del anuncio)';
+    } else if (!previo) {
+      var r = document.referrer, h = '';
+      try { h = r ? new URL(r).hostname : ''; } catch (e) {}
+      if (h && h.indexOf('memoriamensajera.cl') !== -1) h = '';
+      texto = !h ? 'Directo'
+        : /instagram\./.test(h) ? 'Instagram orgánico'
+        : /facebook\.|fb\.me|messenger\./.test(h) ? 'Facebook orgánico'
+        : /google\./.test(h) ? 'Google'
+        : /whatsapp|wa\.me/.test(h) ? 'WhatsApp'
+        : h.replace(/^www\./, '');
+    }
+    if (texto) localStorage.setItem(CLAVE, JSON.stringify({ texto: texto, t: Date.now() }));
+  } catch (e) {}
+})();
+</script>
 <meta name="facebook-domain-verification" content="ohonpgk96kikj6r90w5prnerduw3ch">
 
 <title>Álbum de Fotos Personalizado de 40 Fotos con Portada | Memoria Mensajera</title>
@@ -5508,6 +5541,7 @@
         descuento: t.desc.album + t.desc.envio + t.desc.regalo,
         comprobanteUrl,
         token: MM.carrito.token || '', // para marcar el carrito como comprado
+        origen: (function () { try { var o = JSON.parse(localStorage.getItem('mm_origen') || 'null'); return o && o.texto ? String(o.texto).slice(0, 200) : ''; } catch (e) { return ''; } })(), // columna "Origen"
       };
 
       btnTexto.textContent = 'Registrando tu pedido...';
