@@ -1080,6 +1080,7 @@
   .entrega-nota b{color:#1f5e3c;}
   .ok-msg{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:#EAF4FC;color:#26407f;font-size:13.5px;font-weight:600;text-align:center;}
 
+  .datos-nota{margin:-6px 0 14px;font-size:13px;color:#6b6b6b;}
   .producto-error{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--error);text-align:center;}
   .campo.has-error{border-color:var(--error);}
   .listo-wrap{max-width:520px;margin:0 auto;padding:90px 0;text-align:center;}
@@ -1344,7 +1345,7 @@
       <div class="resumen is-abierto">
         <div class="resumen-bar" style="cursor:default">
           <span class="resumen-thumb"><span class="gc-mini" id="resIco"></span></span>
-          <span class="resumen-info"><strong>Giftcard con envío gratis</strong><span id="resTxt">1 álbum de 40 fotos</span></span>
+          <span class="resumen-info"><strong>Giftcard</strong><span id="resTxt">1 álbum de 40 fotos</span></span>
           <span class="resumen-total"><small>Debes transferir</small><span class="resumen-monto"><span class="clp-chip">CLP</span><b id="resTotal">$15.990</b></span></span>
         </div>
         <div class="resumen-panel">
@@ -1357,7 +1358,8 @@
       <p class="entrega-nota" id="entregaNota"></p>
 
       <form id="checkoutForm" novalidate>
-        <h2 class="checkout-stage-title">Contacto</h2>
+        <h2 class="checkout-stage-title">Tus datos</h2>
+        <p class="datos-nota">Los de quien compra la giftcard. Aquí te enviamos la confirmación.</p>
         <div class="form-row">
           <div class="field-float" id="group-nombre">
             <input type="text" id="nombre" name="nombre" autocomplete="given-name" placeholder=" " maxlength="40">
@@ -1572,9 +1574,7 @@
     $('resTxt').textContent = plural(k) + ' de 40 fotos' + (para ? ' · para ' + para : '');
     $('resTotal').textContent = clp(precio(k));
     $('desglose').innerHTML = [
-      ['Giftcard ' + plural(k), clp(antes(k) - ENVIO), ''],
-      ['Envío', clp(ENVIO), ''],
-      ['Descuento giftcard (' + pct(k) + '%)', '−' + clp(antes(k) - precio(k)), 'bd-desc'],
+      ['Giftcard de ' + plural(k) + ' de 40 fotos con envío gratis', clp(precio(k)), ''],
       ['Total a transferir', clp(precio(k)), 'bd-total'],
     ].map(([a, b, c]) => '<div class="' + c + '"><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join('');
     $('correoLabel').textContent = o ? 'Tu correo (te llega una copia)' : 'Tu correo (aquí te llega la giftcard)';
