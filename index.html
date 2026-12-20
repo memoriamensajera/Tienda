@@ -886,6 +886,11 @@
   .checkout-progress-fill{width:0%;height:100%;border-radius:99px;background:var(--blue-deep);transition:width .25s ease;}
   .checkout-progress-label{display:block;margin-top:6px;text-align:center;font-size:12.5px;color:#6b6b6b;}
   .checkout-error{margin-bottom:16px;padding:12px 14px;border:1px solid #F3D4D4;border-radius:8px;background:#FDF1F1;text-align:center;font-size:13px;color:var(--error);}
+  /* giftcard aplicada en la ficha del producto */
+  .gc-pill{padding:3px 10px;border-radius:99px;background:#D9F2E3;color:#17633A;font-size:12px;font-weight:700;white-space:nowrap;}
+  .gc-ficha-nota{margin:-2px 0 0;font-size:13.5px;font-weight:600;color:#2F7D52;}
+  .pack-ahorro-in.is-gc{background:#D9F2E3;color:#17633A;}
+  .pack-ahorro-in.is-dif{background:#FFF1C7;color:#7A5B00;}
   .pago-giftcard-nota{margin:0 0 18px;padding:13px 15px;border-radius:10px;background:#EAF7EF;color:#2F7D52;font-size:14px;line-height:1.5;}
   .pago-giftcard-nota b{color:#1f5e3c;}
   .submit-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:8px;border:none;border-radius:8px;background:var(--blue-deep);color:#fff;font-weight:700;font-size:16px;cursor:pointer;}
@@ -1229,12 +1234,13 @@
         <div class="price-row">
           <span class="price-final-wrap"><span class="price-final" id="priceFinal">$11.890</span><span class="price-estrella" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,0.0 58.9,11.0 71.7,5.0 74.9,18.7 89.1,18.8 86.0,32.6 98.7,38.9 90.0,50.0 98.7,61.1 86.0,67.4 89.1,81.2 74.9,81.3 71.7,95.0 58.9,89.0 50.0,100.0 41.1,89.0 28.3,95.0 25.1,81.3 10.9,81.2 14.0,67.4 1.3,61.1 10.0,50.0 1.3,38.9 14.0,32.6 10.9,18.8 25.1,18.7 28.3,5.0 41.1,11.0"/></svg><b id="priceStarPct">15%<br>OFF</b></span></span>
           <span class="price-prev" id="pricePrev">$13.990</span>
-          <span class="price-badges"><span class="price-badge" id="priceBadge">15% OFF</span><span class="price-badge-pack" id="pricePackBadge" hidden></span></span>
+          <span class="price-badges"><span class="price-badge" id="priceBadge">15% OFF</span><span class="gc-pill" id="gcPill" hidden>🎁 Giftcard aplicada</span><span class="price-badge-pack" id="pricePackBadge" hidden></span></span>
         </div>
+        <p class="gc-ficha-nota" id="gcFichaNota" hidden></p>
 
         <div class="sel-panel">
           <div class="packs packs-albumes" id="packs" role="group" aria-label="Cuántos álbumes distintos vas a armar"></div>
-          <p class="packs-nota">Cada álbum con sus propias 40 fotos y su portada.</p>
+          <p class="packs-nota" id="packsNota">Cada álbum con sus propias 40 fotos y su portada.</p>
         </div>
 
         <div class="extras">
@@ -4292,9 +4298,32 @@
   }
   $('priceBadge').textContent = Math.round((1 - precioPack(1) / PRODUCTO.precioAntes) * 100) + '% OFF';
 
+  // Pone un texto (ej. "Gratis") cortando cualquier animación de precio pendiente.
+  function fijarTexto(el, texto) {
+    const previo = animPrecio.get(el);
+    if (previo) { previo.cancelado = true; previo.anims.forEach((a) => a.cancel()); animPrecio.delete(el); }
+    el.textContent = texto;
+  }
   function renderPrecio(animar) {
     const n = pedido.meta;
     const extras = extrasVisibles();
+    // Giftcard aplicada: lo que cubre queda "Gratis"; si elige más álbumes, se ve la diferencia.
+    const gc = giftcardAplicada();
+    $('gcPill').hidden = !gc;
+    $('priceBadge').hidden = !!gc;
+    $('priceFinal').parentElement.querySelector('.price-estrella').hidden = !!gc;
+    $('gcFichaNota').hidden = !gc;
+    $('packsNota').textContent = gc ? 'Si eliges más álbumes, pagas solo la diferencia.' : 'Cada álbum con sus propias 40 fotos y su portada.';
+    if (gc) {
+      const dif = precioAlbumes(n) - precioAlbumes(Math.min(n, gc.valor)) + extras;
+      if (dif > 0) animarMonto($('priceFinal'), dif, animar); else fijarTexto($('priceFinal'), 'Gratis');
+      animarMonto($('pricePrev'), precioAlbumes(n) + extras, animar);
+      $('pricePackBadge').hidden = true;
+      $('gcFichaNota').textContent = 'Tu giftcard cubre ' + plural(gc.valor, 'álbum', 'álbumes') + ' y el envío.' + (dif > 0 ? ' Pagas solo la diferencia.' : '');
+      $('subFotos').textContent = 'Tus ' + (40 * n) + ' fotos';
+      $('productTitle').textContent = n > 1 ? n + ' Álbumes de 40 Fotos personalizadas' : 'Álbum de 40 Fotos personalizadas';
+      return;
+    }
     animarMonto($('priceFinal'), precioAlbumes(n) + extras, animar);
     animarMonto($('pricePrev'), PRODUCTO.precioAntes * n + extras, animar);
     const ahorro = n > 1 ? ahorroAlbumes(n) : 0;
@@ -4322,6 +4351,7 @@
   }
   function renderPacks() {
     const min = minimoMeta();
+    const gc = giftcardAplicada();
     $('packs').innerHTML = Object.keys(PRODUCTO.albumes).map(Number).map((n) => {
       const on = pedido.meta === n, bloqueado = n < min;
       return '<button type="button" class="pack' + (on ? ' is-on' : '') + (n === PRODUCTO.masPedido ? ' is-destacada' : '') + '" data-albumes="' + n + '" aria-pressed="' + on + '"' +
@@ -4329,8 +4359,12 @@
         (n === PRODUCTO.masPedido ? '<span class="pack-top">Más vendido</span>' : '') +
         '<span class="pack-cara"><span class="pack-ico">' + iconoAlbumes(n) + '</span>' +
         '<div class="pack-copias">' + plural(n, 'álbum', 'álbumes') + '</div>' +
-        '<div class="pack-precio">' + formatCLP(precioAlbumes(n)) + '</div>' +
-        (n > 1 ? '<span class="pack-ahorro-in">' + formatCLP(Math.round(precioAlbumes(n) / n)) + ' c/u</span>' : '<span class="pack-ahorro-in is-vacio">Precio normal</span>') +
+        (gc
+          ? (n <= gc.valor
+            ? '<div class="pack-precio">Gratis</div><span class="pack-ahorro-in is-gc">Con tu giftcard</span>'
+            : '<div class="pack-precio">+ ' + formatCLP(precioAlbumes(n) - precioAlbumes(gc.valor)) + '</div><span class="pack-ahorro-in is-dif">Pagas la diferencia</span>')
+          : '<div class="pack-precio">' + formatCLP(precioAlbumes(n)) + '</div>' +
+            (n > 1 ? '<span class="pack-ahorro-in">' + formatCLP(Math.round(precioAlbumes(n) / n)) + ' c/u</span>' : '<span class="pack-ahorro-in is-vacio">Precio normal</span>')) +
         '</span></button>';
     }).join('');
   }
