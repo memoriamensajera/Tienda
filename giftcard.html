@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- En pruebas: que Google no la indexe todavía (quitar cuando se lance). -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8CBHQJ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+<!-- Meta Pixel -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1018330134644523');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1018330134644523&ev=PageView&noscript=1"></noscript>
+<script>
+// Origen de la visita (para la columna "Origen" del pedido). Se guarda 30 días en este navegador.
+// Un clic en un anuncio siempre reemplaza lo anterior; una visita sin anuncio solo se guarda si no había nada.
+(function () {
+  try {
+    var p = new URLSearchParams(location.search), CLAVE = 'mm_origen', DIAS30 = 30 * 864e5;
+    var previo = null;
+    try { previo = JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) {}
+    if (previo && !(Date.now() - previo.t < DIAS30)) previo = null;
+    var limpio = function (s) { return String(s || '').replace(/[_+]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80); };
+    var texto = '';
+    var src = (p.get('utm_source') || '').toLowerCase();
+    if (src) {
+      var red = { fb: 'Facebook', ig: 'Instagram', msg: 'Messenger', an: 'Audience Network' }[src] || limpio(src);
+      var ubic = limpio(p.get('utm_placement')).replace(/^(facebook|instagram|messenger)\s*/i, '');
+      texto = [red + (ubic ? ' ' + ubic : ''), limpio(p.get('utm_term')), limpio(p.get('utm_content'))].filter(Boolean).join(' · ');
+    } else if (p.get('fbclid')) {
+      texto = 'Facebook/Instagram (sin datos del anuncio)';
+    } else if (!previo) {
+      var r = document.referrer, h = '';
+      try { h = r ? new URL(r).hostname : ''; } catch (e) {}
+      if (h && h.indexOf('memoriamensajera.cl') !== -1) h = '';
+      texto = !h ? 'Directo'
+        : /instagram\./.test(h) ? 'Instagram orgánico'
+        : /facebook\.|fb\.me|messenger\./.test(h) ? 'Facebook orgánico'
+        : /google\./.test(h) ? 'Google'
+        : /whatsapp|wa\.me/.test(h) ? 'WhatsApp'
+        : h.replace(/^www\./, '');
+    }
+    if (texto) localStorage.setItem(CLAVE, JSON.stringify({ texto: texto, t: Date.now() }));
+  } catch (e) {}
+})();
+</script>
+<title>Giftcard de Álbum de 40 Fotos con Envío Gratis | Memoria Mensajera</title>
+<meta name="description" content="Regala un álbum de 40 fotos personalizado con envío gratis a todo Chile. Quien lo recibe elige sus fotos y arma su portada. Válida por 1 año.">
+<link rel="canonical" href="https://memoriamensajera.cl/giftcard">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Memoria Mensajera">
+<meta property="og:title" content="Giftcard de Álbum de 40 Fotos con Envío Gratis | Memoria Mensajera">
+<meta property="og:description" content="Regala un álbum de 40 fotos personalizado con envío gratis. Quien lo recibe elige sus fotos y arma su portada.">
+<meta property="og:url" content="https://memoriamensajera.cl/giftcard">
+<meta property="og:image" content="https://memoriamensajera.cl/assets/img/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  /* =====================================================================
+     Base
+     ===================================================================== */
+  :root{
+    --blue-deep:#3B62C4;
+    --blue-bg:#AEE0F9;
+    --ink:#242424;
+    --paper:#FBFAF7;
+    --line:#E1E4E0;
+    --success:#2F9E63;
+    --error:#C43B3B;
+    --pink:#D63384;
+    --mint:#C7EDD9;
+    --mint-ink:#07474E;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+  main{max-width:1120px;margin:0 auto;padding:0 20px;}
+  .screen{display:none;}
+  .screen.is-active{display:block;}
+
+  /* =====================================================================
+     Banda de plazo de entrega (región del visitante + cuenta regresiva a Navidad)
+     ===================================================================== */
+  .promo{display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 12px;background:var(--blue-deep);color:#fff;font-size:14px;font-weight:700;line-height:1.3;}
+  .promo-texto{min-width:0;overflow:hidden;white-space:nowrap;}
+  .promo-pista{display:inline-block;}
+  .promo-pista span{display:inline-block;}
+  .promo-pista span + span{display:none;}
+  .promo.is-movil .promo-texto{flex:1;}
+  .promo.is-movil .promo-pista{animation:promoMueve 14s linear infinite;}
+  .promo.is-movil .promo-pista span{padding-right:48px;}
+  .promo.is-movil .promo-pista span + span{display:inline-block;}
+  @keyframes promoMueve{to{transform:translateX(-50%);}}
+  .promo-plazo{background:#006052;font-weight:400;}
+  .promo-plazo b{font-weight:700;}
+  .promo-reloj{flex:none;display:flex;gap:5px;}
+  .promo-reloj div{min-width:40px;padding:3px 5px;border-radius:7px;background:#fff;color:var(--blue-deep);text-align:center;line-height:1.05;}
+  .promo-reloj b{display:block;font-size:15px;font-variant-numeric:tabular-nums;}
+  .promo-reloj small{font-size:9px;font-weight:700;text-transform:uppercase;}
+  @media (prefers-reduced-motion:reduce){
+    .promo.is-movil .promo-pista{animation:none;}
+    .promo.is-movil .promo-texto{white-space:normal;font-size:12.5px;}
+    .promo.is-movil .promo-pista span{padding:0;}
+    .promo.is-movil .promo-pista span + span{display:none;}
+  }
+
+  /* =====================================================================
+     Header: logo (con gorro navideño) y carrito
+     ===================================================================== */
+  .site-header{position:relative;display:flex;justify-content:center;padding:15px 20px;border-bottom:1px solid var(--line);}
+  .logo{position:relative;display:inline-block;}
+  .logo img{height:55px;width:auto;}
+  .logo-gorro{position:absolute;left:3px;top:-17px;width:40px;height:32px;transform:scaleX(-1) rotate(8deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));}
+
+  .cart-btn{all:unset;cursor:pointer;position:absolute;right:max(16px,calc(50% - 540px));top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#9a9a9a;}
+  .cart-btn svg{width:27px;height:27px;}
+  .cart-btn.has-items{color:var(--ink);}
+  .cart-btn:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:8px;}
+  .cart-count{position:absolute;top:4px;right:2px;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font:700 11px/1 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;border:2px solid #fff;}
+  .cart-count.is-pop{animation:cartPop .7s cubic-bezier(.3,1.6,.5,1);}
+  @keyframes cartPop{0%{transform:scale(0);}55%{transform:scale(1.6);}75%{transform:scale(.88);}100%{transform:scale(1);}}
+  .cart-btn.is-shaking svg{animation:cartShake .28s ease-in-out infinite;}
+  @keyframes cartShake{0%,100%{transform:rotate(0);}25%{transform:rotate(-12deg) translateX(-1px);}75%{transform:rotate(12deg) translateX(1px);}}
+  .cart-rays{position:absolute;top:13px;right:11px;width:0;height:0;pointer-events:none;}
+  .cart-rays i{position:absolute;left:-1px;top:-1px;width:2px;height:7px;border-radius:2px;background:var(--pink);opacity:0;transform-origin:1px 1px;}
+  .cart-rays.is-on i{animation:cartRay .6s ease-out forwards;}
+  @keyframes cartRay{0%{opacity:0;transform:rotate(var(--r)) translateY(-6px) scaleY(.4);}25%{opacity:1;}100%{opacity:0;transform:rotate(var(--r)) translateY(-17px) scaleY(1);}}
+  @media (prefers-reduced-motion:reduce){.cart-count.is-pop,.cart-btn.is-shaking svg,.cart-rays.is-on i{animation:none;}}
+
+  /* =====================================================================
+     Producto
+     ===================================================================== */
+  .product{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;padding:48px 0 0;align-items:start;}
+  .product-info{min-width:0;padding-top:4px;padding-bottom:10px;}
+  /* Escritorio/tablet: la galería queda fija (sticky) mientras se baja por la columna
+     derecha. Ningún ancestro de .gallery puede tener overflow (rompe el sticky). */
+  @media (min-width:861px){
+    .product{padding-bottom:8px;}
+    .gallery{position:sticky;top:24px;align-self:start;}
+    .gallery-main{max-height:calc(100vh - 150px);}
+  }
+  @media (max-width:860px){
+    .product{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0 0;}
+  }
+
+  /* galería */
+  .gallery{min-width:0;padding-bottom:10px;}
+  .gallery-main{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:#EFEDE6;touch-action:pan-y;}
+  .gallery-main img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;}
+  .gallery-thumbs-wrap{position:relative;margin-top:12px;}
+  .gallery-thumbs-wrap::before,.gallery-thumbs-wrap::after{content:"";position:absolute;top:0;bottom:2px;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1;}
+  .gallery-thumbs-wrap::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(251,250,247,0));}
+  .gallery-thumbs-wrap::after{right:0;background:linear-gradient(270deg,var(--paper),rgba(251,250,247,0));}
+  .gallery-thumbs-wrap.fade-left::before,.gallery-thumbs-wrap.fade-right::after{opacity:1;}
+  .gallery-thumbs{display:flex;gap:10px;max-width:100%;padding-bottom:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(36,36,36,.14) transparent;}
+  .gallery-thumbs::-webkit-scrollbar{height:3px;}
+  .gallery-thumbs::-webkit-scrollbar-track{background:transparent;}
+  .gallery-thumbs::-webkit-scrollbar-thumb{background:rgba(36,36,36,.14);border-radius:99px;}
+  .gallery-thumbs button{all:unset;flex:none;width:74px;height:74px;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:#EFEDE6;}
+  .gallery-thumbs button.is-active{border-color:var(--blue-deep);}
+  .gallery-thumbs img{width:100%;height:100%;object-fit:cover;}
+
+  /* "Stock limitado" sobre la foto, con punto pulsante */
+  .stock-pill{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 11px 6px 10px;border-radius:99px;background:#EAF7EF;color:#2F7D52;font:600 12.5px/1 'Inter',sans-serif;}
+  .stock-dot{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--success);}
+  .stock-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--success);animation:stockPulse 1.8s ease-out infinite;}
+  @keyframes stockPulse{0%{transform:scale(1);opacity:.55;}80%,100%{transform:scale(3.2);opacity:0;}}
+  @media (prefers-reduced-motion:reduce){.stock-dot::after{animation:none;}}
+
+  /* título, estrellas y precio */
+  .product-stars{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:13px;color:#6b6b6b;}
+  .product-stars b{color:#F2B01E;letter-spacing:1.5px;font-size:15px;}
+  .product-title{font-family:'Instrument Serif',serif;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 14px;color:var(--ink);}
+  .price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;row-gap:6px;margin-bottom:10px;}
+  .price-final{display:inline-block;font-size:26px;font-weight:700;color:var(--blue-deep);}
+  .price-prev{display:inline-block;font-size:16px;font-weight:500;color:#6b6b6b;text-decoration:line-through;}
+  .price-badges{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+  .price-badge{padding:3px 9px;border-radius:99px;background:var(--blue-bg);color:#1c3f91;font-size:12px;font-weight:600;}
+  .price-badge-pack{padding:3px 9px;border-radius:99px;background:var(--blue-bg);color:#1c3f91;font-size:12px;font-weight:700;letter-spacing:-.25px;}
+
+  /* copias (packs) y color de tapa */
+  .option-label{margin:34px 0 12px;font-size:14px;font-weight:600;}
+  .option-label span{font-weight:400;color:#6b6b6b;}
+  .option-note{margin-left:6px;font-size:11.5px;color:#9a9a9a;}
+  .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px;}
+  .pack{all:unset;box-sizing:border-box;position:relative;cursor:pointer;text-align:center;padding:16px 4px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-family:'Inter',sans-serif;}
+  .pack.is-on{border-color:var(--blue-deep);background:#F4F8FD;}
+  .pack:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .pack-copias{margin-bottom:2px;font-size:16px;font-weight:700;}
+  .pack-precio{font-size:12.5px;font-weight:500;color:#4a4a4a;}
+  .pack-ahorro{position:absolute;top:-9px;right:10px;padding:2px 7px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-size:10.5px;font-weight:700;white-space:nowrap;}
+  .colors{display:flex;gap:10px;margin:0 0 32px;}
+  .swatch{all:unset;position:relative;overflow:hidden;cursor:pointer;width:28px;height:28px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);}
+  .swatch.is-on{box-shadow:0 0 0 2px var(--blue-deep);}
+  .swatch:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;}
+  .swatch.is-agotado{cursor:not-allowed;opacity:.55;}
+  .swatch.is-agotado::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#8f8f8f;transform:translateX(-50%) rotate(45deg);}
+
+  /* extras del álbum: papel de regalo y carta (mismas cajas en la ficha y en el pago) */
+  .extras{margin-bottom:26px;}
+  .carta-box{margin:0 0 10px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;transition:border-color .2s,background .2s;}
+  .carta-box.is-on{border-color:var(--blue-deep);}
+  .carta-head{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;}
+  .carta-icon{flex:none;width:30px;height:30px;border-radius:50%;background:rgb(218 239 255);color:var(--blue-deep);display:flex;align-items:center;justify-content:center;}
+  .carta-icon svg{width:16px;height:16px;}
+  .carta-title{flex:1;margin:0;font-size:13.5px;line-height:1.35;font-weight:600;color:#26407f;}
+  .carta-price .precio-tachado{font-weight:500;color:#8a8a8a;margin-right:4px;}
+  .carta-price .gratis-tag{display:inline-block;background:#d6f0e3;color:#006052;font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:20px;vertical-align:1px;}
+  .carta-price{flex:none;font-size:13.5px;font-weight:700;color:var(--blue-deep);white-space:nowrap;}
+  .carta-pill{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-size:11px;font-weight:700;vertical-align:1px;}
+  .carta-switch{position:relative;flex:none;width:42px;height:24px;}
+  .carta-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1;}
+  .carta-switch-track{position:absolute;inset:0;border-radius:99px;background:#c6cbd6;transition:background .2s;}
+  .carta-switch-track::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s;}
+  .carta-switch input:checked + .carta-switch-track{background:var(--blue-deep);}
+  .carta-switch input:checked + .carta-switch-track::after{transform:translateX(18px);}
+  .carta-switch input:focus-visible + .carta-switch-track{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .carta-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;}
+  .carta-box.is-on .carta-body{grid-template-rows:1fr;}
+  .carta-body-inner{overflow:hidden;min-height:0;}
+  .carta-fields{margin:0 12px 12px;border:1px solid #b9c8ee;border-radius:8px;background:#fff;overflow:hidden;}
+  .carta-fields:focus-within{border-color:var(--blue-deep);}
+  .carta-msg{display:block;width:100%;min-height:78px;resize:vertical;border:0;outline:0;padding:12px 14px 4px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:transparent;}
+  .carta-count{display:block;padding:0 14px 8px;text-align:right;font-size:11.5px;color:#8f8f8f;}
+  .carta-sign-row{display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid #dfe5f4;}
+  .carta-sign{flex:1;min-width:0;padding:11px 0;border:0;outline:0;background:transparent;font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;color:var(--ink);}
+  .carta-sign-row .carta-count{padding:0;white-space:nowrap;}
+  .carta-save{all:unset;flex:none;cursor:pointer;width:30px;height:30px;border-radius:50%;background:var(--blue-deep);color:#fff;display:flex;align-items:center;justify-content:center;}
+  .carta-save svg{width:16px;height:16px;}
+  .carta-save:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .carta-err{padding:0 14px 8px;font-size:12px;color:var(--error);}
+  .carta-lista{appearance:none;width:calc(100% - 24px);font:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:8px;margin:0 12px 12px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;}
+  .carta-lista-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#2FA866;box-shadow:0 0 0 3px #DDF3E6;}
+  .carta-lista-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:600;color:#2F7D52;}
+  .carta-lista-txt small{font-weight:400;color:#6b6b6b;}
+  .carta-lista-edit{font-size:12.5px;color:var(--blue-deep);text-decoration:underline;}
+  @media (prefers-reduced-motion:reduce){.carta-body,.carta-switch-track,.carta-switch-track::after{transition:none;}}
+
+  /* plazo de entrega y calculadora de envío */
+  .ship-note{display:flex;align-items:center;gap:12px;margin:30px 0 26px;padding:0 2px;color:#3d7f74;}
+  .ship-note-icon{flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:2px 14px 2px 0;border-right:1px solid rgba(61,127,116,.35);color:#3d7f74;}
+  .ship-note-icon svg{width:24px;height:24px;}
+  .ship-note p{margin:0;font-size:13.5px;line-height:1.45;color:#3d7f74;}
+  .ship-note p strong{color:#2c6a60;}
+  .calc-envio{min-width:0;}
+  .calc-envio label{margin-right:4px;}
+  .ship-note p.calc-envio-frase{margin-top:12px;line-height:1.7;}
+  .calc-envio-select{position:relative;display:inline-block;vertical-align:1px;}
+  .calc-envio-select select{appearance:none;-webkit-appearance:none;max-width:100%;height:21px;padding:0 24px 0 10px;border:0;border-radius:999px;background:#2c6a60;font:inherit;font-size:12.5px;line-height:21px;font-weight:600;color:#F2FAF7;cursor:pointer;}
+  .calc-envio-select select option{color:#2c2c2c;background:#fff;}
+  .calc-envio-select::after{content:"";position:absolute;right:10px;top:6px;width:4px;height:4px;border-right:2px solid #F2FAF7;border-bottom:2px solid #F2FAF7;transform:rotate(45deg);pointer-events:none;}
+  .calc-envio-select select:focus-visible{outline:2px solid #2c6a60;outline-offset:2px;}
+  .calc-envio-result{margin-left:4px;}
+  .calc-envio-result strong{color:#2c6a60;}
+
+  /* ficha técnica */
+  details.spec{padding:14px 0;border-top:1px solid var(--line);}
+  details.spec:last-of-type{border-bottom:1px solid var(--line);}
+  details.spec summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;font-weight:600;font-size:15px;}
+  details.spec summary::-webkit-details-marker{display:none;}
+  details.spec summary::after{content:"+";font-size:20px;font-weight:400;color:var(--blue-deep);}
+  details.spec[open] summary::after{content:"–";}
+  .spec-body{padding-top:12px;font-size:14px;line-height:1.7;color:#4A4A4A;}
+  .spec-body ul{margin:0;padding-left:18px;}
+  .spec-body li{margin-bottom:4px;}
+
+  /* encabezado del armador */
+  .album-wizard-heading{margin:26px 0 14px;}
+  .album-wizard-kicker{margin:0;font-size:13px;font-weight:600;color:var(--blue-deep);}
+  .album-resume-note{margin:6px 0 0;font-size:12.5px;color:#6b6b6b;}
+  .album-resume-note button{all:unset;cursor:pointer;color:var(--blue-deep);text-decoration:underline;font-weight:600;}
+
+  /* =====================================================================
+     Armador del álbum (wizard)
+     ===================================================================== */
+  .album-wizard{
+    --blue-bg-deep:#3B62C4;
+    --blue-text:#3B62C4;
+    --radius-lg:22px;
+    --radius-btn:8px;
+    position:relative;
+    display:flex;flex-direction:column;
+    width:100%;max-width:511px;height:686px;
+    margin:0 auto;padding:16px 16px 22px;
+    border-radius:9px;background:var(--blue-bg);
+    overflow-x:hidden;overflow-y:auto;
+    font-family:'Inter',sans-serif;
+    scroll-margin-top:24px;
+    transition:background .35s ease;
+  }
+  .album-wizard *{box-sizing:border-box;}
+  .album-wizard.album-step-3,.album-wizard.album-step-0{background:var(--blue-bg-deep);}
+  .album-wizard input[type=file]{display:none;}
+
+  /* progreso y paneles */
+  .album-wizard .album-progress-bar{display:flex;gap:10px;margin-bottom:18px;}
+  .album-wizard .album-progress-bar span{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.35);transition:background .3s ease;}
+  .album-wizard .album-progress-bar span.album-is-done{background:#fff;}
+  .album-wizard .album-panel{display:none;flex:1;flex-direction:column;min-height:0;opacity:0;transition:opacity .22s ease;}
+  .album-wizard .album-panel.album-is-active{display:flex;}
+  .album-wizard .album-panel.album-is-active.album-is-shown{opacity:1;}
+  .album-wizard .album-title{margin:0 0 40px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,11vw,60px);line-height:90%;text-align:center;color:var(--blue-text);}
+  .album-wizard [data-panel="1"] .album-title,.album-wizard [data-panel="2"] .album-title{font-size:clamp(44px,13vw,64px);}
+  .album-wizard .album-hint{margin:0 0 5px;font-size:14px;text-align:center;color:var(--blue-text);}
+
+  /* inicio: nombre y correo, recuperando y álbum vencido (pasos 0, L y E) */
+  .album-wizard .album-start-wrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px 24px;}
+  .album-wizard .album-start-simbolo{width:68px;height:auto;margin:0 0 18px;}
+  .album-wizard .album-start-eyebrow{margin:0 0 10px;font-size:14px;text-align:center;color:#fff;}
+  .album-wizard .album-start-title{margin:0 0 30px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,12.5vw,70px);line-height:90%;text-align:center;color:var(--blue-bg);}
+  .album-wizard .album-start-form{display:grid;gap:10px;width:100%;max-width:380px;}
+  .album-wizard .album-start-form input{width:100%;height:50px;padding:0 16px;border:0;border-radius:var(--radius-btn);background:#fff;font-family:'Inter',sans-serif;font-size:16px;color:var(--ink);}
+  .album-wizard .album-start-form input::placeholder{color:#8f9bb8;}
+  .album-wizard .album-start-form input:focus{outline:none;box-shadow:0 0 0 3px rgba(174,224,249,.75);}
+  .album-wizard .album-start-err{margin:0;font-size:13px;text-align:center;color:#FFE1E1;}
+  .album-wizard .album-start-btn{width:100%;height:50px;margin-top:4px;border:none;border-radius:var(--radius-btn);background:var(--ink);color:#fff;font-weight:700;font-size:16px;font-family:'Inter',sans-serif;cursor:pointer;transition:opacity .15s;}
+  .album-wizard .album-start-btn.is-off{opacity:.4;}
+  .album-wizard .album-start-legal{margin:18px 0 0;font-size:12px;line-height:1.5;text-align:center;color:rgba(255,255,255,.72);}
+  .album-wizard .album-exp-texto{max-width:340px;margin:0 0 22px;font-size:14px;line-height:1.6;text-align:center;color:rgba(255,255,255,.88);}
+  .album-wizard .album-loader-ring{width:38px;height:38px;margin-bottom:18px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:album-spin .8s linear infinite;}
+
+  /* aviso "Álbum 1 en tu carrito" y etiqueta del álbum que se arma */
+  .album-wizard .album-saved{display:flex;align-items:center;gap:9px;margin-bottom:10px;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.65);color:#1c3f91;font-size:12.5px;}
+  .album-wizard .album-saved img{width:26px;height:36px;object-fit:cover;border-radius:3px;background:#fff;}
+  .album-wizard .album-saved-txt{flex:1;}
+  .album-wizard .album-saved-ok{font-weight:700;color:var(--success);}
+  .album-wizard .album-chip{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:99px;background:#E6F1FB;color:var(--blue-deep);font-size:11px;font-weight:600;}
+
+  /* paso 1: subir fotos */
+  .album-wizard .album-upload-card{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:18px;border-radius:var(--radius-lg);background:#fff;}
+  .album-wizard .album-upload-card.album-is-dragover{
+    background-image:
+      repeating-linear-gradient(90deg,var(--blue-text) 0 8px,transparent 0 16px),
+      repeating-linear-gradient(90deg,var(--blue-text) 0 8px,transparent 0 16px),
+      repeating-linear-gradient(0deg,var(--blue-text) 0 8px,transparent 0 16px),
+      repeating-linear-gradient(0deg,var(--blue-text) 0 8px,transparent 0 16px);
+    background-position:0 0,0 100%,0 0,100% 0;
+    background-size:16px 2px,16px 2px,2px 16px,2px 16px;
+    background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+    animation:album-marching-ants .6s linear infinite;
+  }
+  .album-wizard .album-upload-card.album-is-dragover [data-empty-state],
+  .album-wizard .album-upload-card.album-is-dragover [data-filled-state]{opacity:.35;transition:opacity .15s ease;}
+  @keyframes album-marching-ants{to{background-position:16px 0,-16px 100%,0 -16px,100% 16px;}}
+  .album-wizard .album-upload-card.album-is-empty{justify-content:center;align-items:center;gap:16px;text-align:center;}
+  .album-wizard .album-upload-card.album-is-empty.album-is-dragover{border-color:transparent;}
+  .album-wizard .album-filled-state{display:flex;flex-direction:column;flex:1;min-height:0;}
+  .album-wizard .album-status-header{display:flex;align-items:center;}
+  .album-wizard .album-status-box{flex:0 1 70%;display:flex;align-items:center;justify-content:flex-start;gap:8px;font-size:14px;font-weight:500;color:var(--blue-text);}
+  .album-wizard .album-counter-box{flex:0 1 30%;display:flex;justify-content:flex-end;align-items:center;}
+  .album-wizard .album-ring{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #BFD6F5;border-top-color:var(--blue-text);animation:album-spin .8s linear infinite;}
+  .album-wizard .album-dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--blue-text);}
+  .album-wizard .album-dot.album-is-filled{background:var(--blue-text);}
+  @keyframes album-spin{to{transform:rotate(360deg);}}
+  .album-wizard .album-counter{font-weight:800;font-size:33px;color:var(--blue-text);opacity:.3;}
+  .album-wizard .album-select-btn{display:flex;align-items:center;justify-content:center;width:90%;max-width:100%;height:50px;padding:0 28px;border:none;border-radius:var(--radius-btn);background:var(--ink);color:#fff;font-weight:700;font-size:16px;white-space:nowrap;cursor:pointer;}
+  .album-wizard .album-grid{
+    flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));grid-auto-rows:min-content;
+    gap:8px;align-content:start;padding-right:6px;overflow-x:hidden;overflow-y:auto;
+    scrollbar-width:thin;scrollbar-color:#9fb4c6 #eef3f6;
+  }
+  .album-wizard .album-grid::-webkit-scrollbar{width:6px;height:6px;}
+  .album-wizard .album-grid::-webkit-scrollbar-track{background:#eef3f6;border-radius:99px;}
+  .album-wizard .album-grid::-webkit-scrollbar-thumb{background:#9fb4c6;border-radius:99px;}
+  .album-wizard .album-tile{position:relative;min-width:0;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:#eef3f6;border:2px solid transparent;cursor:pointer;user-select:none;-webkit-user-select:none;}
+  .album-wizard .album-tile img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;}
+  .album-wizard .album-tile.album-is-uploading img{opacity:.55;}
+  .album-wizard .album-tile.album-is-selected{border-color:var(--ink);}
+  .album-wizard .album-tile.album-is-selected.album-is-draggable{cursor:grab;touch-action:none;}
+  .album-wizard .album-tile.album-is-selected.album-is-draggable.album-is-dragging{cursor:grabbing;}
+  .album-wizard .album-badge{position:absolute;top:5px;left:5px;padding:2px 6px;border-radius:5px;background:#111;color:#fff;font-size:.6rem;font-weight:600;}
+  .album-wizard .album-badge.album-is-error{background:#E4572E;}
+  .album-wizard .album-check{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:4px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.6rem;}
+  .album-wizard .album-overlay{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;padding-bottom:8px;background:rgba(0,0,0,.4);}
+  .album-wizard .album-tile.album-is-selected .album-overlay{display:flex;}
+  .album-wizard .album-tile-actions{display:flex;gap:6px;}
+  .album-wizard .album-icon-btn{flex:none;width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;}
+  .album-wizard .album-icon-btn svg{width:14px;height:14px;}
+  .album-wizard .album-icon-btn-danger{background:#E4572E;color:#fff;}
+  .album-wizard .album-add-tile{display:flex;align-items:center;justify-content:center;background:#f1f5f8;border:1.5px dashed #c7d8e6;color:#9fb4c6;font-size:1.6rem;}
+  .album-wizard .album-cta-row{display:flex;justify-content:flex-end;margin-top:16px;}
+  .album-wizard .album-btn{display:flex;align-items:center;justify-content:center;height:50px;padding:0 26px;border:none;border-radius:var(--radius-btn);font-family:'Inter',sans-serif;font-weight:400;font-size:16px;cursor:pointer;}
+  .album-wizard .album-btn-primary{background:var(--ink);color:#fff;}
+  .album-wizard .album-btn-primary:disabled{background:#DBF0FF;color:rgba(255,255,255,.9);cursor:not-allowed;}
+  .album-wizard .album-panel[data-panel="1"] .album-cta-row .album-btn{width:100%;}
+
+  /* paso 2: portada */
+  .album-wizard .album-step2-actions{display:flex;gap:14px;align-items:stretch;margin-top:auto;}
+  .album-wizard .album-btn-back-square{flex:none;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ink);border-radius:var(--radius-btn);background:transparent;color:var(--ink);cursor:pointer;}
+  .album-wizard .album-btn-cover-select{flex:1;height:50px;display:flex;align-items:center;justify-content:center;border:none;border-radius:var(--radius-btn);background:var(--ink);color:#fff;font-family:'Inter',sans-serif;font-weight:400;font-size:16px;cursor:pointer;}
+  .album-wizard .album-stamp-zone{position:relative;height:340px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;touch-action:pan-y;}
+  .album-wizard .album-ghost-photo{position:absolute;display:none;width:130px;height:190px;border-radius:4px;overflow:hidden;opacity:.45;filter:blur(1.5px) grayscale(.3);}
+  .album-wizard .album-ghost-photo.album-is-visible{display:block;}
+  .album-wizard .album-ghost-photo.album-next{right:2%;transform:rotate(4deg);}
+  .album-wizard .album-ghost-photo.album-prev{left:2%;transform:rotate(-4deg);}
+  .album-wizard .album-ghost-photo img{width:100%;height:100%;object-fit:cover;}
+  .album-wizard .album-stamp-frame{position:relative;z-index:2;width:190px;aspect-ratio:470/749;user-select:none;}
+  .album-wizard .album-stamp-frame-bg{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none;}
+  .album-wizard .album-stamp-photo-mask{position:absolute;top:7%;left:8%;z-index:2;width:84%;height:86%;overflow:hidden;border-radius:2px;}
+  .album-wizard .album-stamp-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .album-wizard .album-stamp-edit-canvas{position:absolute;inset:0;z-index:2;display:none;width:100%;height:100%;}
+  .album-wizard .album-stamp-photo-mask.album-is-editing{touch-action:none;}
+  .album-wizard .album-stamp-photo-mask.album-is-editing .album-stamp-edit-canvas{display:block;}
+  .album-wizard .album-stamp-edit{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;padding-bottom:10px;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s ease;}
+  .album-wizard .album-stamp-edit.album-is-visible{opacity:1;}
+  .album-wizard .album-stamp-edit .album-zoom-row,.album-wizard .album-stamp-edit .album-tile-actions{pointer-events:auto;}
+  .album-wizard .album-zoom-row{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.95);}
+  .album-wizard .album-zoom-row button{flex:none;width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:none;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1;cursor:pointer;}
+  .album-wizard .album-zoom-row button:disabled{opacity:.35;cursor:not-allowed;}
+  .album-wizard .album-zoom-label{min-width:32px;text-align:center;font-size:11px;font-weight:700;color:var(--ink);}
+  .album-wizard .album-stamp-nav{position:absolute;top:50%;z-index:3;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);border:none;border-radius:50%;background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;}
+  .album-wizard .album-stamp-nav.album-prev{left:6%;}
+  .album-wizard .album-stamp-nav.album-next{right:6%;}
+  .album-wizard .album-stamp-nav svg{width:18px;height:18px;}
+
+  /* paso 3: listo para comprar */
+  .album-wizard .album-eyebrow{margin:0 0 8px;font-size:14px;text-align:center;color:#fff;}
+  .album-wizard .album-final-title{margin:28px 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(32px,9vw,56px);line-height:90%;text-align:center;color:var(--blue-bg);}
+  .album-wizard .album-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .album-wizard .album-group{position:relative;width:auto;height:min(100%,270px);aspect-ratio:285/400;}
+  .album-wizard .album-bg{position:absolute;inset:0;z-index:2;width:100%;height:100%;border-radius:2px;box-shadow:0 5px 17px rgba(0,0,0,.25);}
+  .album-wizard .album-cover-photo{position:absolute;left:35.5%;top:30%;z-index:1;width:29%;height:37%;object-fit:cover;}
+  .album-wizard .album-decor-stamps{position:absolute;left:-50%;top:-10%;z-index:3;width:80%;transform:rotate(-6deg);opacity:.95;}
+  .album-wizard .album-decor-letras{position:absolute;right:-70%;bottom:-5%;z-index:1;width:75%;transform:rotate(314deg);}
+  .album-wizard .album-final-actions{display:flex;gap:10px;align-items:stretch;width:100%;max-width:500px;margin:16px auto 0;}
+  .album-wizard .album-btn-back-icon{flex:none;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:1px solid #fff;border-radius:var(--radius-btn);background:transparent;color:#fff;cursor:pointer;}
+  .album-wizard .album-btn-buy{flex:1;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:var(--radius-btn);background:#fff;color:var(--blue-text);font-family:'Inter',sans-serif;font-weight:700;font-size:16px;cursor:pointer;}
+  .album-wizard .album-btn-buy svg{flex:none;width:20px;height:20px;}
+  .album-wizard .album-btn-otro{all:unset;box-sizing:border-box;display:block;width:100%;max-width:500px;height:46px;margin:10px auto 0;padding:0 12px;border-radius:8px;background:#2A4A9E;color:#fff;font:600 14.5px/46px 'Poppins','Inter',sans-serif;text-align:center;white-space:nowrap;overflow:hidden;cursor:pointer;}
+  .album-wizard .album-btn-otro:hover{background:#233f88;}
+  .album-wizard .album-btn-otro:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  .album-wizard .album-btn-otro .t-corto{display:none;}
+  .album-wizard .album-btn-otro.is-narrow .t-largo{display:none;}
+  .album-wizard .album-btn-otro.is-narrow .t-corto{display:inline;}
+  .album-wizard .album-max{margin:12px 0 0;font-size:12px;text-align:center;color:#D6ECFB;}
+  .album-wizard .album-cart-error{margin-top:10px;font-size:.85rem;text-align:center;color:#c62828;}
+
+  /* recuperar álbumes quitados (píldoras en la esquina) */
+  .album-wizard .album-recover{position:absolute;right:10px;top:10px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .album-wizard .album-recover.is-wizard{top:30px;}
+  .album-recover-pill{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:8px;padding:7px 11px 7px 9px;border-radius:99px;background:var(--ink);color:#fff;font:600 12px/1 'Inter',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:recoverIn .35s ease;transition:padding .35s ease,gap .35s ease;}
+  .album-recover-pill svg{flex:none;width:16px;height:16px;}
+  .album-recover-pill span{max-width:220px;overflow:hidden;white-space:nowrap;transition:max-width .35s ease,opacity .25s ease,margin .35s ease,padding .35s ease;}
+  .album-recover-pill .x{margin-left:4px;padding:0 2px;font-weight:400;opacity:.6;}
+  .album-recover-pill.is-mini{gap:0;padding:8px;}
+  .album-recover-pill.is-mini span{max-width:0;margin:0;padding:0;opacity:0;}
+  .album-recover-pill:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+  @media (hover:hover){
+    .album-recover-pill.is-mini:hover{gap:8px;padding:7px 11px 7px 9px;}
+    .album-recover-pill.is-mini:hover span{max-width:220px;opacity:1;}
+  }
+  @keyframes recoverIn{from{transform:translateY(16px);opacity:0;}}
+
+  /* confeti, toast y capa de "guardando fotos" */
+  .album-wizard .album-confetti{position:absolute;inset:0;z-index:35;overflow:hidden;pointer-events:none;}
+  .album-wizard .album-confetti-piece{position:absolute;top:-12px;border-radius:1px;animation-name:album-confetti-fall;animation-timing-function:cubic-bezier(.2,.6,.4,1);animation-fill-mode:forwards;}
+  @keyframes album-confetti-fall{
+    0%{transform:translate(0,0) rotate(0deg);opacity:1;}
+    60%{transform:translate(var(--drift),var(--land-y)) rotate(var(--rotate-end));opacity:1;}
+    100%{transform:translate(var(--drift),var(--land-y)) rotate(var(--rotate-end));opacity:0;}
+  }
+  .album-wizard .album-toast{position:absolute;left:14px;right:14px;bottom:14px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #F0C48A;border-radius:10px;background:#FFF4E5;color:#7A3E00;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;}
+  .album-wizard .album-toast.album-is-visible{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .album-wizard .album-toast button{flex:none;border:none;background:none;color:#7A3E00;font-family:'Inter',sans-serif;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer;}
+  .album-wizard .album-upload-overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(36,36,36,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  .album-wizard .album-upload-overlay.album-is-visible{opacity:1;pointer-events:auto;}
+  .album-wizard .album-upload-box{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(280px,82%);padding:30px 26px;border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.22);}
+  .album-wizard .album-upload-progress{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;}
+  .album-wizard .album-upload-bar-track{width:100%;height:8px;border-radius:99px;background:#E7EEFA;overflow:hidden;}
+  .album-wizard .album-upload-bar-fill{width:0%;height:100%;border-radius:99px;background:var(--blue-text);transition:width .3s ease;}
+  .album-wizard .album-upload-text{margin:0;font-size:13px;font-weight:600;text-align:center;color:var(--blue-text);}
+  .album-wizard .album-upload-check{display:none;width:52px;height:52px;border-radius:50%;background:var(--blue-text);color:#fff;align-items:center;justify-content:center;}
+  .album-wizard .album-upload-check svg{width:26px;height:26px;}
+  .album-wizard .album-upload-box.album-is-done .album-upload-progress{display:none;}
+  .album-wizard .album-upload-box.album-is-done .album-upload-check{display:flex;animation:album-pop .4s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes album-pop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+  /* =====================================================================
+     Cómo imprimir tus fotos (acordeón con video)
+     ===================================================================== */
+  .howto{margin:64px 0 0;border-radius:16px;background:#fff;overflow:hidden;}
+  .howto-title{margin:0;font:inherit;}
+  .howto-head{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:flex-start;gap:18px;padding:22px 28px;background:#B9E7FD;cursor:pointer;transition:filter .25s ease;}
+  .howto-head:hover{filter:brightness(1.02);}
+  .howto-head:focus-visible{outline:2px solid var(--blue-deep);outline-offset:-4px;border-radius:9px;}
+  .howto-head-text{flex:1;display:block;min-width:0;}
+  .howto-title-text{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:30px;line-height:1.15;letter-spacing:-.015em;color:#2F56BD;}
+  .howto-title-text em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.16em;letter-spacing:0;color:#0B6E57;}
+  .howto-title-text .t-mobile{display:none;}
+  .howto-sello{flex:none;width:52px;height:52px;transform:rotate(-4deg);}
+  .howto-sello svg{display:block;width:100%;height:100%;}
+  .howto-pildora{flex:none;padding:10px 18px;border-radius:999px;background:#2F56BD;color:#fff;font:600 14.5px 'Poppins',sans-serif;}
+  .howto-toggle{flex:none;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:2px solid #2F56BD;border-radius:50%;background:#fff;color:#2F56BD;transition:background .25s ease,color .25s ease;}
+  .howto-toggle svg{width:18px;height:18px;transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .howto-head:hover .howto-toggle,.howto.is-open .howto-toggle{background:#2F56BD;color:#fff;}
+  .howto.is-open .howto-toggle svg{transform:rotate(135deg);}
+  /* el panel anima su altura real (0fr -> 1fr) sin medir nada con JS */
+  .howto-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1);}
+  .howto.is-open .howto-panel{grid-template-rows:1fr;}
+  .howto-panel-inner{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s linear .55s;}
+  .howto.is-open .howto-panel-inner{visibility:visible;transition-delay:0s;}
+  .howto-content{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center;padding:6px 32px 36px;}
+  .howto-video{grid-column:1;grid-row:1;min-width:0;}
+  .howto-body{grid-column:2;grid-row:1;min-width:0;}
+  /* video: portada que al tocarla carga el video (9:16) */
+  .video-box{position:relative;aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:rgb(218 239 255);border:1px solid var(--blue-bg);}
+  .video-facade{all:unset;box-sizing:border-box;position:absolute;inset:0;display:block;cursor:pointer;overflow:hidden;}
+  .video-facade[hidden]{display:none;}
+  .video-facade video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none;transition:transform .7s cubic-bezier(.22,1,.36,1);}
+  .video-facade::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,63,145,.5),rgba(28,63,145,0) 55%);}
+  .video-facade:hover video{transform:scale(1.05);}
+  .video-facade:hover .video-play{transform:scale(1.1);}
+  .video-facade:focus-visible{outline:3px solid var(--blue-deep);outline-offset:-3px;}
+  .video-play{position:absolute;left:50%;top:50%;z-index:1;width:70px;height:70px;margin:-35px 0 0 -35px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;color:var(--blue-deep);box-shadow:0 6px 24px rgba(28,63,145,.28);transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s ease;}
+  .video-play svg{width:28px;height:28px;margin-left:3px;}
+  .video-label{position:absolute;left:12px;right:12px;bottom:16px;z-index:1;text-align:center;color:#fff;font-weight:700;font-size:14.5px;}
+  .video-box iframe,.video-box video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;}
+  .video-box video{object-fit:cover;}
+  /* ya iniciado: el botón queda como capa transparente (click = pausa/play) y deja libre la barra de controles */
+  .video-box.is-started .video-facade video,.video-box.is-started .video-label{opacity:0;visibility:hidden;}
+  .video-box.is-started .video-facade::after{opacity:0;}
+  .video-box.is-started .video-facade{z-index:2;bottom:64px;}
+  .video-box.is-started .video-play{top:calc(50% + 32px);}
+  .video-box.is-started.is-playing .video-play{opacity:0;transform:scale(.6);pointer-events:none;}
+  .video-box.is-started .video-facade:hover video{transform:none;}
+  .video-soon{margin:10px 0 0;text-align:center;font-size:13px;font-weight:600;color:var(--blue-deep);}
+  .howto-intro{max-width:54ch;margin:0 0 22px;font-size:15.5px;line-height:1.6;color:#4A4A4A;}
+  .howto-steps{display:grid;gap:10px;margin:0 0 20px;padding:0;list-style:none;counter-reset:paso;}
+  .howto-steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:14px 16px;border-radius:9px;background:rgb(218 239 255);counter-increment:paso;}
+  .howto-steps li::before{content:counter(paso);width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#fff;color:#E0709A;font-weight:700;font-size:17px;}
+  .howto-steps h3{margin:0 0 3px;font-size:16px;font-weight:700;color:#1c3f91;}
+  .howto-steps p{margin:0;font-size:14px;line-height:1.55;color:#3b62c4;}
+  .howto-gift{margin:0 0 22px;font-size:14px;line-height:1.55;color:#4A4A4A;}
+  .howto-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border:1.5px solid var(--blue-deep);border-radius:9px;background:#fff;color:var(--blue-deep);text-decoration:none;font-weight:700;font-size:15.5px;}
+  .howto-cta svg{width:18px;height:18px;transition:transform .25s ease;}
+  .howto-cta:hover{background:var(--blue-deep);color:#fff;}
+  .howto-cta:hover svg{transform:translateX(4px);}
+  /* entrada escalonada del contenido al abrir (el botón no hereda el retraso en el hover) */
+  .howto-video,.howto-intro,.howto-steps li,.howto-gift{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1);}
+  .howto.is-open .howto-video,.howto.is-open .howto-intro,.howto.is-open .howto-steps li,.howto.is-open .howto-gift{opacity:1;transform:none;transition-delay:calc(120ms + var(--i,0) * 70ms);}
+  .howto-cta{opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),background .2s ease,color .2s ease;}
+  .howto.is-open .howto-cta{opacity:1;transform:none;transition-delay:calc(120ms + var(--i,0) * 70ms),calc(120ms + var(--i,0) * 70ms),0s,0s;}
+  @media (max-width:860px){
+    .howto{margin-top:48px;}
+    .howto-head{padding:16px;gap:12px;}
+    .howto-title-text{font-size:18px;line-height:1.2;}
+    .howto-title-text .t-desktop{display:none;}
+    .howto-title-text .t-mobile{display:inline;}
+    .howto-sello{width:42px;height:42px;}
+    .howto-pildora{display:none;}
+    .howto-toggle{width:38px;height:38px;}
+    .howto-content{grid-template-columns:minmax(0,1fr);gap:24px;padding:4px 16px 24px;}
+    .howto-video{grid-column:1;grid-row:1;width:100%;max-width:300px;justify-self:center;}
+    .howto-body{grid-column:1;grid-row:2;}
+    .howto-cta{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .howto-panel,.howto-panel-inner,.howto-toggle,.howto-toggle svg,
+    .howto-video,.howto-intro,.howto-steps li,.howto-gift,.howto-cta{transition:none !important;}
+  }
+
+  /* =====================================================================
+     Reseñas
+     ===================================================================== */
+  .reviews{margin:72px 0 0;}
+  .reviews-head{max-width:640px;margin:0 auto 32px;text-align:center;}
+  .reviews-title{margin:0 0 10px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6vw,64px);line-height:1.1;}
+  .reviews-sub{margin:0;font-size:15px;line-height:1.6;color:#4A4A4A;}
+  .reviews-grid{columns:4;column-gap:18px;}
+  .review-card{display:inline-block;width:100%;margin:0 0 18px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;break-inside:avoid;}
+  .review-photo{display:block;width:100%;height:auto;background:#EFEDE6;}
+  .review-body{padding:14px 16px 18px;}
+  .review-name{display:flex;align-items:center;gap:6px;margin:0;font-weight:700;font-size:15px;}
+  .review-name svg{flex:none;width:15px;height:15px;color:var(--blue-deep);}
+  .review-name + .review-stars{margin-top:8px;}
+  .review-date{margin:4px 0 8px;font-size:12px;color:#6b6b6b;}
+  .review-stars{margin:0 0 10px;font-size:17px;line-height:1;letter-spacing:2px;color:#F2A81D;}
+  .review-text{margin:0;font-size:14px;line-height:1.55;color:#333;}
+  @media (min-width:861px) and (max-width:1000px){.reviews-grid{columns:3;}}
+  @media (max-width:860px){
+    .reviews{margin-top:56px;}
+    .reviews-grid{columns:2;column-gap:10px;}
+    .review-card{margin:0 0 10px;border-radius:12px;}
+    .review-body{padding:10px 10px 12px;}
+    .review-name{gap:4px;font-size:14px;}
+    .review-stars{margin-bottom:8px;font-size:14px;letter-spacing:1px;}
+    .review-text{font-size:13px;line-height:1.5;overflow-wrap:break-word;}
+  }
+
+  /* =====================================================================
+     Footer
+     ===================================================================== */
+  .site-footer{margin:80px 0 0;padding:44px 0 28px;border-top:1px solid var(--line);}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+  .footer-brand img{height:55px;width:auto;margin-bottom:14px;}
+  .footer-brand p{max-width:36ch;margin:0 0 16px;font-size:14px;line-height:1.6;color:#4A4A4A;}
+  .footer-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+  .footer-social a{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);transition:background .15s,color .15s;}
+  .footer-social a:hover{background:var(--blue-deep);border-color:var(--blue-deep);color:#fff;}
+  .footer-social svg{width:19px;height:19px;}
+  .footer-col h3{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-deep);}
+  .footer-col ul{display:grid;gap:10px;margin:0;padding:0;list-style:none;}
+  .footer-col a{font-size:14.5px;text-decoration:none;color:#3a3a3a;}
+  .footer-col a:hover{color:var(--blue-deep);text-decoration:underline;}
+  .footer-copy{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:#6b6b6b;}
+  @media (max-width:860px){
+    .site-footer{margin-top:60px;padding-top:36px;}
+    .footer-grid{grid-template-columns:1fr;gap:30px;}
+  }
+
+  /* =====================================================================
+     Pago (checkout)
+     ===================================================================== */
+  .checkout-wrap{max-width:620px;margin:0 auto;padding:48px 0 80px;font-family:'Poppins',sans-serif;}
+  .back-link{all:unset;display:inline-flex;align-items:center;gap:6px;margin-bottom:22px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;color:var(--blue-deep);cursor:pointer;}
+  .checkout-title{margin:0 0 6px;font-family:'Instrument Serif',serif;font-size:34px;color:var(--ink);}
+  .checkout-sub{margin:0 0 24px;font-size:14px;color:#6b6b6b;}
+  .checkout-stage-title{margin:32px 0 16px;font-size:20px;font-weight:700;color:var(--ink);}
+  .stage-subtitle{margin:16px 0 12px;font-size:14px;font-weight:600;color:var(--ink);}
+
+  /* vista rápida de las fotos (un solo álbum) */
+  .mis-fotos{margin:0 0 16px;}
+  .mis-fotos-titulo{margin:0 0 8px;font-size:13px;font-weight:600;color:#5f5f5f;}
+  .mis-fotos-fila{display:flex;gap:6px;}
+  .mis-fotos-fila > *{position:relative;flex:1 1 0;min-width:0;max-width:64px;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#ECEBE6;}
+  .mis-fotos-fila img{width:100%;height:100%;object-fit:cover;}
+  .mis-fotos-fila .portada{outline:2px solid var(--blue-deep);outline-offset:-2px;}
+  .mis-fotos-fila .portada span{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:var(--blue-deep);color:#fff;font-size:9px;font-weight:700;text-align:center;letter-spacing:.02em;}
+  .mis-fotos-fila .mas{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--blue-deep);}
+
+  /* lista de álbumes del pedido (cuando hay más de uno) */
+  .albs{margin:0 0 18px;}
+  .albs-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:var(--ink);color:#fff;font:13px 'Inter',sans-serif;transition:background .6s ease,color .6s ease;}
+  .albs-undo button{all:unset;cursor:pointer;color:var(--blue-bg);font-weight:700;text-decoration:underline;transition:color .6s ease;}
+  .albs-undo.is-dim{background:#EEEEEC;color:#6b6b6b;}
+  .albs-undo.is-dim button{color:var(--blue-deep);}
+  .albs-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;}
+  .albs.is-open .albs-head{border-radius:12px 12px 0 0;border-bottom-color:transparent;}
+  .albs-head:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .albs-title{flex:none;font-family:'Instrument Serif',serif;font-size:21px;}
+  .albs-minis{flex:1;display:flex;justify-content:flex-end;gap:8px;}
+  .albs-mini{position:relative;width:30px;height:40px;}
+  .albs-mini img{width:100%;height:100%;object-fit:cover;border-radius:3px;}
+  .albs-mini b{position:absolute;right:-6px;bottom:-6px;min-width:17px;height:17px;border:2px solid #fff;border-radius:50%;background:var(--ink);color:#fff;font:700 10px/13px 'Inter',sans-serif;text-align:center;}
+  .albs-chev{flex:none;color:#6b6b6b;transition:transform .2s;}
+  .albs.is-open .albs-chev{transform:rotate(180deg);}
+  .albs-body{padding:4px 10px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;background:#fff;}
+  .alb{margin-bottom:9px;border:1px solid #EEE;border-radius:12px;background:#fff;}
+  .alb-row{display:flex;align-items:flex-start;gap:12px;padding:10px;}
+  .alb-thumb{all:unset;position:relative;flex:none;width:46px;height:62px;border-radius:4px;overflow:hidden;cursor:pointer;}
+  .alb-thumb img{width:100%;height:100%;object-fit:cover;border-radius:4px;background:#EEF4F9;}
+  .alb-thumb-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(36,36,36,.62);color:#fff;font:600 10.5px/1 'Inter',sans-serif;opacity:0;transition:opacity .15s;}
+  .alb-thumb-ov svg{width:16px;height:16px;}
+  @media (hover:hover){.alb-thumb:hover .alb-thumb-ov{opacity:1;}}
+  .alb-thumb.is-armed .alb-thumb-ov,.alb-thumb:focus-visible .alb-thumb-ov{opacity:1;}
+  .alb-info{flex:1;min-width:0;}
+  .alb-name{font-size:13px;line-height:1.45;font-weight:700;color:var(--ink);}
+  .alb-desc{margin-top:2px;font-size:12.5px;line-height:1.4;color:#6b6b6b;}
+  .alb-price{margin-top:4px;font-size:14.5px;font-weight:700;color:var(--ink);}
+  .alb-del{all:unset;flex:none;display:flex;padding:4px;border-radius:8px;color:#9a9a9a;cursor:pointer;}
+  .alb-del:hover{color:var(--error);background:#FCEBEB;}
+  .alb-del svg{width:19px;height:19px;}
+  .alb-carta{margin:0 10px 8px 68px;padding:8px 10px;border:1px solid #E3EEF8;border-radius:8px;background:#F5FAFE;font-size:13px;line-height:1.5;color:#26407f;white-space:pre-wrap;}
+  .alb-carta i{display:block;margin-top:4px;font-family:'Instrument Serif',Georgia,serif;font-size:15px;font-style:italic;}
+  .albs-add{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--blue-deep);}
+
+  /* resumen colapsable (arriba y abajo del formulario) */
+  .resumen{margin:28px 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;}
+  .resumen.resumen-b{margin:6px 0 18px;}
+  .resumen-bar{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:11px;padding:13px 12px;cursor:pointer;}
+  .resumen-bar:focus-visible{outline:2px solid var(--blue-deep);outline-offset:-2px;}
+  .resumen-thumb{position:relative;flex:none;width:44px;height:44px;}
+  .resumen-thumb img{width:44px;height:44px;object-fit:cover;border-radius:8px;}
+  .resumen-badge{position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--blue-deep);color:#fff;font-size:11.5px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff;}
+  .resumen-info{flex:1;min-width:0;font-size:13px;color:#6b6b6b;}
+  .resumen-info strong{display:block;margin-bottom:2px;font-size:14px;line-height:1.3;color:var(--ink);}
+  .resumen-total{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right;}
+  .resumen-total small{font-size:11.5px;color:#6b6b6b;}
+  .resumen-monto{display:inline-flex;align-items:center;gap:7px;}
+  .resumen-monto b{font-size:22px;line-height:1;font-weight:700;color:var(--ink);white-space:nowrap;}
+  .clp-chip{padding:3px 6px;border-radius:5px;background:#F0EFEA;font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#6b6b6b;}
+  .resumen-chev{flex:none;color:#6b6b6b;transition:transform .25s ease;}
+  .resumen.is-open .resumen-chev{transform:rotate(180deg);}
+  .resumen-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;}
+  .resumen.is-open .resumen-panel{grid-template-rows:1fr;}
+  .resumen-inner{min-height:0;padding:0 14px;overflow:hidden;}
+  .resumen.is-open .resumen-inner{padding-bottom:14px;}
+  .resumen-inner::before{content:"";display:block;margin-bottom:14px;border-top:1px solid var(--line);}
+  .order-breakdown{margin:0;padding:0;font-size:14px;}
+  .order-breakdown > div{display:flex;justify-content:space-between;gap:12px;padding:5px 0;color:#4A4A4A;}
+  .order-breakdown dt,.order-breakdown dd{margin:0;}
+  .order-breakdown dd{white-space:nowrap;}
+  .order-breakdown .bd-desc dd{font-weight:600;color:var(--success);}
+  .order-breakdown .bd-total{margin-top:4px;padding-top:9px;border-top:1px solid var(--line);font-weight:700;color:var(--ink);}
+  .order-breakdown-note{margin:8px 0 0;font-size:12.5px;color:#6b6b6b;}
+
+  /* cupón */
+  .cupon{margin:0 0 14px;font-size:14px;}
+  .cupon-row{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:10px;background:#FAFAF7;transition:border-color .15s;}
+  .cupon-row:focus-within{border-color:#c4c7c0;}
+  .cupon-row input{flex:1;min-width:0;padding:9px 0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;letter-spacing:.3px;text-transform:uppercase;color:var(--ink);}
+  .cupon-row input::placeholder{text-transform:none;letter-spacing:0;color:#8f8f8f;}
+  .cupon-btn{all:unset;box-sizing:border-box;position:relative;padding:9px 16px;border-radius:8px;background:#ECEBE6;color:#9a9a9a;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:default;transition:background .15s,color .15s;}
+  .cupon-btn.is-ready{background:var(--ink);color:#fff;cursor:pointer;}
+  .cupon-btn.is-loading{color:transparent;pointer-events:none;}
+  .cupon-btn.is-loading::after{content:"";position:absolute;inset:0;width:15px;height:15px;margin:auto;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+  .cupon-msg{margin:8px 0 0;font-size:13px;color:#B3261E;}
+  .cupon-aviso{position:fixed;left:50%;top:14px;z-index:9999;display:flex;align-items:center;gap:12px;width:min(92vw,400px);box-sizing:border-box;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid #006052;color:#1f2a2a;font-size:14px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.15);transform:translate(-50%,-140%);opacity:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1),opacity .3s;}
+  .cupon-aviso.is-on{transform:translate(-50%,0);opacity:1;}
+  .cupon-aviso b{color:#006052;}
+  .cupon-aviso-ico{font-size:26px;animation:cuponSalta 1s ease .5s 2;}
+  .cupon-aviso button{flex:none;border:0;background:none;font-size:20px;line-height:1;color:#888;cursor:pointer;padding:0 2px;}
+  @keyframes cuponSalta{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-10deg)}60%{transform:translateY(0) rotate(8deg)}}
+  @media (prefers-reduced-motion:reduce){.cupon-aviso{transition:none}.cupon-aviso-ico{animation:none}}
+  .cupon-oks{margin-bottom:6px;}
+  .cupon-oks + .cupon-msg{margin-top:0;}
+  #cuponBody:not([hidden]) ~ .cupon-oks, #cuponBodyB:not([hidden]) ~ .cupon-oks{margin-top:8px;}
+  .cupon-ok{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:13.5px;font-weight:600;color:var(--success);}
+  .cupon-ok svg{flex:none;}
+  .cupon-ok span{min-width:0;}
+  .cupon-ok button{all:unset;margin-left:auto;cursor:pointer;font-size:12.5px;font-weight:500;color:#8a8a8a;text-decoration:underline;}
+  .cupon-pill{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:13.5px;font-weight:500;color:#5f5f5f;cursor:pointer;}
+  .cupon-pill:hover{border-color:#c9cdc7;}
+  .cupon-pill:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+
+  /* regalo y carta en el pago (un solo álbum): fila delgada que se despliega */
+  .carta-mini .carta-head{cursor:default;}
+  .carta-mini-main{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer;}
+  .carta-mini-main:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:6px;}
+  .carta-mini .carta-title{white-space:nowrap;}
+  .carta-mini .carta-price{font-size:13px;}
+  .carta-mini .carta-switch{width:38px;height:22px;}
+  .carta-mini .carta-switch-track::after{width:16px;height:16px;}
+  .carta-mini .carta-switch input:checked + .carta-switch-track::after{transform:translateX(16px);}
+  .carta-mini-chev{flex:none;color:#6b7aa8;transition:transform .25s ease;}
+  .carta-mini.is-open .carta-mini-chev{transform:rotate(180deg);}
+  .carta-mini:not(.is-on){border-color:var(--line);background:transparent;}
+  .carta-mini:not(.is-on) .carta-title,.carta-mini:not(.is-on) .carta-price{color:#8a8a8a;}
+  .carta-mini .carta-body{grid-template-rows:0fr;}
+  .carta-mini.is-on.is-open .carta-body{grid-template-rows:1fr;}
+
+  /* entrega */
+  .entrega-aviso{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:22px;padding:18px 16px;border-radius:12px;background:#F4F3EF;text-align:center;font-size:14px;color:#6b6b6b;}
+  .entrega-aviso svg{flex:none;color:#8a8a8a;}
+  .reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s ease,opacity .4s ease;}
+  .reveal.is-open{grid-template-rows:1fr;opacity:1;}
+  .reveal-inner{min-height:0;overflow:hidden;}
+  /* opciones de despacho: una caja dividida; la elegida dibuja su contorno con ::after */
+  .delivery-options-box{margin-bottom:22px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;}
+  .delivery-option-row{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:#fff;cursor:pointer;}
+  .delivery-option-row + .delivery-option-row{border-top:1px solid var(--line);}
+  .delivery-option-row input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+  .delivery-option-dot{position:relative;flex:none;width:20px;height:20px;margin-top:1px;border:2px solid #C9C6BB;border-radius:50%;}
+  .delivery-option-dot::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--blue-deep);opacity:0;transition:opacity .15s ease;}
+  .delivery-option-row:has(input:checked){z-index:1;background:#F8FAFD;}
+  .delivery-option-row:has(input:checked)::after{content:'';position:absolute;inset:-1px 0;border:1.5px solid var(--blue-deep);pointer-events:none;}
+  .delivery-option-row:first-child:has(input:checked)::after{top:0;border-radius:9px 9px 0 0;}
+  .delivery-option-row:last-child:has(input:checked)::after{bottom:0;border-radius:0 0 9px 9px;}
+  .delivery-option-row:has(input:focus-visible){outline:2px solid var(--blue-deep);outline-offset:-4px;}
+  .delivery-option-row:has(input:checked) .delivery-option-dot{border-color:var(--blue-deep);}
+  .delivery-option-row:has(input:checked) .delivery-option-dot::after{opacity:1;}
+  .delivery-option-body{flex:1;display:flex;flex-direction:column;gap:3px;}
+  .delivery-option-title{font-size:14px;font-weight:600;color:var(--ink);}
+  .delivery-option-desc{font-size:12.5px;color:#6b6b6b;}
+  .delivery-option-price{margin-top:1px;font-size:13px;font-weight:500;color:#8f8f8f;white-space:nowrap;}
+  /* precio que SE SUMA a la transferencia (el "por pagar" queda en gris) */
+  .entrega-estimado{display:flex;align-items:center;gap:7px;margin:-12px 2px 22px;font-size:12.5px;color:#6b6b6b;}
+  .entrega-estimado b{font-weight:600;color:var(--ink);}
+  .delivery-option-price.is-added{font-size:14px;font-weight:700;color:var(--blue-deep);}
+
+  /* pago: transferencia y comprobante */
+  .payment-option{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding:14px 16px;border:1.5px solid var(--blue-deep);border-radius:10px;background:#F8FAFD;}
+  .payment-option-dot{position:relative;flex:none;width:20px;height:20px;border:2px solid var(--blue-deep);border-radius:50%;}
+  .payment-option-dot::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--blue-deep);}
+  .payment-option-title{font-size:14px;font-weight:600;color:var(--ink);}
+  .payment-details{min-width:0;margin-bottom:8px;}
+  .payment-details.has-error .upload-box{border-color:var(--error);}
+  .payment-details.has-error > .field-error{display:block;}
+  .bank-info-box{margin-bottom:14px;padding:14px 16px;border:1px solid #D7E7FB;border-radius:10px;background:#EFF6FF;}
+  .bank-info-title{margin:0 0 10px;font-size:13px;font-weight:700;color:var(--blue-deep);}
+  .bank-info-grid{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;font-size:13.5px;}
+  .bank-info-grid span{min-width:0;color:#5b6b86;}
+  .bank-info-grid strong{min-width:0;font-weight:700;color:#1f3a66;overflow-wrap:anywhere;}
+  .upload-box{display:block;min-width:0;padding:20px;border:1.5px dashed #B9C4D6;border-radius:8px;background:#F8FAFD;text-align:center;cursor:pointer;}
+  .upload-box.has-file{padding:12px;border-style:solid;border-color:var(--blue-deep);background:#fff;}
+  .upload-hint{display:block;font-size:13px;line-height:1.55;color:#6b6b6b;cursor:pointer;}
+  .upload-hint strong{color:var(--blue-deep);}
+  .upload-preview{display:flex;align-items:center;gap:12px;min-width:0;text-align:left;}
+  .upload-preview img{flex:none;width:52px;height:52px;object-fit:cover;border-radius:6px;}
+  .upload-preview-name{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere;}
+  .upload-remove{all:unset;margin-left:auto;font-size:13px;font-weight:600;color:var(--error);cursor:pointer;}
+
+  /* campos con etiqueta flotante */
+  .form-row{display:flex;gap:14px;}
+  .form-row .field-float{flex:1;min-width:0;}
+  .field-float{position:relative;margin-bottom:8px;}
+  .field-float input,.field-float select{width:100%;height:54px;padding:22px 13px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:inherit;font-size:15px;color:var(--ink);}
+  .field-float select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 13px center;}
+  .field-float label{position:absolute;left:13px;top:16px;font-size:15px;color:#9a9a9a;pointer-events:none;transition:top .15s ease,font-size .15s ease,color .15s ease;}
+  .field-float input:focus + label,.field-float input:not(:placeholder-shown) + label,
+  .field-float.is-select label{top:7px;font-size:11px;font-weight:600;color:#9a9a9a;}
+  .field-float input:focus,.field-float select:focus{outline:2px solid var(--blue-deep);outline-offset:1px;}
+  .field-float.has-error input,.field-float.has-error select{border-color:var(--error);}
+  .field-error{display:none;margin-top:6px;font-size:12.5px;color:var(--error);}
+  .field-float.has-error .field-error{display:block;}
+  .field-float.has-prefix input{padding-left:70px;}
+  .field-float.has-prefix label{left:70px;}
+  .phone-prefix{position:absolute;left:1px;top:1px;z-index:1;width:56px;height:52px;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);border-radius:7px 0 0 7px;background:#F3F2EC;font-size:15px;font-weight:600;color:#6b6b6b;pointer-events:none;}
+  .static-label-up{position:absolute;left:13px;top:7px;font-size:11px;font-weight:600;color:#9a9a9a;pointer-events:none;}
+  .country-fixed{display:flex;align-items:center;gap:8px;height:54px;padding:22px 13px 8px;border:1px solid var(--line);border-radius:8px;background:#F3F2EC;font-size:15px;font-weight:600;color:#4A4A4A;}
+
+  /* enviar pedido */
+  .checkout-progress{margin-bottom:16px;}
+  .checkout-progress-track{width:100%;height:8px;border-radius:99px;background:#EDEBE3;overflow:hidden;}
+  .checkout-progress-fill{width:0%;height:100%;border-radius:99px;background:var(--blue-deep);transition:width .25s ease;}
+  .checkout-progress-label{display:block;margin-top:6px;text-align:center;font-size:12.5px;color:#6b6b6b;}
+  .checkout-error{margin-bottom:16px;padding:12px 14px;border:1px solid #F3D4D4;border-radius:8px;background:#FDF1F1;text-align:center;font-size:13px;color:var(--error);}
+  .pago-giftcard-nota{margin:0 0 18px;padding:13px 15px;border-radius:10px;background:#EAF7EF;color:#2F7D52;font-size:14px;line-height:1.5;}
+  .pago-giftcard-nota b{color:#1f5e3c;}
+  .submit-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:8px;border:none;border-radius:8px;background:var(--blue-deep);color:#fff;font-weight:700;font-size:16px;cursor:pointer;}
+  /* is-blocked: se ve apagado (falta el comprobante) pero se puede presionar, para mostrar qué falta */
+  .submit-btn:disabled,.submit-btn.is-blocked{opacity:.5;cursor:not-allowed;}
+  .submit-btn .spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+  .submit-btn.is-loading .spinner{display:inline-block;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .submit-hint{margin:10px 0 0;text-align:center;font-size:12.5px;color:#8a8a8a;}
+  .form-note{margin-top:14px;text-align:center;font-size:12.5px;line-height:1.55;color:#6b6b6b;}
+  .form-note a{font-weight:600;color:var(--blue-deep);text-decoration:underline;}
+
+  @media (max-width:520px){
+    .form-row{flex-direction:column;gap:0;}
+    .bank-info-box{padding:13px;}
+    .bank-info-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:10px;}
+    .upload-box{padding:16px 12px;}
+  }
+  @media (prefers-reduced-motion:reduce){.resumen-panel,.resumen-chev,.reveal,.carta-mini-chev{transition:none;}}
+
+  /* =====================================================================
+     Pop-up de bienvenida (10% de descuento) y su botón flotante
+     ===================================================================== */
+  html.mm-pop-abierto{overflow:hidden;}
+  .mm-pop{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
+  .mm-pop.is-open{opacity:1;visibility:visible;}
+  .mm-pop-card{position:relative;width:100%;max-width:400px;max-height:calc(100dvh - 32px);overflow:auto;border-radius:20px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1);}
+  .mm-pop.is-open .mm-pop-card{transform:none;}
+  .mm-pop-img{height:210px;border-radius:20px 20px 0 0;background:#EFEDE6 center/cover no-repeat;}
+  .mm-pop-badge{position:absolute;top:10px;left:10px;width:104px;height:104px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 6px rgba(20,40,100,.25));transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+  .mm-pop-star{position:absolute;inset:0;width:100%;height:100%;animation:mmgira 22s linear infinite;}
+  .mm-pop-star polygon{fill:var(--blue-bg);}
+  .mm-pop-badge-txt{position:relative;display:flex;flex-direction:column;align-items:center;font-family:'Montserrat',sans-serif;line-height:1;text-transform:uppercase;color:#1c3f91;transition:transform .3s cubic-bezier(.2,.8,.2,1);}
+  .mm-pop-badge-txt b{font-weight:800;font-size:27px;letter-spacing:-1px;}
+  .mm-pop-badge-txt i{margin-top:1px;font-style:normal;font-weight:600;font-size:9.5px;letter-spacing:.3px;}
+  @media (hover:hover){.mm-pop-badge:hover{transform:scale(1.15);}.mm-pop-badge:hover .mm-pop-badge-txt{transform:scale(1.08);}}
+  @keyframes mmgira{to{transform:rotate(360deg);}}
+  .mm-pop-x{all:unset;position:absolute;top:10px;right:10px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.18);cursor:pointer;}
+  .mm-pop-x:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .mm-pop-body{padding:22px 22px 20px;text-align:center;}
+  .mm-pop-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--blue-deep);}
+  .mm-pop h2{margin:0 0 20px;font-family:'Instrument Serif',serif;font-weight:400;font-size:45px;line-height:1;color:var(--ink);}
+  @media (max-width:380px){.mm-pop h2{font-size:40px;}}
+  .mm-pop-sub{margin:0 0 20px;font-size:14px;line-height:1.55;color:#5a5a5a;text-wrap:balance;}
+  .mm-pop-form{display:grid;gap:10px;text-align:left;}
+  .mm-pop-form input[type=text],.mm-pop-form input[type=email]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;font:inherit;font-size:15px;color:var(--ink);}
+  .mm-pop-form input:focus{outline:none;border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(174,224,249,.6);}
+  .mm-pop-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  .mm-pop-err{margin:0;text-align:center;font-size:13px;color:#B3261E;}
+  .mm-pop-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px;border-radius:11px;background:var(--blue-deep);color:#fff;text-align:center;font-size:15.5px;font-weight:700;cursor:pointer;transition:opacity .15s,transform .1s;}
+  .mm-pop-btn:active{transform:scale(.99);}
+  .mm-pop-btn[disabled]{opacity:.6;cursor:default;}
+  .mm-pop-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .mm-pop-no{all:unset;display:inline-block;margin-top:12px;font-size:13px;color:#8a8a8a;text-decoration:underline;cursor:pointer;}
+  .mm-pop-legal{margin:12px 4px 0;font-size:11.5px;line-height:1.5;color:#9a9a9a;}
+  .mm-pop-code{margin:4px 0 14px;padding:16px;border:1.5px dashed var(--blue-deep);border-radius:13px;background:#F4F8FD;}
+  .mm-pop-code b{display:block;font-family:'Poppins',sans-serif;font-weight:600;font-size:28px;line-height:1.2;letter-spacing:1.5px;color:var(--blue-deep);}
+  .mm-pop-code span{display:block;margin-top:4px;font-size:13px;color:#5a5a5a;}
+  .mm-pop-chip{all:unset;box-sizing:border-box;position:fixed;left:14px;bottom:14px;z-index:8000;display:inline-flex;align-items:center;gap:8px;padding:10px 15px 10px 12px;border-radius:99px;background:var(--blue-deep);color:#fff;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(36,64,140,.35);transition:transform .2s ease,opacity .25s ease;}
+  .mm-pop-chip:hover{transform:translateY(-2px);}
+  .mm-pop-chip:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  @media (prefers-reduced-motion:reduce){.mm-pop,.mm-pop-card{transition:none;}.mm-pop-star{animation:none;}}
+
+  /* =====================================================================
+     Botón de WhatsApp (abajo a la izquierda, sobre el del cupón si está)
+     ===================================================================== */
+  .wsp-chip{position:fixed;left:14px;bottom:14px;z-index:8000;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #BFE0CA;border-radius:50%;background:#E3F3E8;box-shadow:0 4px 12px rgba(0,0,0,.08);}
+  .wsp-chip img{width:24px;height:24px;object-fit:contain;}
+  .wsp-texto{position:absolute;left:48px;top:50%;padding:8px 13px;border:1px solid #BFE0CA;border-radius:99px;background:#E3F3E8;color:#276B43;font:600 13px 'Inter',sans-serif;white-space:nowrap;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .2s;}
+  .wsp-chip:hover .wsp-texto,.wsp-chip:focus-visible .wsp-texto{opacity:1;}
+  .mm-pop-chip:not([hidden]) ~ .wsp-chip{bottom:58px;}
+
+  /* ===== álbumes distintos (packs), copias en el pago ===== */
+  /* selector de cantidad: la elegida en blanco con borde azul; las otras celestes y sin borde */
+  .packs-albumes{margin:0;}
+  .packs-albumes .pack{display:flex;flex-direction:column;padding:0;background:#EAF4FC;border-color:transparent;}
+  .packs-albumes .pack.is-on{background:#fff;border-color:var(--blue-deep);}
+  .packs-albumes .pack:not(.is-on) .pack-cara{opacity:.88;}
+  .packs-albumes .pack:disabled{opacity:.45;cursor:not-allowed;}
+  .pack-cara{flex:1;display:block;padding:18px 4px 12px;border-radius:10.5px;}
+  .pack-ico{display:block;margin:0 auto 8px;}
+  .pack-ico svg{display:block;width:64px;height:40px;margin:0 auto;}
+  /* "Más vendido": rectángulo detrás de la tarjeta que sobresale por arriba */
+  .packs-albumes .pack.is-destacada{margin-top:-30px;border-radius:12px;background:#D6E8F7;background-clip:padding-box;}
+  .packs-albumes .pack.is-destacada.is-on{background:var(--blue-deep);background-clip:border-box;}
+  .pack.is-destacada .pack-cara{background:#EAF4FC;padding-top:30px;} /* sube 12px más: así su contenido queda alineado con las otras */
+  .pack.is-destacada.is-on .pack-cara{background:#fff;}
+  .pack-top{display:block;height:18px;padding-top:2px;color:#5A7BA8;font-size:11.5px;font-weight:500;line-height:15px;text-align:center;white-space:nowrap;}
+  .pack.is-destacada.is-on .pack-top{color:#fff;}
+  .pack-ahorro-in{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-size:11px;font-weight:700;}
+  .pack-ahorro-in.is-vacio{background:transparent;color:#9a9a9a;font-weight:500;}
+  .sel-panel{margin:52px 0 10px;padding:12px 10px 12px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;}
+  .packs-nota{margin:10px 0 0;color:#26407f;font-size:13.5px;font-weight:600;line-height:1.4;text-align:center;}
+  .album-wizard .album-btn-otro.is-principal{height:50px;margin:16px auto 0;background:#fff;color:var(--blue-text);font:700 16px/50px 'Inter',sans-serif;}
+  .album-wizard .album-btn-otro.is-principal:hover{background:#f1f6ff;}
+  .album-wizard .album-btn-otro.is-principal + .album-final-actions{margin-top:10px;}
+  .album-wizard .album-btn-buy.is-secundario{background:transparent;border:1px solid #fff;color:#fff;font-weight:600;font-size:15px;}
+  .alb-copias{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:#4a4a4a;}
+  .stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;}
+  .stepper button{all:unset;cursor:pointer;width:34px;height:32px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--blue-deep);}
+  .stepper button:disabled{color:#c6cbd6;cursor:not-allowed;}
+  .stepper button:focus-visible{outline:2px solid var(--blue-deep);outline-offset:-2px;border-radius:8px;}
+  .stepper b{min-width:26px;text-align:center;font-size:14px;}
+  .alb-copias-nota{margin-top:6px;font-size:12px;color:#6b6b6b;}
+  .alb-copias-nota.is-ok{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--mint);color:var(--mint-ink);font-weight:700;}
+  .album-wizard [data-empty-state]{width:100%;}
+  .album-wizard .album-select-btn{margin:0 auto;}
+  .albs-ficha{margin:0 0 6px;}
+  @media (max-width:420px){#regaloMiniPill{display:none !important;}}
+  #regaloPill,#regaloMiniPill{background:rgb(218 239 255);color:#26407f;}
+  .albs-ficha .albs-head{cursor:default;}
+  .albs-ficha-cuenta{flex:1;text-align:right;font-size:12.5px;font-weight:600;color:var(--success);}
+  .alb-ok{margin-left:6px;font-size:12px;font-weight:700;color:var(--success);}
+  .alb-thumb-vacio{flex:none;width:46px;height:62px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #c7d8e6;border-radius:4px;background:#F5FAFE;color:#9fb4c6;font:700 15px 'Inter',sans-serif;}
+  .alb-row.is-pendiente .alb-name,.alb-row.is-pendiente .alb-desc{color:#9a9a9a;}
+  .album-wizard .album-title.album-tapa-titulo{margin:0 0 26px;font-size:clamp(34px,10vw,50px);}
+  .album-tapa-opciones{display:flex;justify-content:center;gap:12px;}
+  .album-tapa-op{all:unset;box-sizing:border-box;cursor:pointer;width:92px;padding:12px 6px 10px;border:1.5px solid #DDE9F5;border-radius:12px;background:#fff;text-align:center;font:600 12.5px/1.25 'Inter',sans-serif;color:var(--blue-text);}
+  .album-tapa-op:hover{border-color:var(--blue-text);}
+  .album-tapa-op:focus-visible{outline:2px solid var(--blue-text);outline-offset:2px;}
+  .album-tapa-op svg{display:block;width:46px;height:64px;margin:0 auto 8px;}
+  .album-tapa-cambiar{all:unset;display:block;margin:10px auto 0;font-size:12.5px;color:#6b6b6b;cursor:pointer;text-align:center;}
+  .album-tapa-cambiar u{color:var(--blue-text);}
+  .album-tapa-cambiar i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.15);}
+  .alb-dot{display:inline-block;width:10px;height:10px;margin:0 5px 0 1px;border-radius:50%;vertical-align:-1px;box-shadow:0 0 0 1px rgba(36,36,36,.18);}
+  .alb-acciones{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .alb-link{all:unset;max-width:96px;font-size:11.5px;line-height:1.3;text-align:right;color:var(--blue-deep);text-decoration:underline;cursor:pointer;}
+  .alb-link:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;border-radius:3px;}
+  .album-volver{all:unset;display:block;margin:18px auto 0;font-size:13px;font-weight:600;color:var(--blue-text);cursor:pointer;text-align:center;}
+  .album-volver:focus-visible{outline:2px solid var(--blue-text);outline-offset:3px;border-radius:4px;}
+  .albs-undo-ficha{margin:8px 0 2px;}
+  /* encabezado del producto: reseñas, título, detalle y precio */
+  .product-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;row-gap:4px;margin:-6px 0 24px;}
+  .product-top .product-stars{margin:0;white-space:nowrap;}
+  .product-stars-simple{gap:6px;color:#4a4a4a;}
+  .product-stars-simple b{letter-spacing:0;color:#F2B01E;font-size:15px;}
+  .product-stars-simple strong{font-weight:700;color:var(--ink);}
+  .product-stars-simple span{font-weight:600;color:#a3a3a3;}
+  .product-info .product-title{margin-bottom:10px;font-size:clamp(38px,4vw,52px);line-height:1;text-wrap:balance;}
+  .product-sub{margin:0 0 34px;font-size:12.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#6a6a6a;}
+  .price-final{font-size:30px;line-height:1;}
+  .product-info .price-row{margin-bottom:6px;row-gap:10px;}
+  @media (max-width:860px){
+    .product-info .product-title{font-size:43px;line-height:1.02;margin-bottom:14px;}
+    .product-top{margin-bottom:20px;}
+    .product-sub{margin-bottom:38px;}
+    .sel-panel{margin-top:56px;}
+  }
+  @media (max-width:520px){
+    .product-top{gap:8px;}
+    .packs-nota{font-size:12.5px;}
+    .product-top .product-stars{font-size:11.5px;gap:4px;}
+    .product-top .product-stars b{font-size:13px;}
+    .product-sub{font-size:11.5px;letter-spacing:.02em;}
+  }
+  @media (max-width:375px){.product-info .product-title{font-size:39px;}}
+  .albs-copias-tip{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:6px;padding:8px 12px;border-radius:9px;background:#F5FAFE;color:var(--blue-deep);font-size:12.5px;font-weight:600;cursor:pointer;}
+  .albs-copias-tip:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  /* estrella "15% OFF" sobre la esquina del precio */
+  .price-final-wrap{position:relative;display:inline-block;margin-right:15px;}
+  .price-estrella{position:absolute;top:-14px;right:-29px;width:36px;height:36px;transform:rotate(12deg);pointer-events:none;}
+  .price-estrella svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--pink);}
+  .price-estrella b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:9px;font-weight:700;line-height:1;}
+  .price-badge{display:none;}
+  .price-row,.price-row *{font-family:'Montserrat',sans-serif;}
+
+  /* ===== Giftcard ===== */
+
+  :root{color-scheme:light;--radius-btn:10px;}
+  .giro{perspective:1600px;}
+  .giro-cara{transform-origin:50% 50%;backface-visibility:hidden;}
+  .giro-cara.sale{animation:giroSale .28s ease-in forwards;}
+  .giro-cara.entra{animation:giroEntra .34s ease-out;}
+  @keyframes giroSale{to{transform:rotateY(90deg);}}
+  @keyframes giroEntra{from{transform:rotateY(-90deg);}to{transform:rotateY(0);}}
+  @media (prefers-reduced-motion:reduce){.giro-cara.sale,.giro-cara.entra{animation:none;}}
+  .giro{position:relative;}
+  .gc-stage{border-radius:var(--radius);background:#EAF4FC;padding:18px 18px 64px;}
+  .girar{all:unset;box-sizing:border-box;position:absolute;right:12px;bottom:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue-deep);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(20,40,90,.22);transition:transform .3s;}
+  .girar svg{width:20px;height:20px;}
+  .girar:hover{transform:rotate(-30deg);}
+  .girar:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .mail{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(20,40,90,.08),0 8px 24px rgba(20,40,90,.07);overflow:hidden;}
+  .mail-head{padding:12px 16px;border-bottom:1px solid #EEF1F6;font-size:13px;line-height:1.6;color:#555;overflow-wrap:anywhere;}
+  .mail-head b{color:var(--ink);font-weight:600;}
+  .mail-body{padding:18px 18px 22px;text-align:center;}
+  .mail-hola{margin:0 0 14px;font-size:15px;line-height:1.5;color:var(--ink);}
+  .gc{position:relative;aspect-ratio:85.6/53.98;display:flex;flex-direction:column;border-radius:16px;background:var(--blue-deep);color:#fff;text-align:left;overflow:hidden;padding:6% 6.5% 6%;container-type:inline-size;}
+  .gc::before{content:"";position:absolute;right:-12%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:rgba(174,224,249,.18);}
+  .gc-top{position:relative;display:flex;align-items:center;gap:3cqi;}
+  .gc-icono{width:7cqi;height:auto;}
+  .gc-sello{position:absolute;right:6%;top:11%;width:26%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));}
+  .gc-sello svg{display:block;width:100%;height:auto;}
+  .gc-para{position:relative;margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-size:5.2cqi;line-height:1;opacity:.92;}
+  .gc-titulo{position:relative;margin:auto 0 0;padding-top:3cqi;font-family:'Instrument Serif',serif;font-size:8.6cqi;line-height:1.02;white-space:nowrap;}
+  .gc-vale{position:relative;margin:6cqi 0 0;font-family:'Montserrat',sans-serif;font-weight:700;font-size:3.5cqi;letter-spacing:.01em;color:#DDF0FD;}
+  .gc-vale b{color:#C7EDD9;}
+  .gc-pie{position:relative;margin-top:auto;padding-top:3cqi;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;}
+  .gc-codigo{padding:1.2cqi 2.2cqi;border:1.5px dashed rgba(255,255,255,.7);border-radius:7px;font-family:'Montserrat',sans-serif;font-weight:700;font-size:3cqi;letter-spacing:.06em;white-space:nowrap;}
+  .gc-vence{font-size:2.7cqi;line-height:1.35;text-align:right;color:#DDF0FD;}
+  .mail-msg{margin:18px 0 0;padding:14px 16px;border:1px solid #E3EEF8;border-radius:10px;background:#F5FAFE;text-align:left;font-size:14px;line-height:1.55;color:#26407f;white-space:pre-wrap;overflow-wrap:anywhere;}
+  .mail-msg i{display:block;margin-top:6px;font-family:'Instrument Serif',serif;font-size:17px;}
+  .mail-btn{display:inline-block;margin-top:18px;padding:13px 22px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;}
+  .mail-pasos{margin:16px 0 0;font-size:12.5px;line-height:1.55;color:#6b6b6b;}
+  .mail-copia{margin:12px 0 0;font-size:12px;color:#5A7BA8;text-align:center;}
+  .gc-bloque{margin:28px 0 0;}
+  .gc-h{margin:0 0 10px;font-size:14px;font-weight:600;}
+  .packs input,.ent input,.chip input{position:absolute;opacity:0;pointer-events:none;}
+  .pack:has(input:focus-visible),.ent-op:has(input:focus-visible),.chip:has(input:focus-visible){outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .ent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .ent-op{position:relative;display:flex;align-items:center;gap:10px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3;}
+  .ent-op svg{flex:none;width:20px;height:20px;color:#6b7aa8;}
+  .ent-op.is-on{border-color:var(--blue-deep);background:#F4F8FD;color:var(--blue-deep);}
+  .ent-op.is-on svg{color:var(--blue-deep);}
+  .campos{display:grid;gap:10px;margin-top:14px;padding:14px;border:1px solid var(--blue-bg);border-radius:9px;background:#F5FAFE;}
+  .campos-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .campo{width:100%;height:48px;padding:0 14px;border:1px solid #cfd6e4;border-radius:var(--radius-btn);background:#fff;font:16px 'Inter',sans-serif;color:var(--ink);}
+  .campo:focus{outline:none;border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(174,224,249,.75);}
+  .campo-sub{margin:2px 0 0;font-size:13px;font-weight:600;color:#26407f;}
+  .campo-nota{margin:0;font-size:12.5px;color:#6b6b6b;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border:1.5px solid var(--line);border-radius:99px;background:#fff;font-size:13.5px;font-weight:600;cursor:pointer;}
+  .chip svg{width:16px;height:16px;}
+  .chip.is-on{border-color:var(--blue-deep);color:var(--blue-deep);}
+  .comprar{width:100%;height:54px;margin-top:26px;border:0;border-radius:var(--radius-btn);background:var(--ink);color:#fff;font:700 16.5px 'Inter',sans-serif;cursor:pointer;}
+  .comprar:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .letra-chica{margin:12px 0 40px;font-size:12.5px;line-height:1.55;color:#6b6b6b;text-align:center;}
+  @media (max-width:420px){.campos-2,.ent{grid-template-columns:minmax(0,1fr);}}
+  .gc-mini{width:48px;height:48px;border-radius:8px;background:var(--blue-deep);display:flex;align-items:center;justify-content:center;}
+  .gc-mini svg{width:34px;height:auto;}
+  .resumen.is-abierto .resumen-panel{grid-template-rows:1fr;}
+  .entrega-nota{margin:0 0 18px;padding:12px 14px;border-radius:10px;background:#EAF7EF;color:#2F7D52;font-size:13.5px;line-height:1.45;}
+  .entrega-nota b{color:#1f5e3c;}
+  .ok-msg{margin:12px 0 0;padding:11px 14px;border-radius:10px;background:#EAF4FC;color:#26407f;font-size:13.5px;font-weight:600;text-align:center;}
+
+  .producto-error{margin:10px 0 0;font-size:13.5px;font-weight:600;color:var(--error);text-align:center;}
+  .campo.has-error{border-color:var(--error);}
+  .listo-wrap{max-width:520px;margin:0 auto;padding:90px 0;text-align:center;}
+  .listo-icono{width:64px;height:64px;border-radius:50%;background:var(--success);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+  .listo-titulo{font-family:'Instrument Serif',serif;font-size:36px;font-weight:400;margin:0 0 12px;}
+  .listo-texto{font-size:15px;color:#4A4A4A;line-height:1.6;margin:0 0 6px;}
+  .listo-pedido{display:inline-block;margin:22px 0;font-size:13px;letter-spacing:.4px;background:#F3F2EC;padding:8px 16px;border-radius:99px;color:#5f5f5f;}
+  .listo-pedido strong{color:var(--ink);}
+  .listo-volver{display:block;margin-top:10px;font-size:14px;font-weight:600;color:var(--blue-deep);text-decoration:underline;}
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="logo"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"><svg class="logo-gorro" viewBox="0 0 120 96" aria-hidden="true" focusable="false"><path d="M14 66C18 36 40 12 72 10c18-1 31 8 34 22 1 6-1 13-6 17-3-6-9-10-16-9-9 2-11 12-8 26z" fill="#d8231b"/><path d="M62 13C48 24 38 44 36 66h11c1-21 6-39 15-53z" fill="#a8130d" opacity=".45"/><rect x="6" y="60" width="86" height="22" rx="11" fill="#fff"/><path d="M14 73c11 3 23 4 35 3s25-3 36-6" stroke="#e4ddd0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="102" cy="51" r="11.5" fill="#fff"/><circle cx="98.5" cy="47.5" r="4" fill="#efe9de"/></svg></a>
+</header>
+
+<main>
+  <!-- ============ GIFTCARD ============ -->
+<section class="screen is-active" id="pProducto">
+  <div class="product">
+    <div class="gallery gallery-mail">
+      <div class="giro">
+        <div class="giro-cara" id="giroCara">
+          <div class="gallery-main" id="gFotos"><img id="gMain" src="assets/img/w/album-1-800.webp" alt="Álbum de fotos personalizado de 40 fotos" width="800" height="1000"></div>
+          <div class="gc-stage" id="gCorreo" hidden aria-live="polite">
+            <div class="gc-escala" id="gcEscala">
+        <div class="mail">
+          <div class="mail-head">
+            <div>De: <b>Memoria Mensajera</b></div>
+            <div>Para: <b id="mPara"></b></div>
+            <div>Asunto: <b id="mAsunto"></b></div>
+            <div id="mCuandoRow">Llega: <b id="mCuando"></b></div>
+          </div>
+          <div class="mail-body">
+            <p class="mail-hola" id="mHola"></p>
+            <div class="gc">
+              <span class="gc-sello" id="gcSello"></span>
+              <div class="gc-top"><img class="gc-icono" src="assets/img/simbolo.png" alt="Memoria Mensajera"><p class="gc-para" id="gcPara">Para ti</p></div>
+              <p class="gc-titulo" id="gcTitulo">Un Álbum con<br>Tus Recuerdos Favoritos</p>
+              <p class="gc-vale" id="gcVale"></p>
+              <div class="gc-pie">
+                <span class="gc-codigo" id="gcCodigo">XX-XXXX-XXXX</span>
+                <span class="gc-vence">Válida hasta el<br><b id="gcVence"></b></span>
+              </div>
+            </div>
+            <div class="mail-msg" id="mMsg" hidden></div>
+            <a class="mail-btn" href="#" onclick="return false">Armar mi álbum</a>
+            <p class="mail-pasos">Elige tus fotos, arma tu portada y pon el código al pagar.<br>El total queda en $0, con envío incluido.</p>
+          </div>
+        </div>
+        <p class="mail-copia" id="mCopia" hidden>Tú también recibes una copia en tu correo.</p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="girar" id="girar" aria-label="Ver la giftcard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      </div>
+      <div class="gallery-thumbs-wrap"><div class="gallery-thumbs" id="gThumbs"></div></div>
+    </div>
+
+    <div class="product-info">
+      <h1 class="product-title"><span class="product-title-txt" id="titulo">Giftcard de 1 Álbum de 40 Fotos con Envío Gratis</span></h1>
+      <p class="product-sub"><span id="sub">1 álbum de 40 fotos personalizado</span> · Válida 1 año</p>
+
+      <div class="price-row">
+        <span class="price-final-wrap"><span class="price-final" id="precio">$15.990</span><span class="price-estrella" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50.0,0.0 58.9,11.0 71.7,5.0 74.9,18.7 89.1,18.8 86.0,32.6 98.7,38.9 90.0,50.0 98.7,61.1 86.0,67.4 89.1,81.2 74.9,81.3 71.7,95.0 58.9,89.0 50.0,100.0 41.1,89.0 28.3,95.0 25.1,81.3 10.9,81.2 14.0,67.4 1.3,61.1 10.0,50.0 1.3,38.9 14.0,32.6 10.9,18.8 25.1,18.7 28.3,5.0 41.1,11.0"/></svg><b id="pct">11%<br>OFF</b></span></span>
+        <span class="price-prev" id="precioAntes">$17.990</span>
+        <span class="price-badges"><span class="price-badge-pack" id="ahorro">Ahorras $2.000</span></span>
+      </div>
+
+      <div class="sel-panel">
+        <div class="packs packs-albumes" id="packs" role="radiogroup" aria-label="Cuántos álbumes incluye la giftcard"></div>
+        <p class="packs-nota">Quien la recibe arma cada álbum con sus propias fotos.</p>
+      </div>
+
+      <div class="extras">
+        <div class="carta-box" id="msgBox">
+          <label class="carta-head" for="msgToggle">
+            <span class="carta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span class="carta-title">Agregar mensaje junto a la giftcard</span>
+            <span class="carta-price"><span class="gratis-tag">Gratis</span></span>
+            <span class="carta-switch"><input type="checkbox" id="msgToggle" role="switch" aria-controls="msgBody"><span class="carta-switch-track"></span></span>
+          </label>
+          <div class="carta-body" id="msgBody">
+            <div class="carta-body-inner">
+              <div class="carta-fields">
+                <textarea class="carta-msg" id="msgTexto" maxlength="400" placeholder="Escribe tu mensaje..." aria-label="Mensaje"></textarea>
+                <span class="carta-count" id="msgCount">0/400</span>
+                <div class="carta-sign-row">
+                  <input class="carta-sign" id="msgFirma" type="text" maxlength="25" placeholder="Firma..." aria-label="Firma" autocomplete="off">
+                  <span class="carta-count" id="firmaCount">0/25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gc-bloque">
+        <p class="gc-h">¿Para quién es la giftcard?</p>
+        <input class="campo" id="paraNombre" placeholder="Su nombre" maxlength="30" autocomplete="off" aria-label="Nombre de quien recibe la giftcard">
+      </div>
+
+      <div class="gc-bloque">
+        <p class="gc-h">¿Cómo quieres enviar la giftcard?</p>
+        <div class="ent" role="radiogroup" aria-label="Cómo enviar la giftcard">
+          <label class="ent-op" id="opYo"><input type="radio" name="ent" id="entYo" value="yo" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar a mi correo</label>
+          <label class="ent-op" id="opOtra"><input type="radio" name="ent" id="entOtra" value="otra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar al destinatario</label>
+        </div>
+
+        <div class="campos" id="camposOtra" hidden>
+          <p class="campo-sub">Correo del destinatario</p>
+          <input class="campo" id="paraCorreo" type="email" inputmode="email" placeholder="Su correo" maxlength="120" autocomplete="off" aria-label="Correo del destinatario">
+          <p class="campo-sub">¿Cuándo se la enviamos?</p>
+          <div class="chips" role="radiogroup" aria-label="Cuándo se envía">
+            <label class="chip is-on" id="chipAhora"><input type="radio" name="cuando" id="cuandoAhora" value="ahora" checked><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>Enviar ahora</label>
+            <label class="chip" id="chipProg"><input type="radio" name="cuando" id="cuandoProg" value="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Programar envío</label>
+          </div>
+          <div class="campos-2" id="progCampos" hidden>
+            <input class="campo" id="progFecha" type="date" aria-label="Día de envío">
+            <input class="campo" id="progHora" type="time" value="09:00" aria-label="Hora de envío">
+          </div>
+          <p class="campo-nota" id="progNota" hidden></p>
+        </div>
+      </div>
+
+      <button type="button" class="comprar" id="agregar">Comprar giftcard</button>
+      <p class="producto-error" id="productoError" role="alert" hidden></p>
+      <p class="letra-chica">Válida por 1 año desde la compra. Se canjea en memoriamensajera.cl poniendo el código al pagar. Incluye el envío a todo Chile.</p>
+    </div>
+  </div>
+    <section class="reviews" aria-labelledby="reviewsTitle">
+      <div class="reviews-head">
+        <h2 class="reviews-title" id="reviewsTitle">Historias Que Ya Viven En Un Álbum</h2>
+        <p class="reviews-sub">Mira cómo quedaron sus recuerdos.</p>
+      </div>
+      <div class="reviews-grid">
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/Gabriela-800.webp" srcset="assets/img/w/Gabriela-480.webp 480w, assets/img/w/Gabriela-800.webp 800w, assets/img/w/Gabriela-1080.webp 900w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Gabriela" width="900" height="1600" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Gabriela <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">17/12/2026</p>
+            <p class="review-stars" role="img" aria-label="4 de 5 estrellas">★★★★☆</p>
+            <p class="review-text">Llegó bien, bien embalado, sin problemas. Me gustó!<br>Pensé que era un poco más grande, pero error mío (porque el tamaño estaba informado)</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/Paulina-800.webp" srcset="assets/img/w/Paulina-480.webp 480w, assets/img/w/Paulina-800.webp 800w, assets/img/w/Paulina-1080.webp 900w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Paulina" width="900" height="1600" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Paulina <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">11/12/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Siempre he querido tener un álbum de mi gatita, y por eso agradezco haber encontrado este sitio. Las fotos salieron muy lindas y bien cuidadas. Es realmente otra cosa tener las fotos en físico, fue la mejor compra.</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/Soledad-800.webp" srcset="assets/img/w/Soledad-480.webp 480w, assets/img/w/Soledad-800.webp 800w, assets/img/w/Soledad-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Soledad" width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Soledad <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">05/12/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Perfectas!!!<br>Me encantaron, dejaré guardado su nombre!!!</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/Katita-800.webp" srcset="assets/img/w/Katita-480.webp 480w, assets/img/w/Katita-800.webp 800w, assets/img/w/Katita-1080.webp 1056w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Katita" width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Katita <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">04/12/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Les presento Mi Michi Álbum, más que un Álbum es un recuerdo para siempre, ya que una de ellas ya es un angelito, al tenerlas impresas puedo verlas cada vez que quiera.<br>Está muy bello y volveré a comprar sin duda.</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/Lorena-800.webp" srcset="assets/img/w/Lorena-480.webp 480w, assets/img/w/Lorena-800.webp 800w, assets/img/w/Lorena-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Lorena" width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Lorena <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">03/12/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Muy buen servicio, el porte del álbum ideal, la entrega del producto rapidísimo, precio justo, calidad de las fotos muy buenas….. quede muy satisfecha</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/review1-800.webp" srcset="assets/img/w/review1-480.webp 480w, assets/img/w/review1-800.webp 800w, assets/img/w/review1-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Camila" width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Camila <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">12/11/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Siempre saco fotitos cuando viajo pero tener como un resumen de un viaje en un álbum físico es otra cosa 😍</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/review2-800.webp" srcset="assets/img/w/review2-480.webp 480w, assets/img/w/review2-800.webp 800w, assets/img/w/review2-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Matías S." width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Matías S. <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">03/11/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Mi Polola quedó super feliz, fue un regalo de aniversario. Me gustó harto, no había imprimido mis fotos antes, es posible que haga varios más.</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/review3-800.webp" srcset="assets/img/w/review3-480.webp 480w, assets/img/w/review3-800.webp 800w, assets/img/w/review3-1080.webp 982w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Felipe M." width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Felipe M. <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">28/10/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Si gracias, llegó super bien el álbum (...) lo recomendaría porque se puede hacer en un ratito y es un lindo gesto, este era un regalo para mi viejo.</p>
+          </figcaption>
+        </figure>
+        <figure class="review-card">
+          <img class="review-photo" src="assets/img/w/review4-800.webp" srcset="assets/img/w/review4-480.webp 480w, assets/img/w/review4-800.webp 800w, assets/img/w/review4-1080.webp 1080w" sizes="(min-width:861px) 25vw, 50vw" alt="Álbum de fotos personalizado de Javier" width="900" height="1125" loading="lazy">
+          <figcaption class="review-body">
+            <p class="review-name">Javier <svg viewBox="0 0 24 24" fill="currentColor" aria-label="Compra verificada" role="img"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+            <p class="review-date">15/10/2026</p>
+            <p class="review-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</p>
+            <p class="review-text">Mi mamá ama sacar fotos, tiene lleno el celular jajaja, así que para su cumple le regalé el álbum, quedó super feliz, gracias.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55" loading="lazy">
+          <p>Álbumes de fotos personalizados, armados a mano. Envío a todo Chile.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/memoriamensajera" target="_blank" rel="noopener" aria-label="Instagram de Memoria Mensajera"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a>
+            <a href="https://www.facebook.com/people/Memoria-Mensajera/61595749122579/" target="_blank" rel="noopener" aria-label="Facebook de Memoria Mensajera"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg></a>
+            <a href="https://www.tiktok.com/@memoriamensajera" target="_blank" rel="noopener" aria-label="TikTok de Memoria Mensajera"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-label="Ayuda">
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="/#como-imprimir">Cómo funciona</a></li>
+            <li><a href="preguntas-frecuentes.html">Preguntas frecuentes</a></li>
+            <li><a href="como-imprimir-fotos-del-celular.html">Cómo imprimir las fotos de tu celular</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Regalos">
+          <h3>Regalos</h3>
+          <ul>
+            <li><a href="regalo-para-mama-con-fotos.html">Regalo para mamá con fotos</a></li>
+            <li><a href="regalo-aniversario-pareja-con-fotos.html">Regalo de aniversario con fotos</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-copy">© 2026 Memoria Mensajera · Chile</p>
+    </footer>
+
+</section>
+
+  <!-- ============ PAGO ============ -->
+  <section class="screen" id="pPago">
+    <div class="checkout-wrap">
+      <button type="button" class="back-link" id="volver">&larr; Volver a la giftcard</button>
+      <h2 class="checkout-title">Completa tu compra</h2>
+
+      <div class="resumen is-abierto">
+        <div class="resumen-bar" style="cursor:default">
+          <span class="resumen-thumb"><span class="gc-mini" id="resIco"></span></span>
+          <span class="resumen-info"><strong>Giftcard con envío gratis</strong><span id="resTxt">1 álbum de 40 fotos</span></span>
+          <span class="resumen-total"><small>Debes transferir</small><span class="resumen-monto"><span class="clp-chip">CLP</span><b id="resTotal">$15.990</b></span></span>
+        </div>
+        <div class="resumen-panel">
+          <div class="resumen-inner">
+            <dl class="order-breakdown" id="desglose"></dl>
+          </div>
+        </div>
+      </div>
+
+      <p class="entrega-nota" id="entregaNota"></p>
+
+      <form id="checkoutForm" novalidate>
+        <h2 class="checkout-stage-title">Contacto</h2>
+        <div class="form-row">
+          <div class="field-float" id="group-nombre">
+            <input type="text" id="nombre" name="nombre" autocomplete="given-name" placeholder=" " maxlength="40">
+            <label for="nombre">Nombre</label>
+            <div class="field-error">Ingresa tu nombre.</div>
+          </div>
+          <div class="field-float" id="group-apellido">
+            <input type="text" id="apellido" name="apellido" autocomplete="family-name" placeholder=" " maxlength="40">
+            <label for="apellido">Apellido</label>
+            <div class="field-error">Ingresa tu apellido.</div>
+          </div>
+        </div>
+        <div class="field-float" id="group-correo">
+          <input type="email" id="correo" name="correo" autocomplete="email" placeholder=" " maxlength="120">
+          <label for="correo" id="correoLabel">Tu correo (aquí te llega la giftcard)</label>
+          <div class="field-error">Ingresa un correo válido.</div>
+        </div>
+        <div class="field-float has-prefix" id="group-telefono">
+          <span class="phone-prefix">+56</span>
+          <input type="tel" id="telefono" name="telefono" autocomplete="tel-national" inputmode="tel" placeholder=" " maxlength="15">
+          <label for="telefono">Teléfono</label>
+          <div class="field-error">Ingresa tu teléfono.</div>
+        </div>
+
+        <h2 class="checkout-stage-title">Pago</h2>
+        <div class="payment-option">
+          <span class="payment-option-dot"></span>
+          <span class="payment-option-title">Transferencia</span>
+        </div>
+        <div class="payment-details" id="group-comprobante">
+          <div class="bank-info-box">
+            <p class="bank-info-title">Transferir a:</p>
+            <div class="bank-info-grid">
+              <span>Banco</span><strong>BancoEstado</strong>
+              <span>Tipo de cuenta</span><strong>Cuenta Vista (CuentaRUT)</strong>
+              <span>N.º de cuenta / RUT</span><strong>19.519.718-0</strong>
+              <span>Nombre</span><strong>David Fuentes</strong>
+              <span>Correo</span><strong>davidfuentespoza@gmail.com</strong>
+            </div>
+          </div>
+          <div class="upload-box" id="uploadBox">
+            <input type="file" id="comprobante" name="comprobante" accept="image/*" hidden>
+            <label for="comprobante" id="uploadPlaceholder" class="upload-hint">
+              <strong>Sube una captura o foto</strong><br>
+              del comprobante de tu transferencia
+            </label>
+            <div id="uploadPreview" class="upload-preview" hidden>
+              <img id="uploadPreviewImg" src="" alt="">
+              <span class="upload-preview-name" id="uploadPreviewName"></span>
+              <button type="button" class="upload-remove" id="uploadRemove">Quitar</button>
+            </div>
+          </div>
+          <div class="field-error">Adjunta el comprobante de tu pago.</div>
+        </div>
+
+        <p class="checkout-error" id="checkoutError" hidden></p>
+        <button type="submit" class="submit-btn is-blocked" id="submitBtn" aria-disabled="true">
+          <span class="spinner"></span>
+          <span id="submitBtnText">Pagar ahora</span>
+        </button>
+        <p class="submit-hint" id="submitHint">Sube el comprobante de tu transferencia para poder pagar.</p>
+        <p class="form-note">
+          Revisamos el comprobante antes de enviar la giftcard.<br>
+          Si tienes algún problema, escríbenos a <a href="mailto:hola@memoriamensajera.cl">hola@memoriamensajera.cl</a>
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ LISTO ============ -->
+  <section class="screen" id="pListo">
+    <div class="listo-wrap">
+      <div class="listo-icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1 class="listo-titulo">¡Compra recibida!</h1>
+      <p class="listo-texto">Estamos revisando tu transferencia. Apenas la confirmemos, <span id="listoDestino">te enviamos la giftcard a tu correo</span>.</p>
+      <p class="listo-texto">Te mandamos la confirmación a <strong id="listoCorreo">tu correo</strong>.</p>
+      <div class="listo-pedido">N.º de pedido <strong id="listoPedido">—</strong></div>
+      <a class="listo-volver" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</main>
+
+<script>
+/* =====================================================================
+   Giftcard: elegir el pack, el mensaje y a quién se envía; luego el pago
+   por transferencia (con comprobante). La compra queda en la pestaña
+   "Giftcards" del Sheet (accion 'giftcard_comprar' del Apps Script).
+   ===================================================================== */
+{
+  const $ = (id) => document.getElementById(id);
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyKW-3isY-EYpEF6w3wQZQVLs7gtH2KmSUctbmMptmRWYYTxRNXAL3vJp_lutBFH2I/exec';
+  const FOTOS_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/';
+  const CORREO_CONTACTO = 'hola@memoriamensajera.cl';
+  const clp = (n) => '$' + Number(n).toLocaleString('es-CL');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const correoRe = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
+
+  /* Precios: pack de álbumes de la tienda + $4.000 de envío, redondeado a ...990.
+     Mantener PACKS igual que PRODUCTO.albumes en index.html y PRECIOS_PACK en el Apps Script. */
+  const PACKS = { 1: 11890, 2: 19900, 3: 26800 };
+  const ENVIO = 4000, NORMAL = 13990; // tachado: precio normal por álbum + envío
+  const precio = (n) => Math.ceil((PACKS[n] + ENVIO + 10) / 1000) * 1000 - 10;
+  const antes = (n) => NORMAL * n + ENVIO;
+  const pct = (n) => Math.round((1 - precio(n) / antes(n)) * 100);
+  const COLORES = ['#AEE0F9', '#F4C0D1', '#A8DDB9'];
+  const FOTOS = ['assets/img/w/album-1-800.webp', 'assets/img/w/album-2-800.webp', 'assets/img/w/album-3-800.webp', 'assets/img/w/album-4-800.webp'];
+  const plural = (n) => n + (n === 1 ? ' álbum' : ' álbumes');
+  let tocado = false;
+
+  function icono(n) {
+    const xs = { 1: [21], 2: [11, 31], 3: [3, 21, 39] }[n], giro = { 1: [0], 2: [-6, 6], 3: [-8, 0, 8] }[n];
+    return '<svg viewBox="0 0 64 40" aria-hidden="true">' + xs.map((x, i) =>
+      '<g transform="rotate(' + giro[i] + ' ' + (x + 11) + ' 20)"><rect x="' + x + '" y="4" width="22" height="32" rx="2.5" fill="' + COLORES[i] + '" stroke="#3B62C4" stroke-opacity=".35"/><rect x="' + (x + 6) + '" y="12" width="10" height="13" rx="1" fill="#fff"/></g>').join('') + '</svg>';
+  }
+  // Pack elegido por link: giftcard?albumes=2
+  let packInicial = 1;
+  try { packInicial = Math.min(3, Math.max(1, Number(new URLSearchParams(location.search).get('albumes')) || 1)); } catch (e) {}
+  $('packs').innerHTML = [1, 2, 3].map((n) =>
+    '<label class="pack' + (n === 2 ? ' is-destacada' : '') + '"><input type="radio" name="pack" id="packR' + n + '" value="' + n + '"' + (n === packInicial ? ' checked' : '') + '>' +
+    (n === 2 ? '<span class="pack-top">Más vendido</span>' : '') +
+    '<span class="pack-cara"><span class="pack-ico">' + icono(n) + '</span><div class="pack-copias">' + plural(n) + '</div>' +
+    '<div class="pack-precio">' + clp(precio(n)) + '</div><span class="pack-ahorro-in">' + pct(n) + '% OFF</span></span></label>').join('');
+
+  $('gThumbs').innerHTML = FOTOS.map((f, i) => '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="is-active"' : '') + ' aria-label="Ver foto ' + (i + 1) + ' del álbum"><img src="' + f + '" alt="" loading="lazy"></button>').join('');
+  $('gThumbs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('gMain').src = FOTOS[b.dataset.i]; verVista('fotos');
+    $('gThumbs').querySelectorAll('button').forEach((x) => x.classList.toggle('is-active', x === b));
+  });
+
+  /* Fechas: válida 1 año desde la compra; el envío se puede programar hasta el día antes. */
+  const hoy = new Date();
+  const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const vence = new Date(hoy.getTime() + 365 * 864e5);
+  const ultimo = new Date(vence.getTime() - 864e5);
+  $('progFecha').min = iso(hoy);
+  $('progFecha').max = iso(ultimo);
+  $('progFecha').addEventListener('change', () => {
+    const f = $('progFecha');
+    if (f.value && f.value > f.max) f.value = f.max;
+    if (f.value && f.value < f.min) f.value = f.min;
+  });
+  $('gcVence').textContent = vence.toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+
+  const val = (id) => $(id).value.trim();
+  const cant = () => Number(document.querySelector('input[name=pack]:checked').value);
+  const aDestinatario = () => $('entOtra').checked;
+  const programada = () => aDestinatario() && $('cuandoProg').checked;
+
+  /* La foto gira sobre su eje y aparece el correo con la giftcard (y al revés). */
+  let vista = 'fotos', girando = false;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mostrar(v) {
+    $('gFotos').hidden = v !== 'fotos'; $('gCorreo').hidden = v !== 'correo';
+    $('girar').setAttribute('aria-label', v === 'fotos' ? 'Ver la giftcard' : 'Ver fotos del álbum');
+  }
+  function verVista(v) {
+    if (v === vista || girando) return;
+    vista = v;
+    const c = $('giroCara');
+    if (quieto) { mostrar(v); return; }
+    girando = true;
+    c.classList.remove('entra'); c.classList.add('sale');
+    setTimeout(() => {
+      mostrar(v); c.classList.remove('sale'); void c.offsetWidth; c.classList.add('entra');
+      setTimeout(() => { c.classList.remove('entra'); girando = false; }, 360);
+    }, 280);
+  }
+  $('girar').addEventListener('click', () => { tocado = true; verVista(vista === 'fotos' ? 'correo' : 'fotos'); });
+
+  function render() {
+    const k = cant(), o = aDestinatario(), prog = $('cuandoProg').checked;
+    document.querySelectorAll('.pack').forEach((p) => p.classList.toggle('is-on', p.querySelector('input').checked));
+    $('opYo').classList.toggle('is-on', !o); $('opOtra').classList.toggle('is-on', o);
+    $('chipAhora').classList.toggle('is-on', !prog); $('chipProg').classList.toggle('is-on', prog);
+    $('camposOtra').hidden = !o; $('progCampos').hidden = !prog;
+    $('progNota').hidden = !prog;
+    $('progNota').textContent = 'Puedes programarla hasta el ' + new Date($('progFecha').max + 'T12:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) + ', antes de que venza.';
+
+    $('precio').textContent = clp(precio(k));
+    $('precioAntes').textContent = clp(antes(k));
+    $('pct').innerHTML = pct(k) + '%<br>OFF';
+    $('ahorro').textContent = 'Ahorras ' + clp(antes(k) - precio(k));
+    $('titulo').textContent = k > 1 ? 'Giftcard de ' + k + ' Álbumes de 40 Fotos con Envío Gratis' : 'Giftcard de 1 Álbum de 40 Fotos con Envío Gratis';
+    $('sub').textContent = k > 1 ? k + ' álbumes de 40 fotos personalizados' : '1 álbum de 40 fotos personalizado';
+
+    // Vista previa del correo
+    const para = val('paraNombre'), quien = val('nombre');
+    $('gcSello').innerHTML = icono(k);
+    $('gcPara').textContent = para ? 'Para ' + para : 'Para ti';
+    $('gcTitulo').innerHTML = (k > 1 ? k + ' Álbumes con' : 'Un Álbum con') + '<br>Tus Recuerdos Favoritos';
+    $('gcVale').innerHTML = ('Vale por ' + plural(k) + ' de 40 fotos').toUpperCase() + ' <b>+ ENVÍO GRATIS</b>';
+    $('mPara').textContent = o ? (para || 'Destinatario') + ' <' + (val('paraCorreo') || 'su correo') + '>' : (val('correo') || 'tu correo');
+    $('mAsunto').textContent = o ? (quien || 'Alguien') + ' te regaló ' + (k > 1 ? k + ' álbumes' : 'un álbum') + ' de fotos' : 'Tu giftcard' + (para ? ' para ' + para : '') + ' de Memoria Mensajera';
+    $('mHola').innerHTML = o
+      ? '¡Hola' + (para ? ' ' + esc(para) : '') + '! <b>' + esc(quien || 'Alguien especial') + '</b> te regaló ' + (k > 1 ? k + ' álbumes' : 'un álbum') + ' para imprimir tus fotos favoritas.'
+      : '¡Aquí está tu giftcard' + (para ? ' para <b>' + esc(para) + '</b>' : '') + '! Reenvía este correo o muéstrale la imagen' + (para ? '.' : ' a quien se la regales.');
+    $('mCuandoRow').hidden = !o;
+    const f = val('progFecha'), h = val('progHora') || '09:00';
+    const cuandoTxt = !prog ? 'apenas se confirme el pago' : f ? new Date(f + 'T12:00').toLocaleDateString('es-CL', { day: 'numeric', month: 'long' }) + ', ' + h : 'elige el día';
+    $('mCuando').textContent = cuandoTxt;
+    $('mCopia').hidden = !o;
+    const on = $('msgToggle').checked, txt = $('msgTexto').value.trim(), firma = val('msgFirma');
+    $('msgBox').classList.toggle('is-on', on);
+    $('msgCount').textContent = $('msgTexto').value.length + '/400';
+    $('firmaCount').textContent = $('msgFirma').value.length + '/25';
+    $('mMsg').hidden = !on || !txt;
+    $('mMsg').innerHTML = esc(txt) + (firma ? '<i>' + esc(firma) + '</i>' : '');
+
+    // Pago
+    $('resIco').innerHTML = icono(k);
+    $('resTxt').textContent = plural(k) + ' de 40 fotos' + (para ? ' · para ' + para : '');
+    $('resTotal').textContent = clp(precio(k));
+    $('desglose').innerHTML = [
+      ['Giftcard ' + plural(k), clp(antes(k) - ENVIO), ''],
+      ['Envío', clp(ENVIO), ''],
+      ['Descuento giftcard (' + pct(k) + '%)', '−' + clp(antes(k) - precio(k)), 'bd-desc'],
+      ['Total a transferir', clp(precio(k)), 'bd-total'],
+    ].map(([a, b, c]) => '<div class="' + c + '"><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>').join('');
+    $('correoLabel').textContent = o ? 'Tu correo (te llega una copia)' : 'Tu correo (aquí te llega la giftcard)';
+    $('entregaNota').innerHTML = o
+      ? 'Se la enviamos a <b>' + esc(val('paraCorreo') || 'su correo') + '</b> ' + (prog && f ? 'el ' + esc(cuandoTxt) : 'apenas confirmemos tu pago') + ', y te llega una copia a ti.'
+      : 'Te llega a <b>tu correo</b> apenas confirmemos tu pago.';
+    refrescarBotonPago();
+  }
+
+  // Al tocar cualquier opción por primera vez, la foto gira y aparece la giftcard.
+  function primerToque(e) {
+    if (tocado || e.target.closest('#agregar') || !e.target.closest('#pProducto .product-info label, #pProducto .product-info input, #pProducto .product-info textarea, #pProducto .product-info button')) return;
+    tocado = true; verVista('correo');
+  }
+  document.addEventListener('click', primerToque);
+  document.addEventListener('focusin', (e) => { if (e.target.matches('#pProducto textarea, #pProducto .campo, #pProducto .carta-sign')) primerToque(e); });
+  document.addEventListener('input', (e) => {
+    // Al corregir un campo con error, se le quita el rojo.
+    if (e.target.classList && e.target.classList.contains('has-error')) { e.target.classList.remove('has-error'); $('productoError').hidden = true; }
+    render();
+  });
+  document.addEventListener('change', render);
+
+  /* ---------- pasar al pago (revisa los datos de la giftcard) ---------- */
+  function errorProducto(texto, campo) {
+    $('productoError').textContent = texto;
+    $('productoError').hidden = !texto;
+    document.querySelectorAll('.campo.has-error').forEach((c) => c.classList.remove('has-error'));
+    if (campo) { campo.classList.add('has-error'); campo.focus({ preventScroll: true }); campo.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  }
+  function revisarGiftcard() {
+    if (!val('paraNombre')) return errorProducto('Escribe para quién es la giftcard.', $('paraNombre')), false;
+    if (aDestinatario() && !correoRe.test(val('paraCorreo'))) return errorProducto('Escribe un correo válido para el destinatario.', $('paraCorreo')), false;
+    if (programada() && !val('progFecha')) return errorProducto('Elige el día en que se envía la giftcard.', $('progFecha')), false;
+    errorProducto('');
+    return true;
+  }
+  const pantallas = ['pProducto', 'pPago', 'pListo'];
+  const ir = (id) => { pantallas.forEach((p) => $(p).classList.toggle('is-active', p === id)); window.scrollTo(0, 0); };
+  $('agregar').addEventListener('click', () => { if (revisarGiftcard()) ir('pPago'); });
+  $('volver').addEventListener('click', () => ir('pProducto'));
+
+  /* ---------- comprobante (igual que en el pago del álbum) ---------- */
+  let comprobanteFile = null, comprobanteBlob = null, comprobanteUrl = '', enviando = false;
+  function comprimirComprobante(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const escala = Math.min(1, 1600 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * escala);
+        canvas.height = Math.round(img.height * escala);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob((blob) => resolve(!blob || blob.size >= file.size ? file : blob), 'image/jpeg', 0.8);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo leer la imagen del comprobante')); };
+      img.src = url;
+    });
+  }
+  async function subirComprobante(blob) {
+    const fd = new FormData();
+    fd.append('image', blob);
+    fd.append('tipo', 'comprobante');
+    const res = await fetch(FOTOS_URL, { method: 'POST', body: fd });
+    const texto = await res.text();
+    let data;
+    try { data = JSON.parse(texto); } catch (e) { throw new Error('el servidor de fotos no devolvió JSON'); }
+    if (data && data.success && data.data && data.data.url) return data.data.url;
+    throw new Error((data && data.error && data.error.message) || 'No se pudo subir la imagen');
+  }
+  function refrescarBotonPago() {
+    $('submitBtn').disabled = enviando;
+    $('submitBtn').classList.toggle('is-blocked', !comprobanteFile);
+    $('submitBtn').setAttribute('aria-disabled', comprobanteFile ? 'false' : 'true');
+    $('submitHint').hidden = !!comprobanteFile;
+    if (!enviando) $('submitBtnText').textContent = 'Pagar ' + clp(precio(cant()));
+  }
+  function quitarComprobante() {
+    comprobanteFile = null; comprobanteBlob = null;
+    $('comprobante').value = '';
+    $('uploadBox').classList.remove('has-file');
+    $('uploadPlaceholder').hidden = false;
+    $('uploadPreview').hidden = true;
+    refrescarBotonPago();
+  }
+  $('comprobante').addEventListener('change', () => {
+    const file = $('comprobante').files[0];
+    if (!file) return;
+    comprobanteFile = file; comprobanteBlob = null;
+    refrescarBotonPago();
+    comprimirComprobante(file).then((b) => { if (comprobanteFile === file) comprobanteBlob = b; }).catch(() => {});
+    const reader = new FileReader();
+    reader.onload = () => {
+      $('uploadPreviewImg').src = reader.result;
+      $('uploadPreviewName').textContent = file.name;
+      $('uploadBox').classList.add('has-file');
+      $('uploadPlaceholder').hidden = true;
+      $('uploadPreview').hidden = false;
+      $('group-comprobante').classList.remove('has-error');
+    };
+    reader.readAsDataURL(file);
+  });
+  $('uploadRemove').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); quitarComprobante(); });
+
+  /* ---------- validación del pago ---------- */
+  function validarFormulario() {
+    const reglas = [
+      ['group-nombre', val('nombre').length >= 2],
+      ['group-apellido', val('apellido').length >= 2],
+      ['group-correo', correoRe.test(val('correo'))],
+      ['group-telefono', val('telefono').replace(/\D/g, '').length >= 8],
+      ['group-comprobante', !!comprobanteFile],
+    ];
+    reglas.forEach(([id, ok]) => $(id).classList.toggle('has-error', !ok));
+    return reglas.every((r) => r[1]);
+  }
+  function mostrarError(texto) { $('checkoutError').textContent = texto; $('checkoutError').hidden = !texto; }
+  $('checkoutForm').addEventListener('input', (ev) => {
+    const g = ev.target.closest && ev.target.closest('.field-float');
+    if (g) g.classList.remove('has-error');
+  });
+
+  const api = async (body, ms) => {
+    const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctl ? setTimeout(() => ctl.abort(), ms || 30000) : null;
+    try {
+      const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined });
+      const texto = await res.text();
+      try { return JSON.parse(texto); } catch (e) { throw new Error('el servidor no devolvió JSON'); }
+    } finally { if (timer) clearTimeout(timer); }
+  };
+  const origen = () => { try { const o = JSON.parse(localStorage.getItem('mm_origen') || 'null'); return o && o.texto ? String(o.texto).slice(0, 200) : ''; } catch (e) { return ''; } };
+
+  /* ---------- comprar ---------- */
+  $('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (enviando) return;
+    if (!revisarGiftcard()) { ir('pProducto'); return; }
+    if (!validarFormulario()) {
+      mostrarError(comprobanteFile ? 'Revisa los campos marcados en rojo.' : 'Falta el comprobante de tu transferencia' + (document.querySelector('#checkoutForm .has-error:not(#group-comprobante)') ? ' y algunos datos marcados en rojo.' : '.'));
+      const primero = document.querySelector('#checkoutForm .has-error');
+      if (primero) primero.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    mostrarError('');
+    enviando = true;
+    refrescarBotonPago();
+    $('submitBtn').classList.add('is-loading');
+    const btnTexto = $('submitBtnText');
+    const k = cant();
+    try {
+      btnTexto.textContent = 'Subiendo comprobante...';
+      try {
+        comprobanteUrl = await subirComprobante(comprobanteBlob || (await comprimirComprobante(comprobanteFile)));
+      } catch (err) { throw new Error('Al subir el comprobante de pago: ' + (err && err.message ? err.message : err)); }
+
+      btnTexto.textContent = 'Registrando tu compra...';
+      const conMensaje = $('msgToggle').checked;
+      const payload = {
+        accion: 'giftcard_comprar',
+        albumes: k,
+        total: precio(k),
+        para: val('paraNombre'),
+        enviarA: aDestinatario() ? 'destinatario' : 'comprador',
+        correoPara: aDestinatario() ? val('paraCorreo') : '',
+        programar: programada(),
+        fecha: programada() ? val('progFecha') : '',
+        hora: programada() ? (val('progHora') || '09:00') : '',
+        mensaje: conMensaje ? $('msgTexto').value.trim() : '',
+        firma: conMensaje ? val('msgFirma') : '',
+        nombre: val('nombre'),
+        apellido: val('apellido'),
+        correo: val('correo'),
+        telefono: '+56 ' + val('telefono'),
+        comprobanteUrl,
+        origen: origen(),
+      };
+      let r;
+      try { r = await api(payload, 60000); } catch (err) { throw new Error('Al registrar la compra: ' + (err && err.message ? err.message : err)); }
+      if (!r || !r.ok) throw new Error((r && r.error) || 'Al registrar la compra: error desconocido');
+
+      // Listo
+      $('listoPedido').textContent = r.numPedido;
+      $('listoCorreo').textContent = payload.correo;
+      $('listoDestino').innerHTML = aDestinatario()
+        ? (programada() ? 'la giftcard le llegará a <b>' + esc(payload.para) + '</b> el día que elegiste' : 'le enviamos la giftcard a <b>' + esc(payload.para) + '</b>')
+        : 'te enviamos la giftcard a tu correo';
+      ir('pListo');
+      // Meta Pixel: una sola vez por pedido.
+      try {
+        const CLAVE = 'mm_purchase_tracked';
+        const ya = JSON.parse(localStorage.getItem(CLAVE) || '[]');
+        if (typeof window.fbq === 'function' && ya.indexOf(r.numPedido) === -1) {
+          window.fbq('track', 'Purchase', { value: precio(k), currency: 'CLP', num_items: 1, content_ids: ['giftcard-' + k], content_type: 'product', content_name: 'Giftcard de ' + plural(k) + ' de 40 fotos' }, { eventID: r.numPedido });
+          ya.push(r.numPedido);
+          localStorage.setItem(CLAVE, JSON.stringify(ya.slice(-50)));
+        }
+      } catch (err) {}
+    } catch (err) {
+      const msg = err && err.message ? err.message : 'error desconocido';
+      // Aviso a David para contactar a quien no pudo terminar.
+      try {
+        fetch(APPS_SCRIPT_URL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+          accion: 'fallo', nombre: val('nombre'), apellido: val('apellido'), correo: val('correo'), telefono: val('telefono'),
+          cantidad: 'Giftcard de ' + plural(k), total: precio(k), fotosSubidas: '(giftcard, sin fotos)', error: msg, comprobanteUrl, dispositivo: navigator.userAgent,
+        }) }).catch(() => {});
+      } catch (e2) {}
+      mostrarError('Tu compra todavía NO quedó registrada (' + msg + '). Revisa tu conexión y vuelve a presionar el botón. Si sigue fallando escríbenos a ' + CORREO_CONTACTO + ' (ya nos llegó un aviso).');
+    } finally {
+      enviando = false;
+      $('submitBtn').classList.remove('is-loading');
+      refrescarBotonPago();
+    }
+  });
+
+  render();
+}
+</script>
+
+</body>
+</html>

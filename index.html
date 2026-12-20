@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// Link del correo de giftcard (memoriamensajera.cl/#giftcard=CODIGO): el código se guarda para el
+// pago y se borra de la dirección ANTES de cargar Google y Meta (así no queda en la analítica).
+(function () {
+  try {
+    var m = /^#giftcard=([A-Za-z0-9-]{10,14})$/.exec(location.hash);
+    if (!m) return;
+    var codigo = m[1].toUpperCase();
+    sessionStorage.setItem('mm_cupon', codigo);
+    window.mmGiftcardLink = codigo;
+    history.replaceState(history.state, '', location.pathname + location.search);
+  } catch (e) {}
+})();
+</script>
 
 <!-- Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P8CBHQJ2"></script>
@@ -872,6 +886,8 @@
   .checkout-progress-fill{width:0%;height:100%;border-radius:99px;background:var(--blue-deep);transition:width .25s ease;}
   .checkout-progress-label{display:block;margin-top:6px;text-align:center;font-size:12.5px;color:#6b6b6b;}
   .checkout-error{margin-bottom:16px;padding:12px 14px;border:1px solid #F3D4D4;border-radius:8px;background:#FDF1F1;text-align:center;font-size:13px;color:var(--error);}
+  .pago-giftcard-nota{margin:0 0 18px;padding:13px 15px;border-radius:10px;background:#EAF7EF;color:#2F7D52;font-size:14px;line-height:1.5;}
+  .pago-giftcard-nota b{color:#1f5e3c;}
   .submit-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;margin-top:8px;border:none;border-radius:8px;background:var(--blue-deep);color:#fff;font-weight:700;font-size:16px;cursor:pointer;}
   /* is-blocked: se ve apagado (falta el comprobante) pero se puede presionar, para mostrar qué falta */
   .submit-btn:disabled,.submit-btn.is-blocked{opacity:.5;cursor:not-allowed;}
@@ -1907,6 +1923,8 @@
           <span class="payment-option-dot"></span>
           <span class="payment-option-title">Transferencia</span>
         </div>
+
+        <p class="pago-giftcard-nota" id="pagoGiftcardNota" hidden>🎁 Tu giftcard cubre todo el pedido: <b>no tienes que transferir nada</b>. Solo confirma tu pedido.</p>
 
         <div class="payment-details" id="group-comprobante">
           <div class="bank-info-box">
@@ -4116,17 +4134,28 @@
        regalo (Papel de regalo): deja gratis todo el papel de regalo del pedido
      El servidor lo vuelve a calcular al guardar el pedido. */
   const MAX_CUPONES = 2;
-  const claseCupon = (tipo) => (tipo === 'Envío gratis' ? 'envio' : (tipo === 'Papel de regalo' ? 'regalo' : 'album'));
+  const claseCupon = (tipo) => (tipo === 'Giftcard' ? 'giftcard' : (tipo === 'Envío gratis' ? 'envio' : (tipo === 'Papel de regalo' ? 'regalo' : 'album')));
+  /* Giftcard: cubre el pack de sus álbumes (1 copia de cada uno) + el envío. Va sola, sin otros cupones. */
+  const giftcardAplicada = () => pago.cupones.find((c) => c.tipo === 'Giftcard') || null;
   function descuentoCupon(costoEnvio, esRetiro) {
     const base = albumesEnPedido().length ? precioPack(1) : 0;
-    const r = { album: 0, envio: 0, regalo: 0, gratis: false, filas: [] };
+    const r = { album: 0, envio: 0, regalo: 0, gratis: false, giftcard: false, filas: [] };
+    const gc = giftcardAplicada();
+    if (gc) {
+      const n = Math.min(albumesEnPedido().length, gc.valor);
+      r.album = n ? precioAlbumes(n) : 0;
+      if (!esRetiro) { r.envio = costoEnvio; r.gratis = true; }
+      r.giftcard = true;
+      if (r.album) r.filas.push(['Giftcard ' + gc.codigo, r.album]);
+      return r;
+    }
     pago.cupones.forEach((c) => {
       let monto = 0;
       if (c.tipo === 'Porcentaje') { monto = Math.floor(base * c.valor / 100); r.album += monto; }
       else if (c.tipo === 'Monto') { monto = Math.min(Math.floor(c.valor), base); r.album += monto; }
       else if (c.tipo === 'Papel de regalo') { r.regalo += montoRegalos(); } // se muestra como "Gratis (cupón)" en la fila del papel
       else if (c.tipo === 'Envío gratis' && !esRetiro) { r.envio = costoEnvio; r.gratis = true; }
-      if (monto) r.filas.push([c.codigo, monto]);
+      if (monto) r.filas.push(['Cupón ' + c.codigo, monto]);
     });
     r.album = Math.min(r.album, base);
     return r;
@@ -5030,6 +5059,7 @@
     let envioTxt;
     if (!envioListo) envioTxt = $('opcionesDespacho').classList.contains('is-open') ? 'Elige un método de envío' : 'Completa tus datos de envío';
     else if (t.esRetiro) envioTxt = 'Gratis';
+    else if (t.desc.giftcard) envioTxt = 'Incluido (giftcard)';
     else if (t.desc.gratis) envioTxt = 'Gratis (cupón)';
     else if (t.sumaEnvio) envioTxt = t.costo ? formatCLP(t.costo) : 'Elige tu región';
     else envioTxt = 'Por pagar al recibir';
@@ -5039,7 +5069,7 @@
       extraC ? ['Copias extra (' + extraC + ')', formatCLP(montoCopiasExtra())] : null,
       nc ? ['Carta personalizada', formatCLP(montoCartas())] : null,
       montoRegalos() ? ['Papel de regalo' + (multi ? ' (todo junto)' : ''), regaloGratisPorCupon() ? 'Gratis (cupón)' : formatCLP(montoRegalos())] : null,
-      ...t.desc.filas.map((f) => ['Cupón ' + f[0], '−' + formatCLP(f[1]), 'bd-desc']),
+      ...t.desc.filas.map((f) => [f[0], '−' + formatCLP(f[1]), 'bd-desc']),
       ['Envío', envioTxt],
       [etiquetaTotal, formatCLP(t.total), 'bd-total'],
     ].filter(Boolean);
@@ -5048,7 +5078,13 @@
     const notas = [];
     if (!envioListo) notas.push('Completa todos tus datos de entrega antes de transferir, para conocer el precio final.');
     else if (!t.esRetiro && !t.sumaEnvio) notas.push(t.costo ? 'El envío (aprox. ' + formatCLP(t.costo) + ') lo pagas a Blue Express al recibir tu pedido.' : 'El envío lo pagas a Blue Express al recibir tu pedido.');
-    if (t.desc.album && copiasTotales() > 1) notas.push('El cupón se aplica a 1 copia de tu primer álbum.');
+    const gcNota = giftcardAplicada();
+    if (gcNota) {
+      const nAlb = lista.length;
+      if (nAlb < gcNota.valor) notas.push('Tu giftcard cubre ' + plural(gcNota.valor, 'álbum', 'álbumes') + ': todavía puedes agregar ' + plural(gcNota.valor - nAlb, 'álbum', 'álbumes') + ' más sin costo.');
+      else if (nAlb > gcNota.valor) notas.push('Tu giftcard cubre ' + plural(gcNota.valor, 'álbum', 'álbumes') + ' y el envío: pagas solo la diferencia.');
+      if (t.total > 0 && extraC) notas.push('Las copias extra se pagan aparte.');
+    } else if (t.desc.album && copiasTotales() > 1) notas.push('El cupón se aplica a 1 copia de tu primer álbum.');
 
     ['', 'B'].forEach((s) => {
       $('orderSummaryImg' + s).src = portada;
@@ -5063,6 +5099,7 @@
     });
     renderPreciosEnvio();
     renderCupon(t);
+    refrescarBotonPago(); // con giftcard que cubre todo no se pide comprobante
   }
 
   function renderPreciosEnvio() {
@@ -5095,10 +5132,13 @@
       let nota = '';
       if (c.tipo === 'Envío gratis' && t.esRetiro) nota = ' (aplica solo a envíos, no a retiro)';
       if (c.tipo === 'Papel de regalo' && !montoRegalos()) nota = ' (activa el papel de regalo para usarlo)';
-      return '<div class="cupon-ok">' + ICONO_OK + '<span>' + esc('Cupón ' + c.codigo + ': ' + c.descripcion + nota) + '</span>' +
+      const textoCupon = c.tipo === 'Giftcard'
+        ? 'Giftcard ' + c.codigo + ': ' + plural(c.valor, 'álbum', 'álbumes') + ' + envío'
+        : 'Cupón ' + c.codigo + ': ' + c.descripcion + nota;
+      return '<div class="cupon-ok">' + ICONO_OK + '<span>' + esc(textoCupon) + '</span>' +
         '<button type="button" data-quitar="' + esc(c.codigo) + '">Quitar</button></div>';
     }).join('');
-    const lleno = pago.cupones.length >= MAX_CUPONES;
+    const lleno = pago.cupones.length >= MAX_CUPONES || !!giftcardAplicada();
     CUPON_UI.forEach((u) => {
       u.ok.innerHTML = filas;
       u.ok.hidden = !pago.cupones.length;
@@ -5130,6 +5170,16 @@
       if (d && d.ok) {
         const nuevo = { codigo: d.codigo, tipo: d.tipo, valor: Number(d.valor) || 0, descripcion: d.descripcion };
         if (pago.cupones.some((c) => c.codigo === nuevo.codigo)) pago.cuponMsg = 'Ese cupón ya está aplicado.';
+        else if (nuevo.tipo === 'Giftcard') {
+          // La giftcard va sola: reemplaza los cupones que hubiera.
+          if (pago.cupones.length) pago.cuponMsg = 'La giftcard no se combina con otros cupones, así que dejamos solo la giftcard.';
+          pago.cupones = [nuevo];
+          CUPON_UI.forEach((u) => { u.input.value = ''; });
+          guardarCupones();
+          // Si la giftcard cubre más álbumes de los elegidos arriba, se sube la meta (ej. "Álbum 1 de 2").
+          if (pedido.meta < nuevo.valor) { try { elegirMeta(Math.min(PRODUCTO.maxAlbumes, nuevo.valor)); } catch (err) {} }
+        }
+        else if (giftcardAplicada()) pago.cuponMsg = 'Tu giftcard no se combina con otros cupones.';
         else if (pago.cupones.length >= MAX_CUPONES) pago.cuponMsg = 'Puedes usar hasta ' + MAX_CUPONES + ' cupones por compra.';
         else if (pago.cupones.some((c) => claseCupon(c.tipo) === claseCupon(nuevo.tipo))) pago.cuponMsg = 'Ya tienes un cupón de este tipo y no se pueden combinar.';
         else {
@@ -5187,7 +5237,8 @@
       setTimeout(async () => {
         await aplicarGuardados();
         // Llegó desde un link con cupón (anuncio): aviso de que quedó aplicado.
-        const c = pre && pago.cupones.find((x) => x.codigo === String(pre).trim().toUpperCase());
+        const c = (pre && pago.cupones.find((x) => x.codigo === String(pre).trim().toUpperCase())) ||
+          (window.mmGiftcardLink && pago.cupones.find((x) => x.tipo === 'Giftcard'));
         if (c) avisoCupon(c);
       }, 0);
     }
@@ -5202,7 +5253,9 @@
     const el = document.createElement('div');
     el.className = 'cupon-aviso';
     el.setAttribute('role', 'status');
-    el.innerHTML = '<span class="cupon-aviso-ico" aria-hidden="true">🎁</span><span><b>Cupón ' + esc(c.codigo) + ' aplicado</b><br>' + esc(c.descripcion) + '</span><button type="button" aria-label="Cerrar">×</button>';
+    const titulo = c.tipo === 'Giftcard' ? 'Giftcard aplicada' : 'Cupón ' + c.codigo + ' aplicado';
+    const detalle = c.tipo === 'Giftcard' ? 'Cubre ' + plural(c.valor, 'álbum', 'álbumes') + ' de 40 fotos y el envío. ¡Arma tu álbum!' : c.descripcion;
+    el.innerHTML = '<span class="cupon-aviso-ico" aria-hidden="true">🎁</span><span><b>' + esc(titulo) + '</b><br>' + esc(detalle) + '</span><button type="button" aria-label="Cerrar">×</button>';
     document.body.appendChild(el);
     const cerrar = () => { el.classList.remove('is-on'); setTimeout(() => el.remove(), 400); };
     el.querySelector('button').addEventListener('click', cerrar);
@@ -5303,11 +5356,18 @@
   }
 
   /* El botón de pagar se ve apagado sin comprobante, pero se puede presionar para ver qué falta. */
+  /* Con una giftcard que cubre todo (total $0) no se transfiere ni se pide comprobante. */
+  function pagoCubiertoGiftcard() { return !!giftcardAplicada() && calcularTotales().total === 0; }
   function refrescarBotonPago() {
+    const cubierto = pagoCubiertoGiftcard();
+    const listo = !!pago.comprobanteFile || cubierto;
     $('submitBtn').disabled = pago.enviando;
-    $('submitBtn').classList.toggle('is-blocked', !pago.comprobanteFile);
-    $('submitBtn').setAttribute('aria-disabled', pago.comprobanteFile ? 'false' : 'true');
-    $('submitHint').hidden = !!pago.comprobanteFile;
+    $('submitBtn').classList.toggle('is-blocked', !listo);
+    $('submitBtn').setAttribute('aria-disabled', listo ? 'false' : 'true');
+    $('submitHint').hidden = listo;
+    $('group-comprobante').hidden = cubierto;
+    $('pagoGiftcardNota').hidden = !cubierto;
+    if (!pago.enviando) $('submitBtnText').textContent = cubierto ? 'Confirmar pedido' : 'Pagar ahora';
   }
   function quitarComprobante() {
     pago.comprobanteFile = null;
@@ -5349,7 +5409,7 @@
       ['group-apellido', v('apellido').length >= 2],
       ['group-correo', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo'))],
       ['group-telefono', v('telefono').replace(/\D/g, '').length >= 8],
-      ['group-comprobante', !!pago.comprobanteFile],
+      ['group-comprobante', !!pago.comprobanteFile || pagoCubiertoGiftcard()],
       // La dirección se pide siempre (también con retiro): sirve si algo sale mal y para la etiqueta.
       ['group-region', !!$('region').value],
       ['group-comuna', v('comuna').length >= 2],
@@ -5447,7 +5507,7 @@
      3) Sube el comprobante. 4) Manda el pedido al Apps Script (fila del Sheet y correos). */
   $('checkoutForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!pago.comprobanteFile) { setFieldError('group-comprobante', true); refrescarBotonPago(); }
+    if (!pago.comprobanteFile && !pagoCubiertoGiftcard()) { setFieldError('group-comprobante', true); refrescarBotonPago(); }
     if (cartaSinMensaje()) return;
     if (!validarFormulario()) { mostrarErrorCampos(); return; }
 
@@ -5490,14 +5550,16 @@
       }
       progreso.hidden = true;
 
-      // 3) Comprobante (ya comprimido al elegirlo).
-      btnTexto.textContent = 'Subiendo comprobante...';
-      let comprobanteUrl;
-      try {
-        comprobanteUrl = await subirComprobante(pago.comprobanteBlob || (await comprimirComprobante(pago.comprobanteFile)));
-        pago.comprobanteUrl = comprobanteUrl; // por si la compra falla después: va en el aviso
-      } catch (err) {
-        throw new Error('Al subir el comprobante de pago: ' + (err && err.message ? err.message : err));
+      // 3) Comprobante (ya comprimido al elegirlo). Con giftcard que cubre todo no hay comprobante.
+      let comprobanteUrl = '';
+      if (pago.comprobanteFile && !pagoCubiertoGiftcard()) {
+        btnTexto.textContent = 'Subiendo comprobante...';
+        try {
+          comprobanteUrl = await subirComprobante(pago.comprobanteBlob || (await comprimirComprobante(pago.comprobanteFile)));
+          pago.comprobanteUrl = comprobanteUrl; // por si la compra falla después: va en el aviso
+        } catch (err) {
+          throw new Error('Al subir el comprobante de pago: ' + (err && err.message ? err.message : err));
+        }
       }
 
       // 4) Pedido. El servidor recalcula precios y descuento; lo del sitio queda como referencia.
@@ -5595,7 +5657,7 @@
       pago.enviando = false;
       refrescarBotonPago();
       $('submitBtn').classList.remove('is-loading');
-      btnTexto.textContent = 'Pagar ahora';
+      btnTexto.textContent = pagoCubiertoGiftcard() ? 'Confirmar pedido' : 'Pagar ahora';
     }
   });
 
