@@ -115,3 +115,177 @@
     return c;
   };
 })();
+
+/* Imagen para compartir: la tarjeta arriba y, debajo, un QR que abre la tienda con la giftcard ya aplicada.
+   Necesita qrcode.js (qrcode-generator, MIT). dibujarGiftcardConQr(d) -> Promise<HTMLCanvasElement> */
+(function () {
+  'use strict';
+  function redondeado(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function lineas(ctx, texto, ancho) {
+    const out = []; let linea = '';
+    texto.split(' ').forEach((p) => {
+      const prueba = linea ? linea + ' ' + p : p;
+      if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+    });
+    if (linea) out.push(linea);
+    return out;
+  }
+  window.dibujarGiftcardConQr = async function (d) {
+    const tarjeta = await window.dibujarGiftcard(d);
+    const M = 56, W = tarjeta.width + M * 2;
+    const QR = 400, PANEL = QR + 2 * 56;
+    const H = M + tarjeta.height + 40 + PANEL + M;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#EAF4FC'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.shadowColor = 'rgba(20,40,90,.18)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+    ctx.drawImage(tarjeta, M, M);
+    ctx.restore();
+    // Panel blanco con el QR
+    const py = M + tarjeta.height + 40;
+    ctx.fillStyle = '#ffffff';
+    redondeado(ctx, M, py, tarjeta.width, PANEL, 48); ctx.fill();
+    const url = 'https://memoriamensajera.cl/#giftcard=' + d.codigo;
+    const q = window.qrcode(0, 'M'); q.addData(url); q.make();
+    const n = q.getModuleCount(), cel = Math.floor(QR / n), lado = cel * n;
+    const qx = M + 56 + (QR - lado) / 2, qy = py + 56 + (QR - lado) / 2;
+    ctx.fillStyle = '#242424';
+    for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) ctx.fillRect(qx + k * cel, qy + r * cel, cel, cel);
+    // Textos
+    const tx = M + 56 + QR + 64, ancho = M + tarjeta.width - 64 - tx;
+    ctx.fillStyle = '#242424';
+    ctx.font = '84px "Instrument Serif", Georgia, serif';
+    let y = py + 150;
+    lineas(ctx, 'Escanea para armar tu álbum', ancho).forEach((l) => { ctx.fillText(l, tx, y); y += 88; });
+    y += 18;
+    ctx.fillStyle = '#5b6b86';
+    ctx.font = '500 40px Inter, Arial, sans-serif';
+    lineas(ctx, 'La giftcard se aplica sola. También puedes entrar a memoriamensajera.cl y escribir el código al pagar.', ancho).forEach((l) => { ctx.fillText(l, tx, y); y += 54; });
+    return c;
+  };
+})();
+
+/* Imagen vertical para compartir: saludo, mensaje, la tarjeta y abajo el QR con las instrucciones.
+   d = { para, de, albumes, codigo, vence, mensaje, firma, icono } -> Promise<HTMLCanvasElement> */
+(function () {
+  'use strict';
+  const W = 1200, H = 2600, AZUL = '#3B62C4', TINTA = '#343A99';
+  function redondeado(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function lineas(ctx, texto, ancho) {
+    const out = [];
+    String(texto || '').split(/\n/).forEach((par) => {
+      let l = '';
+      par.split(' ').forEach((p) => { const t = l ? l + ' ' + p : p; if (ctx.measureText(t).width > ancho && l) { out.push(l); l = p; } else l = t; });
+      if (l) out.push(l);
+    });
+    return out;
+  }
+  const cargar = (src) => new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = src; });
+
+  window.dibujarGiftcardVertical = async function (d) {
+    const n = Math.max(1, Math.min(3, Number(d.albumes) || 1));
+    const tarjeta = await window.dibujarGiftcard(d);
+    try { await Promise.all(['italic 64px "Instrument Serif"', '700 40px Poppins', '500 40px Inter', '600 40px Inter', '700 30px Montserrat', '600 40px "Zilla Slab"'].map((f) => document.fonts.load(f))); } catch (e) {}
+    const icono = await cargar(d.icono || 'assets/img/simbolo.png');
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+
+    // Fondo celeste
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#EAF4FC'); g.addColorStop(0.45, '#D6EFFC'); g.addColorStop(1, '#AEE0F9');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // Barra de arriba (delgada, azul): ícono + MemoriaMensajera.cl
+    const BAR = 84;
+    ctx.fillStyle = AZUL; ctx.fillRect(0, 0, W, BAR);
+    ctx.font = '600 36px "Zilla Slab", Georgia, serif';
+    const marca = 'MemoriaMensajera.cl', mw = ctx.measureText(marca).width, iw = 50, ih = iw * icono.height / icono.width;
+    const mx = (W - (iw + 16 + mw)) / 2;
+    ctx.drawImage(icono, mx, (BAR - ih) / 2, iw, ih);
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(marca, mx + iw + 16, BAR / 2 + 2); ctx.textBaseline = 'alphabetic';
+
+    // Saludo, centrado entre la barra y la tarjeta
+    const M = 90, ZONA = 360;
+    ctx.fillStyle = TINTA; ctx.textAlign = 'center';
+    ctx.font = 'italic 64px "Instrument Serif", Georgia, serif';
+    const regalo = (n > 1 ? n + ' álbumes' : 'un álbum');
+    const saludo = '¡Hola ' + (d.para || '') + '! ' + (d.de ? d.de + ' te regaló ' : 'Te regalaron ') + regalo + ' para imprimir tus fotos favoritas.';
+    const ls = lineas(ctx, saludo, W - 2 * M - 40).slice(0, 3);
+    const LH = 72, alto = ls.length * LH;
+    let y = BAR + (ZONA - alto) / 2 + LH * 0.72;
+    ls.forEach((l) => { ctx.fillText(l, W / 2, y); y += LH; });
+    y = BAR + ZONA;
+
+    // Tarjeta
+    const tw = W - 2 * M, th = tw * tarjeta.height / tarjeta.width;
+    ctx.save(); ctx.shadowColor = 'rgba(20,40,90,.25)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+    ctx.drawImage(tarjeta, M, y, tw, th); ctx.restore();
+    y += th + 44;
+
+    // Caja de abajo: QR + "Vale por..." y, debajo, cómo usarla (su alto se ajusta al texto)
+    const QR = 260;
+    const q = window.qrcode(0, 'M'); q.addData('https://memoriamensajera.cl/#giftcard=' + d.codigo); q.make();
+    const m = q.getModuleCount(), cel = Math.floor(QR / m), lado = cel * m;
+    const BX = M, BW = W - 2 * M, P = 54;
+    const qx = BX + P + 18, tx = qx + lado + 80, tancho = BX + BW - P - tx;
+    ctx.font = '700 44px Poppins, Arial, sans-serif';
+    const lv = lineas(ctx, 'Vale por ' + (n > 1 ? n + ' álbumes' : '1 álbum') + ' de 40 fotos', tancho);
+    const altoFila = Math.max(lado + 36, 52 + 26 + lv.length * 54);
+    const instr = [
+      ['600', 'Escanea el QR para armar tu álbum con la giftcard ya aplicada.'],
+      ['500', 'O escribe el código ' + d.codigo + ' en «Cupón» al pagar en memoriamensajera.cl.'],
+    ];
+    ctx.font = '500 36px Inter, Arial, sans-serif';
+    const li = instr.map(([peso, t]) => { ctx.font = peso + ' 36px Inter, Arial, sans-serif'; return [peso, lineas(ctx, t, BW - 2 * P)]; });
+    const altoInstr = li.reduce((s2, x) => s2 + x[1].length * 50, 0) + 20;
+    const by = y, bh = P + altoFila + 44 + altoInstr + P - 10;
+    const Hfin = by + bh + 120;
+    // Grilla verde detrás de la mitad de abajo de la caja
+    const GY = by + bh / 2;
+    ctx.fillStyle = '#006052'; ctx.fillRect(0, GY, W, Hfin - GY);
+    ctx.strokeStyle = '#8FD3F5'; ctx.lineWidth = 5;
+    for (let x = 60; x < W; x += 150) { ctx.beginPath(); ctx.moveTo(x, GY); ctx.lineTo(x, Hfin); ctx.stroke(); }
+    for (let yy = GY + 75; yy < Hfin; yy += 150) { ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); }
+    ctx.fillStyle = '#F5FAFE'; ctx.strokeStyle = '#AEE0F9'; ctx.lineWidth = 4;
+    redondeado(ctx, BX, by, BW, bh, 30); ctx.fill(); ctx.stroke();
+    // Fila: QR + pastilla + "Vale por..."
+    const fy = by + P;
+    const qy = fy + (altoFila - lado) / 2;
+    ctx.fillStyle = '#fff'; redondeado(ctx, qx - 18, qy - 18, lado + 36, lado + 36, 18); ctx.fill();
+    ctx.fillStyle = '#242424';
+    for (let r = 0; r < m; r++) for (let k = 0; k < m; k++) if (q.isDark(r, k)) ctx.fillRect(qx + k * cel, qy + r * cel, cel, cel);
+    let ty = fy + (altoFila - (52 + 26 + lv.length * 54)) / 2 + 40;
+    ctx.textAlign = 'left';
+    const pill = 'ENVÍO GRATIS'; ctx.font = '700 28px Montserrat, Arial, sans-serif';
+    const pw = ctx.measureText(pill).width + 44;
+    ctx.fillStyle = '#F4C0D1'; redondeado(ctx, tx, ty - 38, pw, 52, 26); ctx.fill();
+    ctx.fillStyle = '#A3195B'; ctx.fillText(pill, tx + 22, ty - 2);
+    ty += 26 + 54;
+    ctx.fillStyle = AZUL; ctx.font = '700 44px Poppins, Arial, sans-serif';
+    lv.forEach((l) => { ctx.fillText(l, tx, ty); ty += 54; });
+    // Línea divisoria y cómo usarla (texto grande, a todo el ancho)
+    let iy = fy + altoFila + 22;
+    ctx.strokeStyle = '#D6E6F5'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(BX + P, iy); ctx.lineTo(BX + BW - P, iy); ctx.stroke();
+    iy += 22 + 36;
+    li.forEach(([peso, ls]) => {
+      ctx.font = peso + ' 36px Inter, Arial, sans-serif';
+      ctx.fillStyle = peso === '600' ? '#26407f' : '#3d4a6b';
+      ls.forEach((l) => { ctx.fillText(l, BX + P, iy); iy += 50; });
+      iy += 20;
+    });
+    // Recorta al alto real
+    const out = document.createElement('canvas'); out.width = W; out.height = Hfin;
+    out.getContext('2d').drawImage(c, 0, 0);
+    return out;
+  };
+})();
