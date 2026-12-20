@@ -194,7 +194,7 @@
   window.dibujarGiftcardVertical = async function (d) {
     const n = Math.max(1, Math.min(3, Number(d.albumes) || 1));
     const tarjeta = await window.dibujarGiftcard(d);
-    try { await Promise.all(['italic 64px "Instrument Serif"', '700 40px Poppins', '500 40px Inter', '600 40px Inter', '700 30px Montserrat', '600 40px "Zilla Slab"'].map((f) => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all(['italic 64px "Instrument Serif"', '700 40px Poppins', '500 40px Inter', '600 40px Inter', '700 30px Montserrat', '600 40px "Zilla Slab"', 'italic 600 58px "Zilla Slab"'].map((f) => document.fonts.load(f))); } catch (e) {}
     const icono = await cargar(d.icono || 'assets/img/simbolo.png');
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     const ctx = c.getContext('2d');
@@ -216,11 +216,11 @@
     // Saludo, centrado entre la barra y la tarjeta
     const M = 90, ZONA = 360;
     ctx.fillStyle = TINTA; ctx.textAlign = 'center';
-    ctx.font = 'italic 64px "Instrument Serif", Georgia, serif';
+    ctx.font = 'italic 600 58px "Zilla Slab", Georgia, serif';
     const regalo = (n > 1 ? n + ' álbumes' : 'un álbum');
     const saludo = '¡Hola ' + (d.para || '') + '! ' + (d.de ? d.de + ' te regaló ' : 'Te regalaron ') + regalo + ' para imprimir tus fotos favoritas.';
     const ls = lineas(ctx, saludo, W - 2 * M - 40).slice(0, 3);
-    const LH = 72, alto = ls.length * LH;
+    const LH = 74, alto = ls.length * LH;
     let y = BAR + (ZONA - alto) / 2 + LH * 0.72;
     ls.forEach((l) => { ctx.fillText(l, W / 2, y); y += LH; });
     y = BAR + ZONA;
