@@ -1,0 +1,156 @@
+[
+  {
+    "nombre": "Marisol",
+    "fecha": "21/12/2026",
+    "estrellas": 5,
+    "texto": "Súper, muy conforme con la compra",
+    "foto": "Marisol",
+    "ancho": 900,
+    "alto": 1600,
+    "anchos": [
+      480,
+      800,
+      900
+    ]
+  },
+  {
+    "nombre": "Jonh",
+    "fecha": "21/12/2026",
+    "estrellas": 5,
+    "texto": "Hola hola, llegó todo muy bien nos encanto el álbum, muy buena calidad/precio y muy rápido todo. Se pasaron 👌🏻👌🏻👌🏻Algo muy necesario en esta era full digital",
+    "foto": "Jonh",
+    "ancho": 1200,
+    "alto": 1600,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  },
+  {
+    "nombre": "Gabriela",
+    "fecha": "17/12/2026",
+    "estrellas": 4,
+    "texto": "Llegó bien, bien embalado, sin problemas. Me gustó!\nPensé que era un poco más grande, pero error mío (porque el tamaño estaba informado)",
+    "foto": "Gabriela",
+    "ancho": 900,
+    "alto": 1600,
+    "anchos": [
+      480,
+      800,
+      900
+    ]
+  },
+  {
+    "nombre": "Paulina",
+    "fecha": "11/12/2026",
+    "estrellas": 5,
+    "texto": "Siempre he querido tener un álbum de mi gatita, y por eso agradezco haber encontrado este sitio. Las fotos salieron muy lindas y bien cuidadas. Es realmente otra cosa tener las fotos en físico, fue la mejor compra.",
+    "foto": "Paulina",
+    "ancho": 900,
+    "alto": 1600,
+    "anchos": [
+      480,
+      800,
+      900
+    ]
+  },
+  {
+    "nombre": "Soledad",
+    "fecha": "05/12/2026",
+    "estrellas": 5,
+    "texto": "Perfectas!!!\nMe encantaron, dejaré guardado su nombre!!!",
+    "foto": "Soledad",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  },
+  {
+    "nombre": "Katita",
+    "fecha": "04/12/2026",
+    "estrellas": 5,
+    "texto": "Les presento Mi Michi Álbum, más que un Álbum es un recuerdo para siempre, ya que una de ellas ya es un angelito, al tenerlas impresas puedo verlas cada vez que quiera.\nEstá muy bello y volveré a comprar sin duda.",
+    "foto": "Katita",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1056
+    ]
+  },
+  {
+    "nombre": "Lorena",
+    "fecha": "03/12/2026",
+    "estrellas": 5,
+    "texto": "Muy buen servicio, el porte del álbum ideal, la entrega del producto rapidísimo, precio justo, calidad de las fotos muy buenas….. quede muy satisfecha",
+    "foto": "Lorena",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  },
+  {
+    "nombre": "Camila",
+    "fecha": "12/11/2026",
+    "estrellas": 5,
+    "texto": "Siempre saco fotitos cuando viajo pero tener como un resumen de un viaje en un álbum físico es otra cosa 😍",
+    "foto": "review1",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  },
+  {
+    "nombre": "Matías S.",
+    "fecha": "03/11/2026",
+    "estrellas": 5,
+    "texto": "Mi Polola quedó super feliz, fue un regalo de aniversario. Me gustó harto, no había imprimido mis fotos antes, es posible que haga varios más.",
+    "foto": "review2",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  },
+  {
+    "nombre": "Felipe M.",
+    "fecha": "28/10/2026",
+    "estrellas": 5,
+    "texto": "Si gracias, llegó super bien el álbum (...) lo recomendaría porque se puede hacer en un ratito y es un lindo gesto, este era un regalo para mi viejo.",
+    "foto": "review3",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      982
+    ]
+  },
+  {
+    "nombre": "Javier",
+    "fecha": "15/10/2026",
+    "estrellas": 5,
+    "texto": "Mi mamá ama sacar fotos, tiene lleno el celular jajaja, así que para su cumple le regalé el álbum, quedó super feliz, gracias.",
+    "foto": "review4",
+    "ancho": 900,
+    "alto": 1125,
+    "anchos": [
+      480,
+      800,
+      1080
+    ]
+  }
+]
