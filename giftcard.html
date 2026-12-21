@@ -176,6 +176,18 @@
   .gallery{min-width:0;padding-bottom:10px;}
   .gallery-main{position:relative;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:#EFEDE6;touch-action:pan-y;}
   .gallery-main img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;}
+  /* Datos de la giftcard sobre la primera foto (evitan las esquinas sup. izq. e inf. der.) */
+  .gc-datos{position:absolute;inset:0;z-index:2;pointer-events:none;}
+  .gallery-main.sin-datos .gc-datos{display:none;}
+  .gc-grupo{position:absolute;left:4%;right:4%;top:64%;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;}
+  .gc-pildora{display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border-radius:99px;background:var(--bg);color:var(--fg);font:600 12px/1.2 'Montserrat',sans-serif;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.15);}
+  .gc-pildora i{font-style:normal;font-size:15px;line-height:1;}
+  .gc-pildora b{font-weight:800;text-transform:uppercase;}
+  .gc-st-1{--bg:#DDF1FC;--fg:#1A56B8;}
+  .gc-st-2{--bg:#FBE1EA;--fg:#B0175A;}
+  .gc-st-3{--bg:#D9F1E1;--fg:#0F7A45;}
+  .gc-st-4{--bg:#FDF0C8;--fg:#946200;}
+  @media (max-width:480px){.gc-solo-pc{display:none;}.gc-grupo{top:62.5%;left:5%;right:5%;display:grid;grid-template-columns:1fr 1fr;gap:5px;}.gc-pildora{gap:5px;padding:6px 9px 6px 7px;border-radius:12px;font-size:10px;white-space:normal;}.gc-pildora i{font-size:12px;}}
   .gallery-thumbs-wrap{position:relative;margin-top:12px;}
   .gallery-thumbs-wrap::before,.gallery-thumbs-wrap::after{content:"";position:absolute;top:0;bottom:2px;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1;}
   .gallery-thumbs-wrap::before{left:0;background:linear-gradient(90deg,var(--paper),rgba(251,250,247,0));}
@@ -1110,7 +1122,7 @@
     <div class="gallery gallery-mail">
       <div class="giro">
         <div class="giro-cara" id="giroCara">
-          <div class="gallery-main" id="gFotos"><img id="gMain" src="assets/img/w/album-1-800.webp" alt="Álbum de fotos personalizado de 40 fotos" width="800" height="1000"></div>
+          <div class="gallery-main" id="gFotos"><img id="gMain" src="assets/img/w/giftcard-portada-800.webp" alt="Giftcard de Memoria Mensajera junto al álbum de fotos personalizado" width="800" height="1000"><div class="gc-datos" aria-label="Cómo funciona la giftcard"><div class="gc-grupo"><span class="gc-pildora gc-st-1"><i aria-hidden="true">🎁</i><span>Tú regalas la <b>giftcard</b></span></span><span class="gc-pildora gc-st-2"><i aria-hidden="true">📸</i><span>Quien recibe elige las 40 <b>fotos</b></span></span><span class="gc-pildora gc-st-3"><i aria-hidden="true">🚚</i><span>No paga <b>envío</b></span></span><span class="gc-pildora gc-st-4"><i aria-hidden="true">🗓️</i><span><b>Elige</b> cuándo armar<span class="gc-solo-pc"> el álbum</span></span></span></div></div></div>
           <div class="gc-stage" id="gCorreo" hidden aria-live="polite">
             <div class="gc-escala" id="gcEscala">
         <div class="mail">
@@ -1464,7 +1476,7 @@
   const antes = (n) => NORMAL * n + ENVIO;
   const pct = (n) => Math.round((1 - precio(n) / antes(n)) * 100);
   const COLORES = ['#AEE0F9', '#F4C0D1', '#A8DDB9'];
-  const FOTOS = ['assets/img/w/album-1-800.webp', 'assets/img/w/album-2-800.webp', 'assets/img/w/album-3-800.webp', 'assets/img/w/album-4-800.webp'];
+  const FOTOS = ['assets/img/w/giftcard-portada-800.webp', 'assets/img/w/giftcard-1-800.webp', 'assets/img/w/giftcard-2-800.webp', 'assets/img/w/giftcard-3-800.webp', 'assets/img/w/giftcard-4-800.webp'];
   const plural = (n) => n + (n === 1 ? ' álbum' : ' álbumes');
   let tocado = false;
 
@@ -1486,6 +1498,7 @@
   $('gThumbs').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     $('gMain').src = FOTOS[b.dataset.i]; verVista('fotos');
+    $('gFotos').classList.toggle('sin-datos', b.dataset.i !== '0'); // los datos van solo en la primera foto
     $('gThumbs').querySelectorAll('button').forEach((x) => x.classList.toggle('is-active', x === b));
   });
 
