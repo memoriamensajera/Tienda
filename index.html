@@ -1130,7 +1130,7 @@
         : '🎄 Compra hasta el <b>' + fechaLarga(ultimo) + '</b> para que tu álbum llegue a ' + l + ' antes de Navidad')
       : enNavidad(hoy)
         // Ya no alcanza a llegar antes de Navidad: se ofrece la giftcard (llega al instante por correo).
-        ? '🎁 ¿Ya no alcanza para Navidad? <a href="giftcard.html" style="color:inherit;text-decoration:underline"><b>Regala una giftcard del álbum</b></a>'
+        ? '🎁 ¿Ya no llega antes de Navidad? <a href="giftcard.html" style="color:inherit;text-decoration:underline"><b>Regala una giftcard del álbum</b></a>'
         : '📦 Si compras hoy, tu álbum llega a ' + l + ' alrededor del <b>' + fechaLarga(sumarHabiles(hoy, n)) + '</b>';
     spans[0].innerHTML = spans[1].innerHTML = frase;
     banda.hidden = false;
