@@ -135,12 +135,11 @@
   }
 
   /* =====================================================================
-     Header: logo (con gorro navideño) y carrito
+     Header: logo y carrito
      ===================================================================== */
   .site-header{position:relative;display:flex;justify-content:center;padding:15px 20px;border-bottom:1px solid var(--line);}
   .logo{position:relative;display:inline-block;}
   .logo img{height:55px;width:auto;}
-  .logo-gorro{position:absolute;left:3px;top:-17px;width:40px;height:32px;transform:scaleX(-1) rotate(8deg);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25));}
 
   .cart-btn{all:unset;cursor:pointer;position:absolute;right:max(16px,calc(50% - 540px));top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#9a9a9a;}
   .cart-btn svg{width:27px;height:27px;}
@@ -1101,7 +1100,7 @@
 <body>
 
 <header class="site-header">
-  <a href="/" class="logo"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"><svg class="logo-gorro" viewBox="0 0 120 96" aria-hidden="true" focusable="false"><path d="M14 66C18 36 40 12 72 10c18-1 31 8 34 22 1 6-1 13-6 17-3-6-9-10-16-9-9 2-11 12-8 26z" fill="#d8231b"/><path d="M62 13C48 24 38 44 36 66h11c1-21 6-39 15-53z" fill="#a8130d" opacity=".45"/><rect x="6" y="60" width="86" height="22" rx="11" fill="#fff"/><path d="M14 73c11 3 23 4 35 3s25-3 36-6" stroke="#e4ddd0" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="102" cy="51" r="11.5" fill="#fff"/><circle cx="98.5" cy="47.5" r="4" fill="#efe9de"/></svg></a>
+  <a href="/" class="logo"><img src="assets/img/logo.png" alt="Memoria Mensajera" width="182" height="55"></a>
 </header>
 
 <main>
