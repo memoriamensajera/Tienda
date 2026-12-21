@@ -1070,9 +1070,10 @@
 <script>
 (function () {
   var GEO_URL = 'https://memoria-fotos-r2.memoriamensajera.workers.dev/geo';
-  // Producción en días hábiles: 1 en temporada de Navidad (15 nov al 24 dic), 2 el resto del año (como el correo).
+  // Temporada de Navidad (15 nov al 24 dic): la banda muestra el plazo para Navidad o, si ya no alcanza, la giftcard.
   function enNavidad(d) { var md = d.toISOString().slice(5, 10); return md >= '11-15' && md <= '12-24'; }
-  function produccion(d) { return enNavidad(d) ? 1 : 2; }
+  // Producción en días hábiles: 2 todo el año (antes era 1 en temporada de Navidad).
+  function produccion(d) { return 2; }
   var REGIONES = { // código ISO de Cloudflare → [nombre en el sitio, nombre a mostrar, días hábiles de tránsito]
     AP: ['Arica y Parinacota', 'Arica y Parinacota', 7], TA: ['Tarapacá', 'Tarapacá', 7],
     AN: ['Antofagasta', 'Antofagasta', 6], AT: ['Atacama', 'Atacama', 5], CO: ['Coquimbo', 'Coquimbo', 5],
@@ -1155,7 +1156,6 @@
     if (!c && !retiro) return null;
     var hoy = hoyChile();
     var tr = retiro ? 0 : REGIONES[c][2];
-    if (enNavidad(hoy)) return { texto: 'aprox. el <b>' + fechaLarga(sumarHabiles(hoy, 1 + tr)) + '</b>' }; // misma regla que la banda
     var desde = sumarHabiles(hoy, 1 + tr), hasta = sumarHabiles(hoy, 2 + tr); // resto del año: rango de 1 a 2 días de producción
     return { texto: 'entre el <b>' + DIAS[desde.getUTCDay()] + ' ' + desde.getUTCDate() + (desde.getUTCMonth() === hasta.getUTCMonth() ? '' : ' de ' + MESES[desde.getUTCMonth()]) +
       '</b> y el <b>' + fechaLarga(hasta) + '</b>' };
