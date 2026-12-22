@@ -1,5 +1,19 @@
 [
   {
+    "nombre": "Dayan",
+    "fecha": "22/12/2026",
+    "estrellas": 5,
+    "texto": "Me llegó antes de navidad, lindo emprendimiento, mi papá se está olvidando de sus recuerdos, así que es del tamaño justo para que pueda ver sus fotos diariamente.\nMuchas gracias y con toda seguridad que te mandaré hacer otros más.",
+    "foto": "Dayan",
+    "ancho": 576,
+    "alto": 1024,
+    "anchos": [
+      480,
+      576,
+      576
+    ]
+  },
+  {
     "nombre": "Marisol",
     "fecha": "21/12/2026",
     "estrellas": 5,
