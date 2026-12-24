@@ -1,4 +1,6 @@
 [
+  {"nombre": "Luz", "fecha": "23/12/2026", "estrellas": 5, "texto": "Lo compré para mí y me encantó. Quedaron muy bellas las fotos con la calidad de las fotos. Además muy lindos los detalles.  Pediré otros más.", "foto": "Luz", "ancho": 900, "alto": 1600, "anchos": [480, 800, 900]},
+  {"nombre": "Carolina", "fecha": "22/12/2026", "estrellas": 5, "texto": "Quedo muy lindo", "foto": "Carolina", "ancho": 960, "alto": 1200, "anchos": [480, 800, 960]},
   {
     "nombre": "Dayan",
     "fecha": "22/12/2026",
