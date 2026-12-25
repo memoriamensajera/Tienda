@@ -1,4 +1,5 @@
 [
+  {"nombre": "Romina", "fecha": "25/12/2026", "estrellas": 5, "texto": "Que feliz estaba de dar un regalo significativo y que feliz se puso mi mamá cuando le di el regalo. En un mundo que todo es rápido y pasajero, es bueno tener un álbum lleno de recuerdos para recordarnos lo que es más importante.", "foto": "Romina", "ancho": 900, "alto": 1125, "anchos": [480, 800, 900]},
   {"nombre": "Luz", "fecha": "23/12/2026", "estrellas": 5, "texto": "Lo compré para mí y me encantó. Quedaron muy bellas las fotos con la calidad de las fotos. Además muy lindos los detalles.  Pediré otros más.", "foto": "Luz", "ancho": 900, "alto": 1600, "anchos": [480, 800, 900]},
   {"nombre": "Carolina", "fecha": "22/12/2026", "estrellas": 5, "texto": "Quedo muy lindo", "foto": "Carolina", "ancho": 960, "alto": 1200, "anchos": [480, 800, 960]},
   {
